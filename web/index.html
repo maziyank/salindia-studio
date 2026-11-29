@@ -1426,6 +1426,7 @@
                 <select id="iconLib">
                   <option value="">Designer's judgment</option>
                   <option value="tabler-outline">Tabler outline (stroke icons)</option>
+                  <option value="tabler-filled">Tabler filled (solid icons)</option>
                   <option value="chunk-filled">Chunk filled (solid icons)</option>
                   <option value="none">No icons</option>
                 </select>
@@ -2611,7 +2612,7 @@
     },
     "global-ai-capital": {
       label: "Global AI Capital 2026",
-      brief: "PPT 16:9 1280×720 deck, 18 pages. Style: B) General Consulting + Bloomberg/Economist 新闻信息图风. Theme: Dark theme. Tone: 冷静、克制、出版级、数据导向；不是 keynote 冲击力，而是夜读财经长稿的深思感. Palette: Background #0E1116; Surface #1A1F26; Primary #E8E6E1; Accent #E63946; Secondary accent #F4A261; Secondary text #8A857E. Type: Microsoft YaHei (EN: Cambria) titles / Microsoft YaHei (EN: Arial) body (body 16px, title 32px). Images: editorial; dark-cinematic.",
+      brief: "PPT 16:9 1280×720 deck, 18 pages. Style: B) General Consulting + Bloomberg/Economist 新闻信息图风. Theme: Dark theme. Tone: 冷静、克制、出版级、数据导向；不是 keynote 冲击力，而是夜读财经长稿的深思感. Palette: Background #0E1116; Surface #1A1F26; Primary #E8E6E1; Accent #E63946; Secondary accent #F4A261; Secondary text #8A857E. Type: Microsoft YaHei (EN: Cambria) titles / Microsoft YaHei (EN: Arial) body (body 16px, title 32px). Layout: 页眉章节号+章节名与极细分割线，中部主可视化/hero number/chart，页脚页码与 Sources 注脚；主导布局为非对称 3:7 图表+注解、封面单列居中、三列 KPI 卡片、带 hero band 的上下分割、章节页满版图+浮动文字 Spacing anchors: 页边距 60px · 块间距 28px · 卡片间距 24px · 圆角 6px · 正文行高 1.5×. Icons: tabler-outline. Images: editorial; dark-cinematic.",
     },
     "goldberg-variations": {
       label: "Goldberg Variations",
@@ -2639,7 +2640,7 @@
     },
     "lora-hu": {
       label: "LoRA: Low-Rank Adaptation of Large Language Models",
-      brief: "PPT 16:9 1280×720 deck, 15 pages. Style: B) 通用咨询(数据清晰优先)+ 学术技术极简. Theme: Light theme(白底). Tone: 严谨、可信、工程化、analytical. Palette: Background #FFFFFF; Surface #F4F7FA; Primary #1B3A5C; Accent #E8743B; Secondary accent #3E7CB1; Body text #1D2733; Secondary text #5B6776. Type: Microsoft YaHei (EN: Arial) titles / Microsoft YaHei (EN: Arial) body (body 18px, title 60px). Images: blueprint; cool-corporate.",
+      brief: "PPT 16:9 1280×720 deck, 15 pages. Style: B) 通用咨询(数据清晰优先)+ 学术技术极简. Theme: Light theme(白底). Tone: 严谨、可信、工程化、analytical. Palette: Background #FFFFFF; Surface #F4F7FA; Primary #1B3A5C; Accent #E8743B; Secondary accent #3E7CB1; Body text #1D2733; Secondary text #5B6776. Type: Microsoft YaHei (EN: Arial) titles / Microsoft YaHei (EN: Arial) body (body 18px, title 60px). Layout: 页眉标题+细色条+页序，中部主体图表/公式/卡片，页脚来源与页码；按信息权重组合单列居中、非对称分栏、三/四列卡片、image-as-canvas 与负空间主导页 Spacing anchors: 安全边距 64px · 块间距 28px · 卡片间距 24px · 圆角 12px · 正文行高 1.5×. Icons: tabler-outline. Images: blueprint; cool-corporate.",
     },
     "mid-autumn-papercut": {
       label: "Mid Autumn Papercut",
@@ -2659,7 +2660,7 @@
     },
     "pritzker": {
       label: "Pritzker 2026",
-      brief: "PPT 16:9 1280×720 deck, 11 pages. Style: A) General Versatile + 编辑设计 / 杂志感 / 建筑摄影主导. Theme: Light theme. Tone: 克制、克难、克重——大图说话，文字点题；混凝土质感的米白底色 + 墨黑文字 + 暖金强调. Palette: Background #F5F2EC; Surface #EDE8DE; Primary #1C1C1C; Accent #B8935A; Body text #1C1C1C; Secondary text #5C5852. Type: Microsoft YaHei (EN: Georgia) titles / Microsoft YaHei (EN: Arial) body (body 22px, title 72px). Icons: tabler-outline. Images: P01 封面背景（混凝土水景）; Photography.",
+      brief: "PPT 16:9 1280×720 deck, 11 pages. Style: A) General Versatile + 编辑设计 / 杂志感 / 建筑摄影主导. Theme: Light theme. Tone: 克制、克难、克重——大图说话，文字点题；混凝土质感的米白底色 + 墨黑文字 + 暖金强调. Palette: Background #F5F2EC; Surface #EDE8DE; Primary #1C1C1C; Accent #B8935A; Body text #1C1C1C; Secondary text #5C5852. Type: Microsoft YaHei (EN: Georgia) titles / Microsoft YaHei (EN: Arial) body (body 22px, title 72px). Layout: 页眉编号+章节锚标，中部约 520px 图文主体，页脚页码/来源/品牌锚；不预设主导 pattern，相邻两页不重复，图比例驱动方向（横图 hero、方图并置、竖图左右带） Spacing anchors: 页边距 60px · 块间距 32px · 图标文字间距 12px · 正文行高 1.5×. Icons: tabler-outline. Images: P01 封面背景（混凝土水景）; Photography.",
     },
     "researchstudio-reel-paper": {
       label: "ResearchStudio-Reel paper reading",
@@ -2962,11 +2963,84 @@
     $("templateTriggerSub").textContent = sub;
   }
 
+  // A design style's brief already carries its visual system (palette,
+  // typography, layout, spacing, icons, imagery), so selecting one fills the
+  // advanced design-spec fields instead of making the user retype the spec.
+  const SPEC_LABELS = ["Style", "Mode/visual style", "Theme", "Tone", "Palette",
+    "Type", "Layout", "Spacing anchors", "Icons", "Images"];
+
+  // A label only ends a segment when it sits at a real boundary — start of the
+  // string, whitespace, closing punctuation or a CJK character. This keeps
+  // "…(勤務手册)Style:…" from leaking a second label into one segment.
+  const LABEL_EDGE = /[\s)）\]】。；;，,、\u4e00-\u9fff]/;
+
+  function briefPart(brief, label) {
+    const key = label + ":";
+    const at = brief.indexOf(key);
+    if (at < 0) return "";
+    const after = at + key.length;
+    let end = brief.length;
+    SPEC_LABELS.forEach((other) => {
+      const token = other + ":";
+      let i = brief.indexOf(token, after);
+      while (i >= 0 && i < end) {
+        if (i === after || LABEL_EDGE.test(brief[i - 1] || "")) break;
+        i = brief.indexOf(token, i + 1);
+      }
+      if (i >= 0 && i < end) end = i;
+    });
+    return brief.slice(after, end).trim().replace(/[。.]$/, "").trim();
+  }
+
+  function imageStrategyFromSpec(text) {
+    if (!text) return "";
+    const t = text.toLowerCase();
+    if (/no images?|without images?|无图|不使用图片|无插图/.test(t)) return "no images";
+    if (/photo|photograph|cinematic|still life|still-life|摄影|照片|实景|纪实|写真|사진|طبيعة صامتة/.test(t)) return "full-bleed photography as evidence";
+    // Illustration is checked before diagrams: a hand-drawn brief often says
+    // "示意图" while the dominant medium is still illustration.
+    if (/illustrat|vector|drawing|sketch|paper-cut|screen-print|silkscreen|stencil|halftone|pixel|sprite|generated|\bink\b|chalk|插画|手绘|手写|剪纸|线稿|绘画|矢量|墨线|粉笔|剪影|絹印|平涂|平塗|轮廓线|图形化|毛笔|水墨|工笔|绢本|ポスター画|平面ポスター|ภาพพิมพ์|실루엣|스텐실|하프톤/.test(t)) return "generated illustrations";
+    if (/diagram|chart|data visual|blueprint|schematic|图表|示意图|蓝图|工程图|геометрическ/.test(t)) return "diagrams and data, no photos";
+    return "";
+  }
+
+  // Fields the style owns are rewritten (and cleared when no style is picked).
+  // Audience, intent and core message are left alone — they belong to the user's
+  // own project, not to a reusable design template.
+  function applySpecFromTemplate(value) {
+    const style = value ? DESIGN_TEMPLATES[value] : null;
+    const owned = ["styleRefs", "colorRoles", "typeRoles", "layoutSpec", "delivery", "readingMode", "iconLib", "imageStrategy"];
+    if (!style) {
+      owned.forEach((id) => { $(id).value = ""; });
+      return;
+    }
+    const brief = style.brief || "";
+    const icons = (briefPart(brief, "Icons").toLowerCase().match(/tabler-outline|tabler-filled|chunk-filled|none/) || [""])[0];
+    const head = brief.split(",")[0] || "";
+    const print = /A4 Print/i.test(head);
+    const social = /Story\/Vertical|Moments\/Instagram|wechat|小红书/i.test(head);
+    // Some briefs carry no Layout key; their composition lives in Mode/visual style.
+    const layout = (briefPart(brief, "Layout") || briefPart(brief, "Mode/visual style"))
+      .replace(/^Patterns:\s*/i, "");
+    const spacing = briefPart(brief, "Spacing anchors");
+
+    $("styleRefs").value = briefPart(brief, "Style");
+    $("colorRoles").value = briefPart(brief, "Palette");
+    $("typeRoles").value = briefPart(brief, "Type");
+    $("layoutSpec").value = [layout, spacing].filter(Boolean).join(" · ");
+    $("iconLib").value = icons;
+    $("imageStrategy").value = imageStrategyFromSpec(briefPart(brief, "Images"));
+    $("delivery").value = print ? "printed handout, read on paper" : social ? "read alone, no presenter" : "";
+    $("readingMode").value = print ? "read in full, 5-10 minutes" : social ? "skimmed in 60 seconds" : "";
+    toast("Advanced design spec filled from “" + style.label + "”.");
+  }
+
   // Selecting a template implies the template route.
   function setTemplate(value) {
     $("template").value = value;
     syncTemplateTrigger();
     if (value) $("route").value = "template";
+    applySpecFromTemplate(value);
     $("templateBody").querySelectorAll(".tpl-card").forEach((c) => {
       c.setAttribute("aria-pressed", c.dataset.value === value ? "true" : "false");
     });
