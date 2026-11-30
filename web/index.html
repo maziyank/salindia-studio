@@ -282,6 +282,45 @@
   details.adv .inner .field:last-of-type { margin-bottom: 0; }
   details.adv .inner .hint { margin-top: 0; margin-bottom: 12px; }
 
+  /* Colour role swatches */
+  .swatch-list { display: flex; flex-direction: column; gap: 6px; }
+  .swatch-row {
+    display: flex; align-items: center; gap: 6px;
+    border: 1.5px solid var(--rule); border-radius: 3px;
+    background: var(--paper); padding: 4px 4px 4px 6px;
+  }
+  .swatch-row:focus-within { border-color: var(--clay); box-shadow: 0 0 0 3px rgba(196,87,46,.14); }
+  .swatch-row .sw-color {
+    flex: 0 0 auto; width: 30px; height: 30px; padding: 0;
+    border: 1.5px solid var(--rule); border-radius: 2px; background: none;
+    -webkit-appearance: none; appearance: none; cursor: pointer;
+  }
+  .swatch-row .sw-color::-webkit-color-swatch-wrapper { padding: 0; }
+  .swatch-row .sw-color::-webkit-color-swatch { border: none; border-radius: 0; }
+  .swatch-row .sw-color::-moz-color-swatch { border: none; border-radius: 0; }
+  .swatch-row .sw-role {
+    flex: 1 1 auto; min-width: 0; width: auto; padding: 4px 6px;
+    font-size: .8rem; color: var(--ink); background: transparent;
+    border: none; border-radius: 2px; cursor: pointer;
+  }
+  .swatch-row .sw-role:focus { outline: none; background: #fffaf0; box-shadow: none; }
+  .swatch-row .sw-hex {
+    flex: 0 0 auto; width: 78px; padding: 4px 6px;
+    font-family: "JetBrains Mono", monospace; font-size: .72rem; text-transform: uppercase;
+    color: var(--muted); background: transparent; border: none; border-radius: 2px;
+  }
+  .swatch-row .sw-hex:focus { outline: none; background: #fffaf0; box-shadow: none; color: var(--ink); }
+  .swatch-row .sw-del {
+    flex: 0 0 auto; width: 24px; height: 24px; padding: 0;
+    border: none; border-radius: 3px; background: none; cursor: pointer;
+    font-size: .8rem; line-height: 1; color: var(--muted);
+  }
+  .swatch-row .sw-del:hover { color: var(--paper); background: var(--errc); }
+  .swatch-add {
+    margin-top: 7px; padding: 5px 10px;
+    font-size: .72rem; border: 1.5px dashed var(--rule); border-radius: 3px;
+  }
+
   /* Canvas picker (card radios) */
   .canvas-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; }
   @media (max-width: 520px) { .canvas-grid { grid-template-columns: repeat(2, 1fr); } }
@@ -1380,36 +1419,9 @@
         </div>
 
         <details class="adv" id="advSpec">
-          <summary>Advanced design spec — audience, message &amp; visual system</summary>
+          <summary>Advanced design spec — visual system</summary>
           <div class="inner">
             <p class="hint">Fill these in to make the design spec as detailed as the ppt-master-examples references. Leave any field blank to let the designer decide.</p>
-
-            <div class="field row2">
-              <div>
-                <label class="lbl" for="audience">Target audience</label>
-                <input type="text" id="audience" placeholder="e.g. Series A investors who already know the climate market" />
-              </div>
-              <div>
-                <label class="lbl" for="delivery">Delivery context</label>
-                <select id="delivery">
-                  <option value="">Designer's judgment</option>
-                  <option value="live presentation, presented from a screen">Live presentation (on screen)</option>
-                  <option value="read alone, no presenter">Read alone (sent as a file)</option>
-                  <option value="printed handout, read on paper">Printed handout</option>
-                  <option value="async video walkthrough">Async video walkthrough</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="field">
-              <label class="lbl" for="intent">Communication intent &amp; desired outcome</label>
-              <input type="text" id="intent" placeholder="e.g. move a sceptical reader to convinced that microgrids are investable; outcome: book a diligence call" />
-            </div>
-
-            <div class="field">
-              <label class="lbl" for="coreMessage">Core message / ask</label>
-              <input type="text" id="coreMessage" placeholder="The single sentence the audience must remember, and the action you want them to take" />
-            </div>
 
             <div class="field row2">
               <div>
@@ -1438,15 +1450,9 @@
               <input type="text" id="styleRefs" placeholder="e.g. Swiss editorial grid, generous whitespace, full-bleed photography, thin rules" />
             </div>
 
-            <div class="field row2">
-              <div>
-                <label class="lbl" for="colorRoles">Colour roles</label>
-                <input type="text" id="colorRoles" placeholder="e.g. Background #0B1220; Primary #4A86B4; Accent #E2761C" />
-              </div>
-              <div>
-                <label class="lbl" for="typeRoles">Typography roles</label>
-                <input type="text" id="typeRoles" placeholder="e.g. Fraunces titles / Inter body; body 22px, title 40px" />
-              </div>
+            <div class="field">
+              <label class="lbl" for="typeRoles">Typography roles</label>
+              <input type="text" id="typeRoles" placeholder="e.g. Fraunces titles / Inter body; body 22px, title 40px" />
             </div>
 
             <div class="field row2">
@@ -1465,6 +1471,12 @@
                   <option value="no images">No images</option>
                 </select>
               </div>
+            </div>
+
+            <div class="field">
+              <label class="lbl">Colour roles</label>
+              <div class="swatch-list" id="colorRoles"></div>
+              <button type="button" class="btn-ghost swatch-add" id="colorRoleAdd">+ Add colour</button>
             </div>
           </div>
         </details>
@@ -3005,13 +3017,120 @@
   }
 
   // Fields the style owns are rewritten (and cleared when no style is picked).
-  // Audience, intent and core message are left alone — they belong to the user's
-  // own project, not to a reusable design template.
+  // Colour roles are edited as swatches (role dropdown + colour picker + hex),
+  // and serialised to "Role #HEX; Role #HEX" for the spec text.
+  const COLOR_ROLE_NAMES = [
+    "Background", "Secondary background", "Surface", "Primary",
+    "Accent", "Secondary accent", "Body text", "Secondary text",
+    "Divider", "Scrim",
+  ];
+  // A palette brief reads "Background #FFFFFF; Surface #F2F0EB; Body text #1E293B".
+  function parseColorRole(text) {
+    const entry = String(text || "").trim();
+    const m = entry.match(/#(?:[0-9a-f]{6}|[0-9a-f]{3})\b/i);
+    const role = (m ? entry.replace(m[0], "").replace(/[,\s]+$/, "").trim() : entry)
+      .replace(/\s*\/\s*/g, " / ")
+      .replace(/\s+/g, " ");
+    return { role, hex: m ? normHex(m[0]) : "" };
+  }
+  function normHex(value) {
+    let v = String(value || "").trim().replace(/^#/, "");
+    if (/^[0-9a-f]{3}$/i.test(v)) v = v.split("").map((c) => c + c).join("");
+    return /^[0-9a-f]{6}$/i.test(v) ? "#" + v.toUpperCase() : "";
+  }
+  function syncSwatch(row, keepTyping) {
+    const hex = row.querySelector(".sw-color").value;
+    row.querySelector(".sw-role").dataset.hex = hex;
+    if (!keepTyping) row.querySelector(".sw-hex").value = hex.toUpperCase();
+  }
+  function addColorRole(role, hex) {
+    const color = normHex(hex) || "#000000";
+    const row = document.createElement("div");
+    row.className = "swatch-row";
+    row.innerHTML =
+      '<input type="color" class="sw-color" aria-label="Colour" />' +
+      '<select class="sw-role" aria-label="Colour role"></select>' +
+      '<input type="text" class="sw-hex" maxlength="7" spellcheck="false" aria-label="Hex value" />' +
+      '<button type="button" class="sw-del" aria-label="Remove colour">✕</button>';
+    $("colorRoles").appendChild(row);
+    const roleSelect = row.querySelector(".sw-role");
+    // Keep any role name that isn't in the standard set as its own option.
+    const names = /\S/.test(role || "") && !COLOR_ROLE_NAMES.includes(role)
+      ? COLOR_ROLE_NAMES.concat(role)
+      : COLOR_ROLE_NAMES;
+    names.forEach((name) => {
+      const opt = document.createElement("option");
+      opt.value = name;
+      opt.textContent = name;
+      roleSelect.appendChild(opt);
+    });
+    roleSelect.value = role || "";
+    row.querySelector(".sw-color").value = color.toLowerCase();
+    syncSwatch(row);
+    return row;
+  }
+  function setColorRoles(value) {
+    const text = String(value || "");
+    const list = $("colorRoles");
+    list.textContent = "";
+    text.split(";").map((s) => s.trim()).filter(Boolean).forEach((entry) => {
+      const { role, hex } = parseColorRole(entry);
+      if (role) addColorRole(role, hex);
+    });
+    refreshColorRolesEmpty();
+  }
+  function readColorRoles() {
+    const parts = [];
+    $("colorRoles").querySelectorAll(".swatch-row").forEach((row) => {
+      const role = row.querySelector(".sw-role").value.trim();
+      const hex = normHex(row.querySelector(".sw-color").value);
+      if (role && hex) parts.push(role + " " + hex);
+    });
+    return parts.join("; ");
+  }
+  // The empty-state note is kept as exactly one node: before any row when empty,
+  // removed otherwise. (It used to be appended on every refresh, so deleting a
+  // row could leave two copies behind.)
+  function refreshColorRolesEmpty() {
+    const list = $("colorRoles");
+    const empty = !list.querySelector(".swatch-row");
+    list.classList.toggle("is-empty", empty);
+    list.querySelectorAll(".sw-empty").forEach((el) => el.remove());
+    if (!empty) return;
+    const p = document.createElement("p");
+    p.className = "hint sw-empty";
+    p.style.margin = "0";
+    p.textContent = "No colours yet — add one, or pick a design style to fill them in.";
+    list.prepend(p);
+  }
+  $("colorRoleAdd").addEventListener("click", () => {
+    const row = addColorRole("", "#000000");
+    refreshColorRolesEmpty();
+    row.querySelector(".sw-role").focus();
+  });
+  $("colorRoles").addEventListener("input", (e) => {
+    const row = e.target.closest(".swatch-row");
+    if (!row) return;
+    if (e.target.classList.contains("sw-color")) {
+      syncSwatch(row);
+    } else if (e.target.classList.contains("sw-hex")) {
+      if (normHex(e.target.value)) row.querySelector(".sw-color").value = normHex(e.target.value).toLowerCase();
+      syncSwatch(row, true);
+    }
+  });
+  $("colorRoles").addEventListener("click", (e) => {
+    if (!e.target.closest(".sw-del")) return;
+    e.target.closest(".swatch-row").remove();
+    refreshColorRolesEmpty();
+  });
+
+  // Only design-system fields are rewritten here — content fields are left alone.
   function applySpecFromTemplate(value) {
     const style = value ? DESIGN_TEMPLATES[value] : null;
-    const owned = ["styleRefs", "colorRoles", "typeRoles", "layoutSpec", "delivery", "readingMode", "iconLib", "imageStrategy"];
+    const owned = ["styleRefs", "typeRoles", "layoutSpec", "readingMode", "iconLib", "imageStrategy"];
     if (!style) {
       owned.forEach((id) => { $(id).value = ""; });
+      setColorRoles("");
       return;
     }
     const brief = style.brief || "";
@@ -3025,12 +3144,11 @@
     const spacing = briefPart(brief, "Spacing anchors");
 
     $("styleRefs").value = briefPart(brief, "Style");
-    $("colorRoles").value = briefPart(brief, "Palette");
+    setColorRoles(briefPart(brief, "Palette"));
     $("typeRoles").value = briefPart(brief, "Type");
     $("layoutSpec").value = [layout, spacing].filter(Boolean).join(" · ");
     $("iconLib").value = icons;
     $("imageStrategy").value = imageStrategyFromSpec(briefPart(brief, "Images"));
-    $("delivery").value = print ? "printed handout, read on paper" : social ? "read alone, no presenter" : "";
     $("readingMode").value = print ? "read in full, 5-10 minutes" : social ? "skimmed in 60 seconds" : "";
     toast("Advanced design spec filled from “" + style.label + "”.");
   }
@@ -3061,6 +3179,7 @@
     if (outside) e.currentTarget.close();
   });
   syncTemplateTrigger();
+  setColorRoles("");
 
   $("specReset").addEventListener("click", () => {
     document.querySelector('input[name="canvas"][value="ppt169"]').checked = true;
@@ -3073,8 +3192,9 @@
     $("tone").value = "";
     $("language").value = "en-US";
     $("notes").value = "";
-    ["audience", "intent", "coreMessage", "styleRefs", "colorRoles", "typeRoles", "layoutSpec"].forEach((id) => { $(id).value = ""; });
-    ["delivery", "readingMode", "iconLib", "imageStrategy"].forEach((id) => { $(id).value = ""; });
+    ["styleRefs", "typeRoles", "layoutSpec"].forEach((id) => { $(id).value = ""; });
+    ["readingMode", "iconLib", "imageStrategy"].forEach((id) => { $(id).value = ""; });
+    setColorRoles("");
     if ($("route").value === "template") $("route").value = "create";
     toast("Design spec reset to defaults.");
   });
@@ -3092,14 +3212,10 @@
       language: $("language").value,
       notes: $("notes").value.trim(),
       // advanced design-spec fields
-      audience: $("audience").value.trim(),
-      delivery: $("delivery").value,
-      intent: $("intent").value.trim(),
-      core_message: $("coreMessage").value.trim(),
       reading_mode: $("readingMode").value,
       icon_library: $("iconLib").value,
       style_refs: $("styleRefs").value.trim(),
-      color_roles: $("colorRoles").value.trim(),
+      color_roles: readColorRoles(),
       type_roles: $("typeRoles").value.trim(),
       layout_spec: $("layoutSpec").value.trim(),
       image_strategy: $("imageStrategy").value,
@@ -3138,10 +3254,6 @@
     else if (spec.language === "auto") reqs.push("- Language: match the source files");
     // advanced design-spec fields — the detail that turns a thin spec into a
     // full design contract (project info, theme, type, layout, icons, images).
-    if (spec.audience) reqs.push("- Target audience: " + spec.audience);
-    if (spec.intent) reqs.push("- Communication intent & desired outcome: " + spec.intent);
-    if (spec.core_message) reqs.push("- Core message / ask: " + spec.core_message);
-    if (spec.delivery) reqs.push("- Delivery context: " + spec.delivery);
     if (spec.reading_mode) reqs.push("- Reading mode: " + spec.reading_mode);
     if (spec.style_refs) reqs.push("- Visual style references: " + spec.style_refs);
     if (spec.color_roles) reqs.push("- Colour roles: " + spec.color_roles);
