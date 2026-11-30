@@ -7,20 +7,20 @@
 
 ## communication
 - primary_language: zh-CN
-- audience: 没有生物学背景的成年听众(上班族、学生家长、熬夜的人),知道睡不够会难受,但没想过睡眠内部有结构
-- objective: 用一条从共享经验出发的链条把睡眠讲成有结构、有功能的主动过程,使听众能自己说出睡眠压力与生物钟两股力量各是什么、7 小时建议来自谁,并指出脑内清除说尚有争议
-- core_message: 睡眠不是关机,而是一段被两股力量安排好的主动工作;把它当成可随时挪用的时间,代价是可核查的
+- audience: Adult listeners with no biology background (office workers, school parents, night owls), who know that not getting enough sleep feels bad but have never considered that sleep has an internal structure
+- objective: Use a chain that starts from shared experience to present sleep as an active process with structure and function, so that listeners can themselves explain what each of the two forces - sleep pressure and the biological clock - is, who the 7-hour recommendation comes from, and point out that the brain-clearing hypothesis is still debated
+- core_message: Sleep is not shutting down, but a stretch of active work arranged by two forces; treating it as time that can be borrowed at will has costs that can be verified
 - consumption_mode: presentation
 
 ## mode
 - mode: custom
 - mode_references: instructional
-- mode_behavior: 按分解—排序骨架讲解,每一步由上一步欠下的问题引出;每页只加一块必需的积木,类比页在同页写出失效点,结尾回到开头的共享经验重新解释它;标题用白话说出这个想法,术语只在其所指之物出现后登场并同页附白话释义。
+- mode_behavior: Taught along a decompose-and-sequence skeleton, where each step is introduced by the question left outstanding by the previous step; each page adds only one necessary building block, analogy pages state their point of failure on the same page, and the closing returns to the opening shared experience to reinterpret it; titles state the idea in plain language, and terms appear only after the thing they refer to has appeared, with a plain-language gloss on the same page.
 
 ## visual_style
 - visual_style: custom
 - visual_style_references: paper-cut
-- visual_style_behavior: 每个元素都是一张剪下来的纸,靠层叠而非描边:切边用略不规则的 polygon/path,层间只用 8–12% 柔影表示高度;暖纸底作为桌面,内容纸盖在上面;底部保留一条贯穿全卷的夜色波浪纸带作为累积容器,同一元素在相邻页保持同位置以便叠加;顶层允许小块镂空口子露出下层。
+- visual_style_behavior: Every element is a cut piece of paper, defined by layering rather than outlines: cut edges use slightly irregular polygons/paths, and layers are raised only by 8-12% soft shadows; the warm paper background serves as the tabletop, and content paper sits on top; at the bottom, a night-wave paper strip running across the whole deck is kept as a cumulative container, and the same element keeps the same position across adjacent pages for layering; the top layer may have small cutout windows revealing the layer beneath.
 
 ## colors
 - background: #FBF5E9
@@ -36,7 +36,7 @@
 - light_sleep: #6E8FBF
 - image_rendering: custom
 - image_rendering_references: paper-cut
-- image_rendering_behavior: 彩色卡纸剪贴,无轮廓线,只有略不规则的剪切边;每张纸 12% 纸纹,层间 10% 柔影,不用渐变与高光;哑光卡纸材质,情绪暖而手作;插画必须在解释一件事,图内不出现文字。
+- image_rendering_behavior: Colored cardstock collage with no outline strokes, only slightly irregular cut edges; each sheet has 12% paper texture, 10% soft shadow between layers, and no gradients or highlights; matte cardstock material with a warm handmade mood; the illustration must be explaining something, and no text appears within the image.
 
 ## typography
 - font_family: Microsoft YaHei, Verdana, sans-serif
@@ -97,6 +97,6 @@
 ## forbidden
 - `mask`, `<style>`, `class`, external CSS, `<foreignObject>`, `textPath`, `@font-face`, `<animate*>`, `<set>`, `<script>` / event attributes, `<iframe>`
 - HTML named entities in text; write typography as raw Unicode and escape XML reserved characters
-- 不编数字。找不到的就不写,或写成范围并注明"估计" (user)
-- 插画要"解释",不要漂浮的分子/发光大脑/实验室 stock 味 (user)
-- 不要为此降级图表 (user)
+- Do not invent numbers. If you cannot find one, omit it, or write it as a range and note "estimated" (user)
+- Illustrations must "explain," not be floating molecules / glowing brains / lab stock vibes (user)
+- Do not downgrade charts for this purpose (user)

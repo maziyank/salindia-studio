@@ -13,7 +13,7 @@
     }
   },
   "slides": {
-    "01_封面": {
+    "01_Cover": {
       "transition": {
         "effect": "fade",
         "duration": 0.55
@@ -31,7 +31,7 @@
         }
       }
     },
-    "02_五种含义": {
+    "02_Five_Meanings": {
       "transition": {
         "effect": "fade",
         "duration": 0.35
@@ -68,7 +68,7 @@
         }
       }
     },
-    "03_文件类型": {
+    "03_File_Types": {
       "transition": {
         "effect": "wipe",
         "duration": 0.35
@@ -86,7 +86,7 @@
         }
       }
     },
-    "04_为什么做演示": {
+    "04_Why_Presentations": {
       "transition": {
         "effect": "push",
         "duration": 0.42
@@ -117,7 +117,7 @@
         }
       }
     },
-    "05_沟通任务": {
+    "05_Communication_Tasks": {
       "transition": {
         "effect": "fade",
         "duration": 0.3
@@ -129,7 +129,7 @@
         "trigger": "after-previous"
       }
     },
-    "06_为什么用PowerPoint": {
+    "06_Why_PowerPoint": {
       "transition": {
         "effect": "fade",
         "duration": 0.32
@@ -147,7 +147,7 @@
         }
       }
     },
-    "07_何时不该用": {
+    "07_When_Not_To_Use": {
       "transition": {
         "effect": "wipe",
         "duration": 0.32
@@ -168,7 +168,7 @@
         }
       }
     },
-    "08_不止一种生命": {
+    "08_More_Than_One_Life": {
       "transition": {
         "effect": "push",
         "duration": 0.4
@@ -180,7 +180,7 @@
         "trigger": "after-previous"
       }
     },
-    "09_传递场景": {
+    "09_Delivery_Scenarios": {
       "transition": {
         "effect": "fade",
         "duration": 0.32
@@ -192,7 +192,7 @@
         "trigger": "after-previous"
       }
     },
-    "10_原生对象模型": {
+    "10_Native_Object_Model": {
       "transition": {
         "effect": "fade",
         "duration": 0.45
@@ -212,7 +212,7 @@
         }
       }
     },
-    "11_对象职责": {
+    "11_Object_Responsibilities": {
       "transition": {
         "effect": "fade",
         "duration": 0.3
@@ -230,7 +230,7 @@
         }
       }
     },
-    "12_什么是模板": {
+    "12_What_Is_A_Template": {
       "transition": {
         "effect": "split",
         "duration": 0.38
@@ -268,7 +268,7 @@
         }
       }
     },
-    "13_什么是好PPT": {
+    "13_What_Makes_A_Good_PPT": {
       "transition": {
         "effect": "fade",
         "duration": 0.4
@@ -314,7 +314,7 @@
         }
       }
     },
-    "14_研究怎么说": {
+    "14_What_Research_Says": {
       "transition": {
         "effect": "fade",
         "duration": 0.3
@@ -326,7 +326,7 @@
         "trigger": "after-previous"
       }
     },
-    "15_不是什么": {
+    "15_What_It_Is_Not": {
       "transition": {
         "effect": "fade",
         "duration": 0.32
@@ -348,7 +348,7 @@
         }
       }
     },
-    "16_八个问题": {
+    "16_Eight_Questions": {
       "transition": {
         "effect": "fade",
         "duration": 0.3
@@ -366,7 +366,7 @@
         }
       }
     },
-    "17_收尾": {
+    "17_Closing": {
       "transition": {
         "effect": "fade",
         "duration": 0.5

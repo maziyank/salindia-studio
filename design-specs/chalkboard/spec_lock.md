@@ -7,15 +7,15 @@
 
 ## communication
 - primary_language: zh-Hans-CN
-- audience: 中小学师生与到校家长,以及负责出黑板报的宣传委员和班主任
-- objective: 用一整卷黑板报把教师节的来历与教师队伍的规模讲清楚,使听众能说出 9 月 10 日的由来、举出一个尊师典故,并愿意当天对老师说一句具体的话
-- core_message: 教师节被提了四次、改了四次日期,才在 1985 年落到 9 月 10 日;今天全国有 1870.10 万名专任教师
+- audience: Primary and secondary school teachers and students, visiting parents, plus the publicity committee members who create chalkboard newspapers and the class teachers
+- objective: Use a full-volume chalkboard newspaper to explain the origin of Teachers' Day and the size of the teaching force, so the audience can state where September 10 came from, cite one story of respect for teachers, and be willing to say something specific to a teacher on the day
+- core_message: Teachers' Day was proposed four times and its date changed four times before finally settling on September 10 in 1985; today China has 18.701 million full-time teachers
 - consumption_mode: balanced
 
 ## mode
 - mode: custom
 - mode_references: narrative, instructional
-- mode_behavior: 全卷主轴按 narrative 的 situation → tension → resolution 走四次改期的曲折;每页内部按 instructional 分块并列,一个主栏讲透一段,两到三个小栏目平行承载可扫读的碎片,转场页用板擦擦过完成幕切。
+- mode_behavior: The main axis of the whole volume follows narrative's situation, then tension, then resolution through the twists of the four date changes; within each page, instructional blocks sit side by side, with one main column fully covering a segment and two or three small columns in parallel carrying scannable fragments, and transition pages use an eraser swipe to cut scenes.
 
 ## visual_style
 - visual_style: chalkboard
@@ -107,7 +107,7 @@
 ## forbidden
 - `mask`, `<style>`, `class`, external CSS, `<foreignObject>`, `textPath`, `@font-face`, `<animate*>`, `<set>`, `<script>` / event attributes, `<iframe>`
 - HTML named entities in text; write typography as raw Unicode and escape XML reserved characters
-- 不套任何 Style/Brand/Layout 模板 (user)
-- 计数类图形(几颗星、几个人)不要交给生图模型,用原生 SVG 画 (user)
-- Morph 只配相邻页且不配原生图表 (user)
-- 不编数字 (user)
+- Do not apply any Style/Brand/Layout template (user)
+- Do not hand counting graphics (how many stars, how many people) to an image model; draw them in native SVG (user)
+- Morph only between adjacent pages and never with native charts (user)
+- Do not invent numbers (user)

@@ -7,20 +7,20 @@
 
 ## communication
 - primary_language: zh-CN
-- audience: 有高中数学基础的大学新生与做信号/图像/通信的工程师
-- objective: 用一节 45 分钟公开课把时域到频域讲通,使听众能读懂并复述一条变换对与卷积定理、解释 FFT 为什么快,并指认一个自己领域的傅里叶应用
-- core_message: 傅里叶变换是一本可逆的字典,把"随时间怎么变"翻译成"由哪些频率组成"
+- audience: University freshmen with a high-school mathematics background and engineers working on signals, images, and communications
+- objective: Use a 45-minute open lecture to make the path from time domain to frequency domain understandable, so that listeners can read and retell one transform pair and the convolution theorem, explain why FFT is fast, and identify one Fourier application in their own field
+- core_message: The Fourier transform is a reversible dictionary that translates "how it changes over time" into "what frequencies it is made of"
 - consumption_mode: balanced
 
 ## mode
 - mode: custom
 - mode_references: instructional, briefing
-- mode_behavior: 教学阶梯为主干,每页一个可验证的理解台阶,页标题写成陈述句,上一页结论是下一页前提;instructional 负责概念分解与推导顺序,briefing 负责变换对表与应用页的中性均权陈列;每小节先一句直觉,再公式,再一句能做什么。
+- mode_behavior: A teaching ladder is the backbone, each page a verifiable step of understanding, page titles written as declarative sentences, and the previous page's conclusion as the next page's premise; instructional handles concept decomposition and derivation order, while briefing handles the neutral equal-weight display of the transform-pair table and application pages; each subsection gives one line of intuition first, then the formula, then one line on what it can do.
 
 ## visual_style
 - visual_style: custom
 - visual_style_references: swiss-minimal, editorial, data-journalism
-- visual_style_behavior: 教科书跨页语言——swiss-minimal 定 12 栅格、硬边直角与大留白,editorial 提供细规则线、边注栏、小节序号与衬线/黑体互文层级,data-journalism 只负责公式与图表下的来源行与刻度注记;公式独占浅底带状区并以左侧 3px 主色竖条起头,右侧留边注栏写读法;装饰只有细线、带状区与刻度,无卡片阴影、无圆角、无渐变。
+- visual_style_behavior: A textbook spread language - swiss-minimal sets the 12-grid, hard square corners, and large whitespace, editorial provides thin rule lines, sidenote columns, section numbers, and a serif/sans-serif intertext hierarchy, and data-journalism handles only the source lines and scale annotations below formulas and charts; formulas occupy a dedicated light-ground band started by a 3px primary vertical bar on the left, with a sidenote column on the right giving how to read them; decoration consists only of thin lines, bands, and tick marks, with no card shadows, no rounded corners, and no gradients.
 
 ## colors
 - background: #FFFFFF
@@ -33,7 +33,7 @@
 - divider: #D6DBE1
 - image_rendering: custom
 - image_rendering_references: blueprint, editorial
-- image_rendering_behavior: 讲义插图而非海报——blueprint 给等宽刻度、细网格底与描线感的技术图语言,editorial 给杂志信息图的干净留白与清晰层级;线条均匀细实,无渐变、无发光、无立体投影;只用主色、时域青碧与频域朱红三色,底为纸白。
+- image_rendering_behavior: Lecture-note illustration rather than poster - blueprint gives the technical drawing language of equal-width tick marks, thin grid ground, and a drawn-line feel, editorial gives the clean whitespace and clear hierarchy of magazine infographics; lines are evenly thin and solid, with no gradients, no glow, no three-dimensional drop shadows; only three colors are used - primary, teal for the time domain, and vermilion for the frequency domain - on a paper-white ground.
 
 ## typography
 - font_family: Microsoft YaHei, Cambria, sans-serif
@@ -87,4 +87,4 @@
 ## forbidden
 - `mask`, `<style>`, `class`, external CSS, `<foreignObject>`, `textPath`, `@font-face`, `<animate*>`, `<set>`, `<script>` / event attributes, `<iframe>`
 - HTML named entities in text; write typography as raw Unicode and escape XML reserved characters
-- 公式要多而且要是 PowerPoint 里可编辑的原生公式,不要贴图 (user)
+- Formulas should be plentiful and must be native formulas editable in PowerPoint, not pasted images (user)

@@ -7,9 +7,9 @@
 
 ## communication
 - primary_language: zh-CN
-- audience: 对传统文化有轻度兴趣、习惯手机竖屏阅读的普通读者，叫得出六个秋节气的名字但说不准日期，也没读过七十二候原文
-- objective: 把秋天拆成六个带确切日期的站点并交出完整三候原文，使读者能按顺序复述六个节气及日期、记住至少一条候文，并在下一个节气到来时真的去做一件事
-- core_message: 秋天不是一整块，它有六个可以分别过的日子——挑一个，照着过一次
+- audience: Ordinary readers with a mild interest in traditional culture who are used to reading vertically on mobile, can name the six autumn solar terms but are unsure of their dates, and have never read the original text of the 72 pentads
+- objective: Break autumn into six stations with exact dates and provide the complete original text of the three pentads, so readers can recount the six solar terms and their dates in order, remember at least one pentad line, and actually do one thing when the next solar term arrives
+- core_message: Autumn is not one solid block; it has six days that can each be lived separately - pick one and live it through once
 - consumption_mode: balanced
 
 ## mode
@@ -110,7 +110,7 @@
 ## forbidden
 - `mask`, `<style>`, `class`, external CSS, `<foreignObject>`, `textPath`, `@font-face`, `<animate*>`, `<set>`, `<script>` / event attributes, `<iframe>`
 - HTML named entities in text; write typography as raw Unicode and escape XML reserved characters
-- sketch-notes 的手绘感靠 `<path>` 不齐点的抖线，不用 `<rect rx>` 冒充手绘 (user)
-- 纸底可加淡纸纹但不用投影、不用渐变 (user)
-- font-family 写单一具体名不要逗号栈 (user)
-- 平台留白：story 画布的表意文字/标题/CTA 守 y=120..1740 (user)
+- The hand-drawn feel of sketch-notes relies on `<path>` wobbly lines with uneven points; do not use `<rect rx>` to imitate hand drawing (user)
+- A light paper grain may be added to the paper ground, but no drop shadows and no gradients (user)
+- Write font-family as a single specific name, not a comma stack (user)
+- Platform safe area: keep ideograms/titles/CTA within y=120..1740 on the story canvas (user)

@@ -6,9 +6,9 @@
 
 ## communication
 - primary_language: zh-CN
-- audience: 设计师 / 设计学生 / 文化机构活动观众
-- objective: 在约 25 分钟里从双源头、八条原则、八位人物讲到四种网格类型与模数派生，再看它输出到企业 VI、屏幕与当代品牌，使听众能把网格当作一种看世界的方式
-- core_message: 网格不是限制，而是自由的语法
+- audience: Designers / design students / attendees of cultural institution events
+- objective: In about 25 minutes, move from the dual origins, eight principles, and eight figures to the four grid types and modular derivation, then see how the grid outputs into corporate identity, screens, and contemporary branding, so the audience can treat the grid as a way of seeing the world
+- core_message: The grid is not a constraint but a grammar of freedom
 - consumption_mode: presentation
 
 ## colors

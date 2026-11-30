@@ -7,20 +7,20 @@
 
 ## communication
 - primary_language: zh-CN
-- audience: 对太空史有兴趣但不是专业读者的中文观众，知道"阿波罗登月"这个名字，记得一两张照片，但说不清这四年里到底发生了几件事
-- objective: 用满版照片建立在场感、用少量精确的数字把 1968–1972 串成一条时间线，成功标志是观众能复述四个关键时刻、说出每张照片的拍摄者与时刻，并意识到最后一次离开月面已过去半个多世纪
-- core_message: 从 1968 年 12 月 21 日到 1972 年 12 月 19 日，1,459 天，人类九次抵达月球、六次落上去、十二个人走过月面，然后再没有回去
+- audience: Chinese-speaking viewers interested in space history but not specialist readers, who know the name "Apollo moon landing" and remember one or two photos, but cannot clearly say how many things actually happened over those four years
+- objective: Use full-bleed photographs to establish presence and a few precise numbers to string 1968-1972 into a timeline; the success criterion is that viewers can retell the four key moments, state the photographer and the time of each photo, and realize that more than half a century has passed since the last departure from the lunar surface
+- core_message: From December 21, 1968 to December 19, 1972, 1,459 days, humanity reached the Moon nine times, landed six times, twelve people walked on the lunar surface, and then no one ever returned
 - consumption_mode: presentation
 
 ## mode
 - mode: custom
 - mode_references: narrative
-- mode_behavior: 以 situation → tension → resolution 走四年——1968 设赌注、1969 兑现、1970 崩塌、1971–72 收束；页标题写成推进故事的句子而非标签；张力页与呼吸页按情节需要交替，不做机械轮转；人物、时刻、器材是抓手，抽象的"人类壮举"不作为论据。
+- mode_behavior: Travels the four years with situation -> tension -> resolution - 1968 sets the stakes, 1969 delivers, 1970 collapses, 1971-72 concludes; page titles are written as sentences that advance the story rather than labels; tension pages and breathing pages alternate according to the needs of the plot, without mechanical rotation; people, moments, and equipment are the handholds, while the abstract "human feat" is not used as an argument.
 
 ## visual_style
 - visual_style: custom
 - visual_style_references: photo-editorial
-- visual_style_behavior: 满版出血照片是页面脊椎，文字只做指认、计数与图注；装饰只有发丝细线、编号章标与小字图注，任何卡片、图标、装饰阴影都不与照片争注意力。构图在四种之间轮换——L 形文字区、标题跨压照片明暗交界、破边的浮动图注卡、无照片时退回 editorial 多栏文字页；相邻两页不重复同一种。留白给文字、出血给照片；文字侧永远是安静的中性暗色，锈橙只落在编号、细线与一两个关键词上。整卷平面，唯一允许的渐变是压字用的方向性 scrim。
+- visual_style_behavior: Full-bleed photographs are the page's spine, and text only identifies, counts, and captions; decoration consists only of hairline rules, numbered chapter marks, and small-type captions, and no cards, icons, or decorative shadows compete with the photographs for attention. Composition rotates among four types - an L-shaped text zone, a title straddling the light-dark boundary of a photo, an edge-breaking floating caption card, and falling back to an editorial multi-column text page when there is no photo; two adjacent pages never repeat the same type. Whitespace is given to text and bleed to photos; the text side is always a quiet neutral dark tone, and rust orange falls only on numerals, thin lines, and one or two keywords. The whole deck is flat, and the only permitted gradient is a directional scrim for text overlay.
 
 ## colors
 - background: #0B0E11
@@ -86,6 +86,6 @@
 ## forbidden
 - `mask`, `<style>`, `class`, external CSS, `<foreignObject>`, `textPath`, `@font-face`, `<animate*>`, `<set>`, `<script>` / event attributes, `<iframe>`
 - HTML named entities in text; write typography as raw Unicode and escape XML reserved characters
-- 不生成 AI 图冒充照片 (user)
-- 不要把多种处理叠在同一张上 (user)
-- 不为原生降级 (user)
+- Do not generate AI images to pass as photographs (user)
+- Do not stack multiple treatments on the same image (user)
+- Do not downgrade for the sake of native (user)

@@ -6,9 +6,9 @@
 
 ## communication
 - primary_language: zh-CN
-- audience: 对独立出版 / zine / 艺术书感兴趣的入门读者
-- objective: 从 zine 的定义与百年浪潮讲到 Risograph 工艺与一张纸折八页的做法，再带读者逛遍东京、巴黎、柏林与中国大陆的独立书店，最后交出做第一本 zine 的四步
-- core_message: zine 是世界上最小的出版社，一张纸加一台复印机就能开始：印一份、送一份、换一份
+- audience: Beginner readers interested in independent publishing / zines / art books
+- objective: Move from the definition of the zine and its century-long waves to the Risograph process and how to fold eight pages from one sheet, then take readers through independent bookstores in Tokyo, Paris, Berlin, and mainland China, and finally give the four steps to making a first zine
+- core_message: A zine is the world's smallest publishing house; a sheet of paper and a photocopier are enough to start: print one, give one away, trade one
 - consumption_mode: reading
 
 ## colors
@@ -101,4 +101,4 @@
 - Mixing icon libraries
 - `<style>`, `class`, `<foreignObject>`, `textPath`, `@font-face`, `<animate*>`, `<script>`, `<iframe>`, `<symbol>`+`<use>`
 - HTML named entities in text (`&nbsp;`, `&mdash;`, `&copy;`, `&ndash;`, `&reg;`, `&hellip;`, `&bull;` …) — write as raw Unicode (`—`, `©`, `→`, NBSP, etc.); XML reserved chars `& < > " '` must be escaped as `&amp; &lt; &gt; &quot; &apos;`
-- Card border-radius > 0 (Risograph 美学 = 硬边、无圆角)
+- Card border-radius > 0 (Risograph aesthetic = hard edges, no rounded corners)

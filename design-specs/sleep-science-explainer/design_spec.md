@@ -1,5 +1,5 @@
 <!-- ppt-master-schema: design-spec/v1 -->
-# 我们为什么要睡觉 - Design Spec
+# Why We Sleep - Design Spec
 
 ## I. Project Information
 
@@ -9,24 +9,24 @@
 | Canvas Format | PPT 4:3 (1024×768) |
 | Page Count | 15 |
 | Primary Language | zh-CN |
-| Target Audience | 没有生物学背景的成年听众:上班族、学生家长、熬夜的人;他们知道"睡不够会难受",但没想过睡眠内部有结构,也不知道那些睡眠建议是怎么来的 |
-| Communication Intent | 先解释、后说服:用一条从熟悉经验出发的链条,把"睡眠是一个有结构、有功能的主动过程"讲通;在此基础上让听众重新掂量"少睡一点没关系"这句话;全程把共识、争议、罕见特例分开 |
-| Desired Audience Outcome | 听众能用自己的话说出"睡眠压力"和"生物钟"两股力量各是什么、怎么互相作用,能说出 7 小时建议的来源,并能指出"睡眠清洗大脑"目前仍有争议 |
-| Core Message / Ask / Action | 睡眠不是关机,而是一段被两股力量安排好的主动工作;把它当成可以随时挪用的时间,代价是可核查的 |
-| Delivery Context | 主讲人现场讲解(科普讲座 / 公司分享 / 课堂),约 25 分钟;次要用途是讲后把文件发给听众自读 |
-| Artifact Afterlife | 传阅与复用:听众自读、被引用其中的数字、来源页可点开核查 |
+| Target Audience | Adult listeners without a biology background: office workers, parents of students, people who stay up late; they know "not sleeping enough feels bad" but have never considered that sleep has an internal structure, nor where those sleep recommendations come from |
+| Communication Intent | Explain first, persuade second: use a chain that starts from familiar experience to make clear that "sleep is an active process with structure and function"; on that basis, let listeners reconsider the sentence "a little less sleep is no big deal"; throughout, keep consensus, controversy, and rare exceptions separate |
+| Desired Audience Outcome | Listeners can say in their own words what the two forces "sleep pressure" and "circadian rhythm" each are and how they interact, can state where the 7-hour recommendation comes from, and can point out that "sleep cleans the brain" is still controversial today |
+| Core Message / Ask / Action | Sleep is not shutting down, but a stretch of active work arranged by two forces; treating it as time you can borrow at will has a verifiable cost |
+| Delivery Context | Live presentation by a speaker (popular-science lecture / company sharing / classroom), about 25 minutes; the secondary use is sending the file to listeners to read afterward |
+| Artifact Afterlife | Circulation and reuse: listeners read it themselves, its numbers are cited, and its sources page can be clicked to verify |
 | Reading Mode | presentation |
-| Content Strategy | 事实全部来自已导入的研究对(`sources/sleep_science_research.md` 与 `.facts.json`),叙述结构自由重组;不引入未溯源数字,凡范围与估算都写明;小鼠实验不改写成人类结论 |
-| Design Style | 纸层夜谈:分层剪纸的暖纸底,深夜蓝与暖橙两色各自承担固定的解释职责,每页一层新纸盖上去 |
+| Content Strategy | All facts come from the already imported research pair (`sources/sleep_science_research.md` and `.facts.json`), with the narrative structure freely reorganized; no unsourced numbers are introduced, and all ranges and estimates are stated explicitly; mouse experiments are not rewritten as human conclusions |
+| Design Style | Paper-layer night talk: a warm paper ground with layered paper cutouts, where deep-night blue and warm orange each carry a fixed explanatory duty, and each page layers on a new sheet of paper |
 | AI Image Acquisition Path | auto |
 | Generation Mode | continuous |
 | Spec Refinement | disabled |
-| Speaker Notes | enabled — 工作流默认(final Stage-2 proactive value `true`) |
-| Custom Animations | enabled — 用户在任务书中明确要求自定义动画,并要求压测原生图表的分阶段出现 |
-| Narration Audio | disabled — 工作流默认 |
+| Speaker Notes | enabled — workflow default (final Stage-2 proactive value `true`) |
+| Custom Animations | enabled — the user explicitly requested custom animations in the task brief, and also requested stress-testing the phased appearance of native charts |
+| Narration Audio | disabled — workflow default |
 | Created Date | 2026-09-10 |
 
-- **Template Application**: 采用已安装的 Science Explainer Style 的方法层:instructional 的讲解顺序、§III 的整套页面角色(熟悉的地面 → 谜题 → building block → 类比并标出失效点 → 机制 → 尺度 → 证据 → 误解 → 知识边缘 → 为什么重要 → 继续探索)、以及"每页一个想法、标题用大白话、术语首次出现处附白话释义、类比必须标出边界、图表先讲坐标轴再上数据并直接在标记上标注"的表达纪律。视觉层沿用 Style 的 paper-cut 偏好与"颜色承担固定解释职责"的规则;偏离一处:Style §VI 的 Preferred Image Rendering 写的是 `vector-illustration`,本项目改用 `paper-cut` 渲染,理由是 Style §V 已把视觉风格定为 paper-cut,而 catalog 中 paper-cut 风格的配对渲染就是 paper-cut,沿用 vector-illustration 会让插画与页面材质分裂。Style 只提供方法与视觉默认,不提供画布、结构、原型与身份,页面保持 flat 自由设计。
+- **Template Application**: Adopts the method layer of the installed Science Explainer Style: the instructional explanation order, the full set of page roles in §III (familiar ground → puzzle → building block → analogy with its breaking point marked → mechanism → scale → evidence → misconception → edge of knowledge → why it matters → continue exploring), and the expression discipline of "one idea per page, titles in plain language, a plain-language gloss wherever a term first appears, analogies must mark their boundaries, charts explain the axes first before showing data and label directly on the marks". The visual layer follows the Style's paper-cut preference and its rule that "colors carry fixed explanatory duties"; one deviation: §VI of the Style specifies `vector-illustration` for Preferred Image Rendering, while this project switches to `paper-cut` rendering because §V of the Style has already set the visual style as paper-cut, and the paired rendering for the paper-cut style in the catalog is paper-cut itself; keeping vector-illustration would split the illustrations from the page material. The Style provides only method and visual defaults, not canvas, structure, prototypes, or identity, so pages keep a flat, freely designed approach.
 
 ## II. Canvas Specification
 
@@ -35,8 +35,8 @@
 | Format | PPT 4:3 |
 | Dimensions | 1024 × 768 |
 | viewBox | `0 0 1024 768` |
-| Margins | 上下左右各 56px |
-| Content Area | x: 56–968, y: 56–712(可用宽 912,可用高 656) |
+| Margins | 56px on all sides |
+| Content Area | x: 56–968, y: 56–712 (usable width 912, usable height 656) |
 
 ## III. Visual Theme
 
@@ -45,35 +45,35 @@
 - **Mode**: custom
 - **Visual style**: custom
 - **Mode References**: instructional
-- **Mode Behavior**: 按 instructional 的分解—排序骨架讲解,但每一步都必须由上一步"欠下的问题"引出:先给共享经验,再制造谜题,之后每页只加一块必需的积木;类比页必须在同页写出类比失效的地方;结尾回到开头那个经验并重新解释它。标题写"这个想法"的白话说法,术语只在其所指之物出现之后才登场,并与白话释义同页。
+- **Mode Behavior**: Explains following the instructional decompose-then-sequence skeleton, but each step must be drawn out by the "question owed" by the previous step: first offer shared experience, then create a puzzle, after which each page adds only one necessary building block; the analogy page must state on the same page where the analogy breaks down; the ending returns to that opening experience and re-explains it. Titles give the plain-language expression of "this idea", terms appear only after the thing they refer to has appeared, and on the same page as their plain-language gloss.
 - **Visual Style References**: paper-cut
-- **Visual Style Behavior**: 每个元素都是一张剪下来的纸,层叠而非描边:形状用略不规则的 polygon/path 切边,层与层之间只用 8–12% 的柔影表示高度;暖纸底作为"桌面",内容纸盖在上面;跨页保留一条底部的夜色波浪纸带作为累积容器,同一元素在相邻页保持同位置以便叠加;顶层允许小块镂空口子(die-cut window)露出下层。装饰即层次,不额外加边框与图标网格。
-- **Theme**: 一夜是一张张叠上去的纸:白天那张纸越叠越厚(睡眠压力),另一张纸每天准点起落(生物钟),两张纸叠在一起才决定你什么时候睡着。
-- **Tone**: 温和、具体、克制;不吓唬,不许诺,不把小鼠实验说成人类结论。
+- **Visual Style Behavior**: Every element is a piece of cut paper, layered rather than outlined: shapes use slightly irregular polygon/path cut edges, and between layers only an 8–12% soft shadow indicates height; the warm paper ground serves as the "desktop", with content paper laid on top; a night-colored wavy paper band at the bottom is kept across pages as an accumulating container, and the same element keeps the same position on adjacent pages so it can be layered over; the top layer may have small die-cut windows revealing the layer beneath. Decoration is hierarchy itself, with no extra borders or icon grids.
+- **Theme**: One night is sheets of paper stacked on one another: the daytime sheet gets thicker and thicker (sleep pressure), another sheet rises and falls on schedule every day (circadian rhythm), and only the two sheets together decide when you fall asleep.
+- **Tone**: Gentle, specific, restrained; no scare tactics, no promises, and no turning mouse experiments into human conclusions.
 
 ### Color Scheme
 
 | Role | HEX | Purpose |
 | --- | --- | --- |
-| Background | #FBF5E9 | 暖纸底,所有剪纸层的"桌面" |
-| Secondary background | #F0E4CE | 第二层纸:分区块、图表底板、引文块 |
-| Primary | #2E4A7D | 固定语义=夜 / 睡眠 / 睡眠压力(Process S);深睡 N3 也用它 |
-| Accent | #E08A32 | 固定语义=光 / 清醒 / 生物钟(Process C);仅用于大色块与标记,不做小字 |
-| Secondary accent | #B4553E | 固定语义=REM(做梦)与风险提示;可做正文级小字 |
-| Body text | #2A2622 | 正文与标题墨色 |
-| Secondary text | #5C554C | 注释、图注、脚注、来源行 |
-| Divider | #D9C9AC | 纸层切边、细分隔线 |
-| Surface | #FFFDF7 | 最上层纸(卡片 / 图表面板)的纸面 |
-| Block shade | #E6D8BE | 纸层落影与底纹块,比 Divider 深一档 |
-| Light sleep | #6E8FBF | 固定语义=浅睡 N1/N2,是 Primary 的浅一档,与深睡形成同族梯度 |
+| Background | #FBF5E9 | Warm paper ground, the "desktop" of all paper-cut layers |
+| Secondary background | #F0E4CE | Second paper layer: section blocks, chart backplates, quotation blocks |
+| Primary | #2E4A7D | Fixed meaning = night / sleep / sleep pressure (Process S); deep sleep N3 also uses it |
+| Accent | #E08A32 | Fixed meaning = light / wakefulness / circadian rhythm (Process C); used only for large color blocks and marks, not for small text |
+| Secondary accent | #B4553E | Fixed meaning = REM (dreaming) and risk warnings; may be used for small body-level text |
+| Body text | #2A2622 | Ink color for body text and titles |
+| Secondary text | #5C554C | Annotations, captions, footnotes, source lines |
+| Divider | #D9C9AC | Paper-layer cut edges, fine dividing lines |
+| Surface | #FFFDF7 | Paper surface of the topmost layer (cards / chart panels) |
+| Block shade | #E6D8BE | Paper-layer cast shadow and texture blocks, one step darker than Divider |
+| Light sleep | #6E8FBF | Fixed meaning = light sleep N1/N2; one step lighter than Primary, forming a same-family gradient with deep sleep |
 
 ### AI Image Strategy
 
 - **Image Rendering**: custom
 - **Image Rendering References**: paper-cut
-- **Mood**: 温暖、可触摸、手工感——像 Eric Carle 绘本里那种用彩色卡纸剪贴出来的夜晚场景。
-- **Visual**: 彩色卡纸剪贴:形状由略不规则的剪切边定义,不画轮廓线;每层纸带 10–15% 纸纹,层与层之间落 8–12% 柔影;造型极简到能一眼认出的程度,不追求写实。所有插画都要在解释一件事(容器里的水位、被挡住的接收口、方向盘上打盹的手),不出现漂浮分子、发光大脑、实验室器皿这类只标示学科不解释内容的装饰。
-- **Image Rendering Behavior**: 以 paper-cut 渲染为唯一基底:线条=无轮廓,只有纸的剪切边;纹理=每张纸 12% 纸纹;深度=层间 10% 柔影,禁止渐变与投射高光;材质=哑光卡纸;情绪=暖、手作、夜晚但不阴郁。图内不出现任何文字。
+- **Mood**: Warm, touchable, handmade—like the night scenes cut and pasted from colored cardstock in an Eric Carle picture book.
+- **Visual**: Colored-cardstock cut-outs: shapes defined by slightly irregular cut edges, with no outline strokes; each paper layer carries 10–15% paper texture, and 8–12% soft shadows fall between layers; forms are minimal to the point of being recognizable at a glance, not aiming for realism. Every illustration must explain something (the water level in a vessel, a blocked receptor, a hand dozing on a steering wheel), and there must be no decorative floating molecules, glowing brains, lab vessels, or similar elements that merely signal a discipline without explaining content.
+- **Image Rendering Behavior**: paper-cut rendering as the sole base: lines = no outlines, only the cut edges of paper; texture = 12% paper texture on each sheet; depth = 10% soft shadow between layers, with gradients and cast highlights forbidden; material = matte cardstock; mood = warm, handmade, nighttime but not gloomy. No text appears inside any image.
 
 ## IV. Typography System
 
@@ -81,14 +81,14 @@
 
 | Role | Character (Reference) | Primary | English if non-English | Fallback tail |
 | --- | --- | --- | --- | --- |
-| Title | 温暖、人文的无衬线;标题可坐在剪纸横幅上 | Microsoft YaHei | Trebuchet MS | sans-serif |
-| Body | 高易读的无衬线,远距离可读 | Microsoft YaHei | Verdana | sans-serif |
-| Data | 数字必须是等高数字,图表刻度与英文缩写在此角色 | Microsoft YaHei | Verdana | sans-serif |
+| Title | Warm, humanist sans-serif; titles can sit on a paper-cut banner | Microsoft YaHei | Trebuchet MS | sans-serif |
+| Body | Highly legible sans-serif, readable from a distance | Microsoft YaHei | Verdana | sans-serif |
+| Data | Numbers must be lining figures; chart scales and English abbreviations use this role | Microsoft YaHei | Verdana | sans-serif |
 
 - **Title stack**: `Microsoft YaHei, Trebuchet MS, sans-serif`
 - **Body stack**: `Microsoft YaHei, Verdana, sans-serif`
 - **Data stack**: `Microsoft YaHei, Verdana, sans-serif`
-- **Role rationale**: 中文面只用一款(微软雅黑)是有意的——讲堂后排的可读性优先于字族对比,层级由字号、字重与颜色承担;拉丁面分两支:标题走 Trebuchet MS 取其人文的暖调,正文与数据走 Verdana 取其等高数字与远距离辨识度,避免 Georgia 一类旧式数字在图表中高低不齐。
+- **Role rationale**: Using only one face for the Chinese side (Microsoft YaHei) is intentional—readability from the back row of a lecture hall takes priority over family contrast, and hierarchy is carried by size, weight, and color; the Latin side splits into two: titles use Trebuchet MS for its humanist warmth, while body and data use Verdana for its lining figures and distant legibility, avoiding old-style figures like Georgia's that sit unevenly in charts.
 
 ### Font Size Hierarchy
 
@@ -107,11 +107,11 @@
 
 ### Deck-wide Direction
 
-- **Hierarchy direction**: 视线先落在页面唯一的那个视觉物(插画、图表或大数字),再向下读一行白话结论;标题在顶部横幅纸上,是入口不是重点。
-- **Composition tendency**: 每页一个想法一个视觉;大量留白由暖纸底承担;避免卡片网格与并列多栏,除非内容本身就是并列。
-- **Cross-page continuity**: 底部的夜色波浪纸带贯穿全卷,水位/曲线类元素在相邻页保持同一位置累积;颜色的语义职责全卷固定不变(蓝=睡眠压力/夜,橙=光/生物钟,赤陶=REM 与风险)。
-- **Spacing posture**: breathing 为主,数据页与证据页允许 dense。
-- **Spacing anchors**: 页边距 56px;块间距 32px;栏间距 40px;圆角 12px;正文行高 42px。
+- **Hierarchy direction**: The gaze lands first on the page's single visual object (illustration, chart, or big number), then reads downward to one plain-language conclusion line; the title sits on the top banner paper and is an entry point, not the focus.
+- **Composition tendency**: One idea, one visual per page; ample whitespace is carried by the warm paper ground; avoid card grids and side-by-side multiple columns unless the content itself is parallel.
+- **Cross-page continuity**: The night-colored wavy paper band at the bottom runs through the whole deck, and water-level/curve-type elements keep the same position on adjacent pages as they accumulate; the semantic duties of colors stay fixed throughout the deck (blue = sleep pressure/night, orange = light/circadian rhythm, terracotta = REM and risk).
+- **Spacing posture**: mostly breathing, with data pages and evidence pages allowed to be dense.
+- **Spacing anchors**: page margin 56px; block gap 32px; column gutter 40px; corner radius 12px; body line height 42px.
 
 ## VI. Icon Usage Specification
 
@@ -119,49 +119,49 @@
 
 | Icon Path | Suitable Scenarios |
 | --- | --- |
-| tabler-filled/moon | 夜 / 睡眠状态标记 |
-| tabler-filled/sun | 白天 / 光照输入 |
-| tabler-filled/mug | 咖啡因 |
-| tabler-filled/clock | 时长与时刻 |
-| tabler-filled/bed | 就寝 / 睡眠时段 |
-| tabler-filled/alert-triangle | 风险与警示 |
-| tabler-filled/book | 继续阅读的来源 |
-| tabler-filled/link | 可点开的外部链接 |
-| tabler-filled/droplet | 腺苷 / 水位隐喻 |
-| tabler-filled/steering-wheel | 驾驶场景 |
-| tabler-filled/calendar-week | 工作日与周末的节律 |
-| tabler-filled/microscope | 实验与证据 |
-| tabler-filled/bulb | 想法 / 结论 |
-| tabler-filled/hourglass | 半衰期与流逝 |
+| tabler-filled/moon | Night / sleep-state marker |
+| tabler-filled/sun | Daytime / light input |
+| tabler-filled/mug | Caffeine |
+| tabler-filled/clock | Duration and time of day |
+| tabler-filled/bed | Bedtime / sleep period |
+| tabler-filled/alert-triangle | Risk and warning |
+| tabler-filled/book | Sources for further reading |
+| tabler-filled/link | Clickable external links |
+| tabler-filled/droplet | Adenosine / water-level metaphor |
+| tabler-filled/steering-wheel | Driving scenario |
+| tabler-filled/calendar-week | Weekday and weekend rhythm |
+| tabler-filled/microscope | Experiments and evidence |
+| tabler-filled/bulb | Ideas / conclusions |
+| tabler-filled/hourglass | Half-life and passage of time |
 
 ## VII. Visualization Reference List
 
 | Page | Family | Template | Usage |
 | --- | --- | --- | --- |
-| P04 | chart | donut_chart | 一夜里四个睡眠阶段各占多少 |
-| P05 | chart | line_chart | 一整夜的睡眠深度如何在四到五个周期里起伏 |
-| P09 | chart | line_chart | 咖啡因按约 5 小时半衰期衰减 |
-| P10 | chart | horizontal_bar_chart | 各年龄段的每日建议睡眠时长区间 |
-| P12 | table | comparison_matrix | 两个常见说法与实际证据的逐条对照 |
+| P04 | chart | donut_chart | How much of one night each of the four sleep stages takes up |
+| P05 | chart | line_chart | How sleep depth over a whole night rises and falls across four to five cycles |
+| P09 | chart | line_chart | Caffeine decaying with a half-life of about 5 hours |
+| P10 | chart | horizontal_bar_chart | Recommended daily sleep-duration ranges by age group |
+| P12 | table | comparison_matrix | Item-by-item comparison of two common claims with the actual evidence |
 
 ## VIII. Image Resource List
 
 | Filename | Dimensions | Ratio | Purpose | Type | Image pattern | Crop Policy | Acquire Via | Status | Reference | text_policy | page_role |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| cover_night_third.jpg | 1920x1072 | 16:9 | 封面主视觉:夜色里被剪成三段的一天,其中一段是睡眠 | Illustration | 满幅横带压在封面下半,标题压在其上方的暖纸空处 | adaptive | ai | Generated | 剪纸夜晚:一条水平的时间带被剪成三段,最左那段是深蓝的夜,城市与床的极简剪影卧在夜段里;不要文字与刻度 | none | hero_page |
-| el_night_window.png | 781x765 | 781:765 | 熟悉的地面:夜里亮着的窗与一张床 | Illustration | 放在页面右侧,与左侧的白话句子并排 | no-crop | slice | Generated | 切自 sheet_elements_a.png 左上格 | none | local |
-| el_water_vessel.png | 670x811 | 670:811 | 类比与机制:一个装着水的容器,水位越醒越高 | Illustration | 页面中部偏右,水位线与相邻页保持同一高度以便承接 | no-crop | slice | Generated | 切自 sheet_elements_a.png 右上格;与 el_tide_arc 同族,可在相邻页共存 | none | local |
-| el_tide_arc.png | 866x609 | 866:609 | 类比:每天准点起落的潮汐弧线与太阳月亮 | Illustration | 压在容器元素之上或之侧,表示两股力量叠加 | no-crop | slice | Generated | 切自 sheet_elements_a.png 左下格 | none | local |
-| el_coffee_block.png | 816x694 | 816:694 | 机制:一只杯子挡住了一个接收口 | Illustration | 与咖啡因衰减图表同页,置于图表标题一侧 | no-crop | slice | Generated | 切自 sheet_elements_a.png 右下格 | none | local |
-| el_wheel_nod.png | 663x835 | 663:835 | 证据:方向盘与一只垂下的手 | Illustration | 与困倦驾驶的大数字并排,数字为主图为辅 | no-crop | slice | Generated | 切自 sheet_elements_b.png 左上格 | none | local |
-| el_two_papers_question.png | 836x546 | 836:546 | 知识边缘:两张方向相反的纸并排,中间留空 | Illustration | 居中,两侧各留一段说明位 | no-crop | slice | Generated | 切自 sheet_elements_b.png 左下格 | none | local |
-| el_pillow_book.png | 770x614 | 770:614 | 为什么重要 / 继续探索:枕头上摊开的一本书 | Illustration | 页面一角,安静收束 | no-crop | slice | Generated | 切自 sheet_elements_b.png 右下格 | none | local |
+| cover_night_third.jpg | 1920x1072 | 16:9 | Cover key visual: a day in the night cut into three segments, one of which is sleep | Illustration | A full-width horizontal band on the lower half of the cover, with the title set in the warm-paper space above it | adaptive | ai | Generated | Paper-cut night: a horizontal time band cut into three segments, the leftmost being the deep-blue night, with minimal silhouettes of a city and a bed lying in the night segment; no text or scale marks | none | hero_page |
+| el_night_window.png | 781x765 | 781:765 | Familiar ground: a lit window at night and a bed | Illustration | Placed on the right side of the page, alongside the plain-language sentence on the left | no-crop | slice | Generated | Cut from the top-left cell of sheet_elements_a.png | none | local |
+| el_water_vessel.png | 670x811 | 670:811 | Analogy and mechanism: a vessel filled with water, the more awake the higher the level | Illustration | Center-right of the page, with the water line kept at the same height as on adjacent pages for carry-over | no-crop | slice | Generated | Cut from the top-right cell of sheet_elements_a.png; same family as el_tide_arc and may coexist on adjacent pages | none | local |
+| el_tide_arc.png | 866x609 | 866:609 | Analogy: the tidal arc that rises and falls on schedule every day, with the sun and moon | Illustration | Over or beside the vessel element, expressing the two forces stacked together | no-crop | slice | Generated | Cut from the bottom-left cell of sheet_elements_a.png | none | local |
+| el_coffee_block.png | 816x694 | 816:694 | Mechanism: a cup blocking a receptor | Illustration | On the same page as the caffeine-decay chart, placed to one side of the chart title | no-crop | slice | Generated | Cut from the bottom-right cell of sheet_elements_a.png | none | local |
+| el_wheel_nod.png | 663x835 | 663:835 | Evidence: a steering wheel and a drooping hand | Illustration | Alongside the big number on drowsy driving, the number leading and the image supporting | no-crop | slice | Generated | Cut from the top-left cell of sheet_elements_b.png | none | local |
+| el_two_papers_question.png | 836x546 | 836:546 | Edge of knowledge: two sheets of paper facing opposite ways side by side, with a gap between | Illustration | Centered, with a text slot left on each side | no-crop | slice | Generated | Cut from the bottom-left cell of sheet_elements_b.png | none | local |
+| el_pillow_book.png | 770x614 | 770:614 | Why it matters / continue exploring: a book lying open on a pillow | Illustration | In one corner of the page, a quiet close | no-crop | slice | Generated | Cut from the bottom-right cell of sheet_elements_b.png | none | local |
 
 ## X. Speaker Notes Requirements
 
 - **Generation**: enabled
 - **Filename**: match each SVG filename under `notes/`
-- **Content**: 每页讲稿承担页面刻意不写的深度:术语的第二层解释、数字的口径、类比失效的补充说明、以及到下一页的过渡句("现在我们有了水位,就可以问潮汐是什么")。事实只用 `sources/sleep_science_research.facts.json` 里的条目,讲稿不得引入页面上没有的新数字;小鼠实验在讲稿里也必须说明是小鼠。
-- **Total duration**: 约 25 分钟(每页 90–120 秒)
-- **Notes style**: 耐心的讲解口吻:先定义后使用,先类比后原理,预判听众会问的那一句并当场回答
-- **Presentation purpose**: 先解释、后说服:把睡眠讲成一个有结构、有功能的主动过程,并让听众重新掂量"少睡一点没关系"
+- **Content**: Each page's script carries the depth the page deliberately leaves unwritten: a second-layer explanation of terms, the basis of numbers, additional notes where the analogy breaks down, and a transition sentence to the next page ("now that we have the water level, we can ask what the tide is"). Facts use only the entries in `sources/sleep_science_research.facts.json`, and the script must not introduce new numbers that are not on the page; mouse experiments must also be identified as mouse experiments in the script.
+- **Total duration**: about 25 minutes (90–120 seconds per page)
+- **Notes style**: A patient explaining tone: define before using, analogy before principle, anticipating the question listeners will ask and answering it on the spot
+- **Presentation purpose**: Explain first, persuade second: present sleep as an active process with structure and function, and let listeners reconsider "a little less sleep is no big deal"

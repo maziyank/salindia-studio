@@ -15,7 +15,7 @@ keywords: [technical-manual, dark-field-grid, mechanism-first, judgment-axis, li
 
 | Property | Value |
 |---|---|
-| Style Name | Duty Manual (勤务手册) |
+| Style Name | Duty Manual |
 | Best Fit | Technical material, training courseware, operating-standard walkthroughs, and internal technical sharing that must gather rules, standards, and procedure items scattered across many documents onto one derivable axis; the audience must be able to judge on site from it rather than recite clauses |
 | Reusable Intent | Titles written as judgeable sentences; mechanism before rule; every rule traceable to the mechanism page it rests on; the reader always knows where on the axis they stand |
 | Sources | Method and visual defaults distilled from one finished technical-sharing deck; base references instructional / pyramid (method), swiss-minimal / blueprint / dark-tech (visual), blueprint / vector-illustration / digital-dashboard (image) |

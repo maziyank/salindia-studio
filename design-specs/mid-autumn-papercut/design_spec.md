@@ -9,21 +9,21 @@
 | Canvas Format | PPT 16:9 (1280×720) |
 | Page Count | 16 |
 | Primary Language | zh-CN |
-| Target Audience | 普通中文读者与听众，对中秋有生活经验但没有系统的历史知识；知道嫦娥、月饼、团圆，不知道这些说法各自出自哪一层文本 |
-| Communication Intent | 先用一条可核实的物证线索（「月饼」二字的迁徙）把中秋从习惯变成历史；再解释每一个熟悉的意象是哪一代人加上去的；最后回到今天的假期与数字，让听众看见自己正站在这条线的末端 |
-| Desired Audience Outcome | 听众能说出中秋从祭仪到节日的三个关键时点（周礼—唐诗—北宋定节），能说清「月饼」一词早于「中秋送月饼」这件事，能指出嫦娥化蟾不出自《淮南子》，并愿意在今年中秋把其中一条讲给别人听 |
-| Core Message / Ask / Action | 中秋不是一个从来如此的节日：它的每一层——礼、诗、饼、传说、灯火、名录、假期——都有可查的加入时间；认识这些时点，今晚的月亮会更好看 |
-| Delivery Context | 主：2026 年中秋前的线下文化分享，有主讲人，约 25 分钟；次：会后作为可独立阅读的图文材料在社群里传阅 |
-| Artifact Afterlife | 作为可反复取用的文化科普材料留存与转发；引用的每条史实可回溯到 sources/ 中的 fact 编号 |
+| Target Audience | Ordinary Chinese readers and listeners with lived experience of the Mid-Autumn Festival but no systematic historical knowledge; they know Chang'e, mooncakes, and reunion, but don't know which layer of text each of these claims comes from |
+| Communication Intent | First use one verifiable material clue (the migration of the word "mooncake") to turn Mid-Autumn from habit into history; then explain which generation added each familiar image; finally return to today's holiday and numbers, so listeners see they stand at the end of this line |
+| Desired Audience Outcome | Listeners can name the three key moments in Mid-Autumn's evolution from ritual to festival (Rites of Zhou—Tang poetry—Northern Song fixation), can explain that the word "mooncake" predates "giving mooncakes at Mid-Autumn," can point out that Chang'e turning into a toad does not come from the Huainanzi, and are willing to retell one of these to someone this Mid-Autumn |
+| Core Message / Ask / Action | Mid-Autumn was never always thus: every layer of it—rite, poem, cake, legend, lanterns, listings, holiday—has a traceable date of addition; knowing these dates makes tonight's moon look better |
+| Delivery Context | Primary: an offline cultural talk before Mid-Autumn 2026, with a speaker, about 25 minutes; secondary: circulated afterward in communities as independently readable illustrated material |
+| Artifact Afterlife | Kept and forwarded as reusable cultural popularization material; each cited historical fact can be traced back to a fact number in sources/ |
 | Reading Mode | balanced |
-| Content Strategy | 自由重构：源材料是按研究缺口组织的事实清单，不是页面结构；按叙事弧重新编排、补写过渡与转折，但一切可外部核实的断言只能来自已记录的 fact，不得外扩 |
-| Design Style | 月出东山 — 夜色剪纸叙事（custom narrative + custom paper-cut） |
+| Content Strategy | Free reconstruction: the source material is a list of facts organized by research gaps, not a page structure; re-sequence it along a narrative arc and add transitions and turns, but every externally verifiable assertion may only come from recorded facts, with no extrapolation |
+| Design Style | Moon Rising Over the Eastern Hills — night paper-cut narrative (custom narrative + custom paper-cut) |
 | AI Image Acquisition Path | auto |
 | Generation Mode | continuous |
 | Spec Refinement | disabled |
-| Speaker Notes | enabled — 用户显式指令（客户简报「Speaker notes on」） |
-| Custom Animations | enabled — 最新显式用户指令（客户变更：本卷作为展廊示例，需要逐对象自定义动画，不止页面转场；对象级编排在 customize-animations 阶段完成） |
-| Narration Audio | disabled — 用户显式指令（客户简报「narration off」） |
+| Speaker Notes | enabled — explicit user instruction (client brief: "Speaker notes on") |
+| Custom Animations | enabled — latest explicit user instruction (client change: this deck serves as a gallery example and needs per-object custom animation, not just page transitions; object-level choreography is completed in the customize-animations stage) |
+| Narration Audio | disabled — explicit user instruction (client brief: "narration off") |
 | Created Date | 2026-09-02 |
 
 ## II. Canvas Specification
@@ -33,8 +33,8 @@
 | Format | PPT 16:9 |
 | Dimensions | 1280 × 720 |
 | viewBox | `0 0 1280 720` |
-| Margins | 上下 56，左右 72 |
-| Content Area | x 72–1208，y 56–664 |
+| Margins | 56 top/bottom, 72 left/right |
+| Content Area | x 72–1208, y 56–664 |
 
 ## III. Visual Theme
 
@@ -42,36 +42,36 @@
 
 - **Mode**: custom
 - **Mode References**: narrative
-- **Mode Behavior**: 以 narrative 的 situation → tension → resolution 贯穿全卷，并按本题材切成四幕：第一幕给出「熟悉但说不清」的处境，第二幕用「月饼一词早于送月饼」制造第一次转折，第三幕用「化蟾不出《淮南子》」制造第二次转折（把观众的既有认知本身变成冲突），第四幕以名录、假期、数字落回当下，以苏轼的词收束情绪。页标题写成推进弧线的句子而非标签；章页只承担换幕，不承担论证。
+- **Mode Behavior**: narrative's situation → tension → resolution runs through the whole deck, cut into four acts for this subject: Act One lays out the "familiar but unexplainable" situation; Act Two makes the first turn with "the word 'mooncake' predates giving mooncakes"; Act Three makes the second turn with "the toad transformation is not in the Huainanzi" (turning the audience's existing knowledge itself into the conflict); Act Four returns to the present with listings, holidays, and numbers, closing the mood with a Su Shi ci poem. Page titles are written as sentences advancing the arc, not labels; chapter pages only carry the act change, not the argument.
 - **Visual style**: custom
 - **Visual Style References**: paper-cut
-- **Visual Style Behavior**: 完整采用 paper-cut 的分层剪纸体系——形体由略不规则的剪切边定义、不画描边，每个色值是一张纸，层与层之间落 8–12% 柔影，纸面带细颗粒；构图上用「一枚大剪圆（月）锚定画面」「模切窗口露出下层」「层叠波形纸自下而上堆叠」三种几何。唯一的定制是把 paper-cut 通常的暖白桌面换成深靛夜场：底层纸是夜，上层纸是月光金、朱砂红与米白，使剪纸的层叠关系靠明度而非暖度拉开。卡片网格被禁止性地替换为「纸片自由叠放」：内容块坐在裁切纸片上，纸片可出血、可轻微旋转、可互相压边。
-- **Theme**: 月自海面升起，一路盈满 — 全卷保留一枚剪纸月亮作为连续状态，从封面右下的一弯细牙，经各幕逐页改变相位、尺寸与位置，到末页升至画面中央成为最大的满月；云带、桂枝、远山脊三个剪纸构件在不同页复用，构成前景/中景/背景三层纸的注册深度
-- **Tone**: 沉静、有夜气、可触摸；不喜庆化，不做贺卡
+- **Visual Style Behavior**: Fully adopts paper-cut's layered cut-paper system—forms defined by slightly irregular cut edges with no strokes, each color value one sheet of paper, 8–12% soft shadow falling between layers, paper surface with fine grain; composition uses three geometries: "a large cut circle (the moon) anchoring the frame," "a die-cut window revealing the layer beneath," and "stacked wave-paper layers building up from the bottom." The only customization replaces paper-cut's usual warm-white tabletop with a deep indigo night field: the bottom sheet is night, and the upper sheets are moonlight gold, cinnabar red, and rice white, so the layering reads through luminance rather than warmth. Card grids are prohibitively replaced by "free stacking of paper scraps": content blocks sit on cut paper scraps, which may bleed, rotate slightly, and overlap one another.
+- **Theme**: The moon rising from the sea, waxing all the way — one paper-cut moon is kept as a continuous state throughout the deck, from a thin sliver at the cover's lower right, changing phase, size, and position page by page through the acts, to rising to the center of the frame as the largest full moon on the final page; three paper-cut components—cloud band, osmanthus sprig, and distant mountain ridge—are reused across pages to build the registered depth of foreground/midground/background layers
+- **Tone**: Calm, full of night air, tactile; not festive-ized, not a greeting card
 
 ### Color Scheme
 
 | Role | HEX | Purpose |
 | --- | --- | --- |
-| Background | #131A33 | 夜场底纸，全卷页面底色 |
-| Secondary background | #1E2748 | 抬起一层的靛蓝纸片，承载内容块与表格 |
-| Primary | #E8B04B | 月光金 — 主导前景纸层、页标题、关键数字、月亮本体 |
-| Accent | #D4453A | 朱砂红 — 顶层小面积剪出的强调纸片、印章式标记、转折点标注（不用于正文） |
-| Secondary accent | #7FA8C9 | 月色青 — 注释、发丝线、次级引导、水面与远山 |
-| Body text | #F2ECE0 | 米白宣纸色，正文与引文 |
-| Secondary text | #B9C2D8 | 说明文字、图注、来源标注 |
-| Divider | #33406B | 分隔线、纸片接缝、表格栏线 |
-| Surface | #26305A | 再抬一层的纸面，用于表格头、引文块等需要与 secondary background 区分的层 |
-| Scrim | #0C1026 | 压在整幅图像上的暗层，保证图上文字可读 |
-| Block shade | #0E1329 | 纸层柔影颜色，比底纸暗一档 |
+| Background | #131A33 | Night-scene ground sheet, the deck's page background color |
+| Secondary background | #1E2748 | Indigo paper scraps one layer up, carrying content blocks and tables |
+| Primary | #E8B04B | Moonlight gold — dominant foreground paper layer, page titles, key numbers, the moon itself |
+| Accent | #D4453A | Cinnabar red — small accent scraps cut from the top layer, seal-style marks, turning-point annotations (not for body text) |
+| Secondary accent | #7FA8C9 | Moonlit teal — notes, hairlines, secondary cues, water surface and distant mountains |
+| Body text | #F2ECE0 | Rice-white xuan-paper color, body text and quotations |
+| Secondary text | #B9C2D8 | Captions, figure notes, source labels |
+| Divider | #33406B | Dividers, paper seams, table column lines |
+| Surface | #26305A | A further raised paper face, used for table headers, quote blocks, and other layers that need to be distinguished from secondary background |
+| Scrim | #0C1026 | Darkening layer over full-frame images, keeping text on images readable |
+| Block shade | #0E1329 | Paper-layer soft shadow color, one step darker than the ground sheet |
 
 ### AI Image Strategy
 
 - **Image Rendering**: custom
 - **Image Rendering References**: paper-cut
-- **Visual**: 分层剪纸工艺 — 形体由略带手工不规则的剪切边界定，无任何描边；每一色为一张独立纸片，层间落 8–12% 柔影产生真实厚度；纸面带 10–15% 不透明度的纸纤维颗粒；造型简化为可辨的剪纸而非插画。全部元素在夜靛底纸上以月光金、朱砂红、米白、月色青四张纸构成
-- **Mood**: 夜里的手工灯笼纸 — 温度来自纸的质地而非色温；像民间剪纸窗花被逆光照亮，安静、可触摸、带一点仪式感
-- **Image Rendering Behavior**: 完全承接 paper-cut 预设的线质、纹理、深度与材质（剪切边、纸颗粒、层叠柔影、卡纸材质），只把它的默认暖白底纸换成本卷的深靛夜场，并规定层叠对比靠明度差建立；人物一律为剪影级简化，不做面部细节。
+- **Visual**: Layered paper-cut craft — forms defined by slightly hand-irregular cut boundaries, with no strokes at all; each color is a separate sheet of paper, with 8–12% soft shadow between layers producing real thickness; paper surface has 10–15% opacity paper-fiber grain; shapes are simplified into recognizable paper cuts rather than illustrations. All elements are built on the night-indigo ground sheet from four sheets: moonlight gold, cinnabar red, rice white, and moonlit teal
+- **Mood**: Handmade lantern paper at night — warmth comes from the texture of the paper rather than color temperature; like folk paper-cut window flowers backlit, quiet, tactile, with a hint of ceremony
+- **Image Rendering Behavior**: Fully inherits the paper-cut preset's line quality, texture, depth, and material (cut edges, paper grain, layered soft shadows, cardstock material), changing only its default warm-white ground sheet to this deck's deep indigo night field, and specifying that layering contrast be built through luminance differences; figures are always simplified to silhouette level, with no facial detail.
 
 ## IV. Typography System
 
@@ -79,13 +79,13 @@
 
 | Role | Character (Reference) | Primary | English if non-English | Fallback tail |
 | --- | --- | --- | --- | --- |
-| Title | 楷体书写体 / 有笔锋的中文标题字 | KaiTi | Georgia | serif |
-| Body | 中性无衬线 / 屏幕与投影可读 | Microsoft YaHei | Arial | sans-serif |
-| Quote | 楷体书写体 / 古典引文 | KaiTi | Georgia | serif |
-| Data | 中性无衬线 / 表格与密集标注 | Microsoft YaHei | Arial | sans-serif |
-| Annotation | 中性无衬线 | Microsoft YaHei | Arial | sans-serif |
-| Footnote | 中性无衬线 | Microsoft YaHei | Arial | sans-serif |
-| Hero number | 衬线数字 / 有重量的西文数字 | Georgia | Georgia | serif |
+| Title | Kai script / Chinese title lettering with brushstroke character | KaiTi | Georgia | serif |
+| Body | Neutral sans / readable on screen and in projection | Microsoft YaHei | Arial | sans-serif |
+| Quote | Kai script / classical quotations | KaiTi | Georgia | serif |
+| Data | Neutral sans / tables and dense annotations | Microsoft YaHei | Arial | sans-serif |
+| Annotation | Neutral sans | Microsoft YaHei | Arial | sans-serif |
+| Footnote | Neutral sans | Microsoft YaHei | Arial | sans-serif |
+| Hero number | Serif figures / weighty Latin numerals | Georgia | Georgia | serif |
 
 - **Title stack**: KaiTi, Georgia, serif
 - **Body stack**: Microsoft YaHei, Arial, sans-serif
@@ -94,7 +94,7 @@
 - **Annotation stack**: Microsoft YaHei, Arial, sans-serif
 - **Footnote stack**: Microsoft YaHei, Arial, sans-serif
 - **Hero number stack**: Georgia, serif
-- **Role rationale**: `quote` 单列一族，因为全卷有六页承载古籍原文与词句，需与正文黑体形成可识别的引文层；`hero_number` 单列 Georgia，因为楷体阿拉伯数字在大字号下结构松散，而全卷有五处需要大号数字（111、518、Ⅹ-5、1.07 亿、30 万吨）。
+- **Role rationale**: `quote` gets its own family because six pages carry classical texts and poetic lines, which need an identifiable quotation layer distinct from the body sans; `hero_number` gets Georgia because Kai numerals are loose at large sizes, and five places in the deck need large numbers (111, 518, Ⅹ-5, 107 million, 300,000 tons).
 
 ### Font Size Hierarchy
 
@@ -116,11 +116,11 @@
 
 ### Deck-wide Direction
 
-- **Hierarchy direction**: 每页先有一个占据视觉重量的剪纸物件（月、饼、人物或整幅夜景），再由它引出一句判断句标题，最后才是解释文字；视线自图向文、自上而下或自右向左（跟随月亮所在的一侧）
-- **Composition tendency**: 内容坐在裁切纸片上而不是卡片网格里；纸片允许出血、轻微旋转、互相压边；每页至少有一处「模切窗口」或「大剪圆」承担聚焦；禁止把一页平均切成等宽等重的多列格子
-- **Cross-page continuity**: 月亮相位与位置构成全卷唯一的连续状态；云带、桂枝、远山脊三个剪纸构件跨页复用并改变尺度与角度；四枚剪纸字（中秋 / 月夕 / 月饼 / 团圆）分别落在封面与三处换幕点
-- **Spacing posture**: 随 page_rhythm 变化 — anchor 页大量留出夜场底纸，dense 页允许纸片贴近但保持层间柔影可见，breathing 页只留一件主物加一句话
-- **Spacing anchors**: 页边距 72px；块间距 32px；分栏间隙 40px；圆角半径 0px（剪纸不留圆角，边界靠不规则剪切路径）；正文行高 1.65
+- **Hierarchy direction**: Each page starts with a paper-cut object carrying the visual weight (moon, cake, figure, or a full night scene), which then introduces a declarative title, and only last comes the explanatory text; the eye moves from image to text, top-down or right-to-left (following the side where the moon is)
+- **Composition tendency**: Content sits on cut paper scraps rather than in a card grid; scraps may bleed, rotate slightly, and overlap; every page has at least one "die-cut window" or "large cut circle" doing the focusing; cutting a page evenly into equal-width, equal-weight columns is forbidden
+- **Cross-page continuity**: The moon's phase and position form the deck's only continuous state; three paper-cut components—cloud band, osmanthus sprig, and distant mountain ridge—are reused across pages with changing scale and angle; four paper-cut words (Mid-Autumn / Moon Eve / Mooncake / Reunion) land on the cover and at the three act changes
+- **Spacing posture**: Varies with page_rhythm — anchor pages leave large areas of the night-field ground sheet, dense pages let scraps come close while keeping soft shadows between layers visible, breathing pages hold only one main object plus one line
+- **Spacing anchors**: page margin 72px; block gap 32px; column gap 40px; corner radius 0px (paper cuts have no rounded corners—edges rely on irregular cut paths); body line height 1.65
 
 ## VI. Icon Usage Specification
 
@@ -133,54 +133,54 @@
 
 | Page | Family | Template | Usage |
 | --- | --- | --- | --- |
-| P09 | table | comparison_matrix | 以五个流派为列、四项国标属性为行，比较广苏京潮滇的产地、饼皮工艺、口感与代表品种 |
+| P09 | table | comparison_matrix | Five schools as columns and four national-standard attributes as rows, comparing origin, crust craft, texture, and signature varieties across Guangzhou, Suzhou, Beijing, Chaozhou, and Yunnan |
 
 ## VIII. Image Resource List
 
 | Filename | Dimensions | Ratio | Purpose | Type | Image pattern | Crop Policy | Acquire Via | Status | Reference | text_policy | page_role |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| cover_night_field.jpg | 2752×1536 | 18:10 | 封面整幅夜景底纸（干净全画布底层） | Scene | 满版铺底，标题与剪纸构件叠在其上；底层不含主体，主体由透明切片承担 | no-crop | ai | Generated | 层叠剪纸的夜海与远岸：底部两三层波形纸构成海面，上方大片空夜，右下留出安放月牙的空区，左上三分之一保持低密度以承载竖排标题 | none | hero_page |
-| kaifeng_night_market.jpg | 2752×1536 | 18:10 | P05 北宋开封中秋夜市的整幅场景 | Scene | 满版页面场，压暗层后承载文字；右侧三分之一留安静区 | no-crop | ai | Generated | 层叠剪纸的宋代城市夜市：酒楼台榭剪影、彩楼欢门、密集的灯与人形剪影自下而上堆叠三层，右上留出被云半掩的月位 | none | hero_page |
-| moon_full.png | 495×500 | 10:10 | 满月 — 连续状态的终点 | Illustration element | 大剪圆锚定画面，可被文字压边或出血 | no-crop | slice | Generated | 由 sheet_moon.png 第 1 行第 1 格切出 | none | local |
-| moon_gibbous.png | 490×492 | 10:10 | 盈凸月 — 换幕点的状态 | Illustration element | 小剪圆置于页角，随幕次改变位置 | no-crop | slice | Generated | 由 sheet_moon.png 第 1 行第 2 格切出 | none | local |
-| moon_half.png | 254×500 | 10:20 | 上弦月 — 用作模切窗口 | Illustration element | 作为剪出的圆形窗口，露出下层纸与文字 | no-crop | slice | Generated | 由 sheet_moon.png 第 1 行第 3 格切出 | none | local |
-| moon_crescent.png | 426×508 | 16:19 | 细牙月 — 连续状态的起点 | Illustration element | 封面右下低位，小而偏，留出上升空间 | no-crop | slice | Generated | 由 sheet_moon.png 第 2 行第 1 格切出 | none | local |
-| moon_veiled.png | 653×464 | 24:17 | 被云半掩的月 | Illustration element | 与云带叠压，作夜市页右上角的呼吸口 | no-crop | slice | Generated | 由 sheet_moon.png 第 2 行第 2 格切出 | none | local |
-| moon_reflection.png | 490×490 | 1:1 | 水面月影 | Illustration element | 置于页面下缘并被波形纸压住一半，暗示泛舟与照无眠 | no-crop | slice | Generated | 由 sheet_moon.png 第 2 行第 3 格切出 | none | local |
-| cloud_band.png | 647×275 | 14:6 | 祥云带 — 中景纸层 | Illustration element | 横向掠过页面，压在月与文字之间建立中景 | no-crop | slice | Generated | 由 sheet_moon.png 第 3 行第 1 格切出 | none | local |
-| osmanthus_sprig.png | 483×500 | 23:24 | 桂枝 — 角部构件 | Illustration element | 自页角斜出，可出血，跨页改变角度与尺度 | no-crop | slice | Generated | 由 sheet_moon.png 第 3 行第 2 格切出 | none | local |
-| mountain_ridge.png | 621×191 | 13:4 | 远山脊 — 背景纸层 | Illustration element | 贴页面下缘的最底一层剪纸，建立地平线 | no-crop | slice | Generated | 由 sheet_moon.png 第 3 行第 3 格切出 | none | local |
-| change_e.png | 755×633 | 19:16 | 嫦娥奔月剪影 | Illustration element | 主体人物，可被标题压边，形成前景层 | no-crop | slice | Generated | 由 sheet_legend.png 第 1 行第 1 格切出 | none | local |
-| wu_gang.png | 393×706 | 10:18 | 吴刚伐桂剪影 | Illustration element | 与桂树成对放置，体现「树创随合」的循环 | no-crop | slice | Generated | 由 sheet_legend.png 第 1 行第 2 格切出 | none | local |
-| osmanthus_tree.png | 704×623 | 17:15 | 月中桂树 | Illustration element | 与吴刚同页，作为被砍与复合的对象 | no-crop | slice | Generated | 由 sheet_legend.png 第 1 行第 3 格切出 | none | local |
-| jade_rabbit.png | 524×605 | 13:15 | 玉兔捣药 | Illustration element | 长跪姿态，置于月轮之内或之侧 | no-crop | slice | Generated | 由 sheet_legend.png 第 2 行第 1 格切出 | none | local |
-| toad.png | 579×481 | 12:10 | 蟾蜍 | Illustration element | 小件，与嫦娥并置以标出「化蟾」这一后加层 | no-crop | slice | Generated | 由 sheet_legend.png 第 2 行第 2 格切出 | none | local |
-| elixir_jar.png | 408×508 | 12:15 | 不死药壶 | Illustration element | 小件，作为叙述起点的物证 | no-crop | slice | Generated | 由 sheet_legend.png 第 2 行第 3 格切出 | none | local |
-| fire_dragon.png | 797×912 | 14:16 | 大坑舞火龙 | Illustration element | 习俗页最大的一件，斜向贯穿并可出血 | no-crop | slice | Generated | 由 sheet_custom.png 第 1 行第 1 格切出 | none | local |
-| lantern_tower.png | 624×912 | 13:19 | 烧塔 / 瓦子灯 | Illustration element | 与火龙成组，尺度小一档 | no-crop | slice | Generated | 由 sheet_custom.png 第 1 行第 2 格切出 | none | local |
-| lantern_pole.png | 376×932 | 2:5 | 树中秋彩灯高杆 | Illustration element | 竖向构件，用于打断横向节奏 | no-crop | slice | Generated | 由 sheet_custom.png 第 2 行第 1 格切出 | none | local |
-| dice_bowl.png | 821×636 | 22:17 | 博饼骰碗 | Illustration element | 俯视小件，作为「玩法」一节的语义提示 | no-crop | slice | Generated | 由 sheet_custom.png 第 2 行第 2 格切出 | none | local |
-| rabbit_lord.png | 891×1755 | 10:20 | 兔儿爷泥塑 | Illustration element | 名录页的单一主角，正面端坐 | no-crop | slice | Generated | 由 sheet_figures.png 第 1 格切出 | none | local |
-| walking_pair.png | 934×1678 | 10:18 | 走月的一对行人 | Illustration element | 小尺度人形剪影，跨页复用于临安与习俗两页 | no-crop | slice | Generated | 由 sheet_figures.png 第 2 格切出 | none | local |
-| cake_guang.png | 611×635 | 23:24 | 广式月饼 | Illustrated icon | 与表格首列对齐的行标识，不进容器 | no-crop | slice | Generated | 由 sheet_mooncake.png 第 1 行第 1 格切出 | none | local |
-| cake_su.png | 629×503 | 10:8 | 苏式月饼 | Illustrated icon | 同上；另在 P08 放大作为「南宋点心」的物证 | no-crop | slice | Generated | 由 sheet_mooncake.png 第 1 行第 2 格切出 | none | local |
-| cake_jing.png | 602×592 | 10:10 | 京式月饼 | Illustrated icon | 同上；另在 P08 放大作为「明代馈赠」的物证 | no-crop | slice | Generated | 由 sheet_mooncake.png 第 1 行第 3 格切出 | none | local |
-| cake_chao.png | 599×604 | 10:10 | 潮式月饼 | Illustrated icon | 与表格首列对齐的行标识 | no-crop | slice | Generated | 由 sheet_mooncake.png 第 2 行第 1 格切出 | none | local |
-| cake_dian.png | 633×504 | 10:8 | 滇式月饼 | Illustrated icon | 与表格首列对齐的行标识 | no-crop | slice | Generated | 由 sheet_mooncake.png 第 2 行第 2 格切出 | none | local |
-| cake_mold.png | 678×638 | 17:16 | 木质月饼模子 | Illustration element | 章页与转折页的主物件，可大幅出血 | no-crop | slice | Generated | 由 sheet_mooncake.png 第 2 行第 3 格切出 | none | local |
-| letter_zhongqiu.png | 874×615 | 17:12 | 剪纸美术字「中秋」 | Decorative lettering | 封面显示层，与原生标题分置两处 | no-crop | slice | Generated | 由 sheet_lettering.png 第 1 行第 1 格切出；原生标题另行保留 | embedded | local |
-| letter_yuexi.png | 845×620 | 15:11 | 剪纸美术字「月夕」 | Decorative lettering | 第一幕章页的幕标 | no-crop | slice | Generated | 由 sheet_lettering.png 第 1 行第 2 格切出；章名另有原生文字 | embedded | local |
-| letter_yuebing.png | 871×614 | 17:12 | 剪纸美术字「月饼」 | Decorative lettering | 第二幕章页的幕标 | no-crop | slice | Generated | 由 sheet_lettering.png 第 2 行第 1 格切出；章名另有原生文字 | embedded | local |
-| letter_tuanyuan.png | 855×606 | 24:17 | 剪纸美术字「团圆」 | Decorative lettering | 末页的收束标记 | no-crop | slice | Generated | 由 sheet_lettering.png 第 2 行第 2 格切出；结语另有原生文字 | embedded | local |
-| cover_night_field_dawn.jpg | 1600×893 | 18:10 | 末页的同场景低能量变体 | Derivative | 满版铺底，比封面暗一档、偏金，作为首尾呼应的同一片海 | no-crop | ai | Generated | Derived from cover_night_field.jpg; treatment=duotone+brightness | none | local |
-| mooncake_mold_wash.png | 678×638 | 17:16 | 表格页背后的超大低对比纹样 | Derivative | 放大出血的背景纹样，压在表格之下不与文字争对比 | no-crop | ai | Generated | Derived from cake_mold.png; treatment=grayscale+brightness+fit | none | local |
-| changee_flight_scrim.png | 755×633 | 19:16 | 嫦娥页的远层虚影 | Derivative | 同一主体的远层：巨大、低对比，与前景清晰切片形成注册深度 | no-crop | ai | Generated | Derived from change_e.png; treatment=desaturate+brightness | none | local |
+| cover_night_field.jpg | 2752×1536 | 18:10 | Cover full-frame night-scene ground sheet (clean full-canvas base layer) | Scene | Full-bleed ground, with the title and paper-cut components overlaid; the base layer holds no subject, the subject is carried by transparent cutouts | no-crop | ai | Generated | A layered paper-cut night sea and far shore: two or three waves of paper at the bottom form the sea surface, a large expanse of empty night above, an open area at the lower right reserved for the crescent, and the upper-left third kept low-density to carry the vertical title | none | hero_page |
+| kaifeng_night_market.jpg | 2752×1536 | 18:10 | P05 full-frame scene of the Northern Song Kaifeng Mid-Autumn night market | Scene | Full-page field, bearing text after the darkening layer; a quiet area left in the right third | no-crop | ai | Generated | A layered paper-cut Song-dynasty city night market: silhouettes of tavern terraces, decorated archways, and dense lanterns and human silhouettes stacked in three layers from the bottom up, with the moon position left in the upper right half-veiled by clouds | none | hero_page |
+| moon_full.png | 495×500 | 10:10 | Full moon — the endpoint of the continuous state | Illustration element | A large cut circle anchoring the frame, which text may overlap or bleed over | no-crop | slice | Generated | Cut from sheet_moon.png row 1 cell 1 | none | local |
+| moon_gibbous.png | 490×492 | 10:10 | Waxing gibbous moon — the state at act changes | Illustration element | A small cut circle placed at a page corner, changing position with each act | no-crop | slice | Generated | Cut from sheet_moon.png row 1 cell 2 | none | local |
+| moon_half.png | 254×500 | 10:20 | First-quarter moon — used as a die-cut window | Illustration element | A cut circular window revealing the layer beneath and the text | no-crop | slice | Generated | Cut from sheet_moon.png row 1 cell 3 | none | local |
+| moon_crescent.png | 426×508 | 16:19 | Thin crescent — the starting point of the continuous state | Illustration element | Low at the cover's lower right, small and off-center, leaving room to rise | no-crop | slice | Generated | Cut from sheet_moon.png row 2 cell 1 | none | local |
+| moon_veiled.png | 653×464 | 24:17 | Moon half-veiled by clouds | Illustration element | Overlaps the cloud band, serving as the breathing space in the night-market page's upper right | no-crop | slice | Generated | Cut from sheet_moon.png row 2 cell 2 | none | local |
+| moon_reflection.png | 490×490 | 1:1 | Moon reflection on the water | Illustration element | Placed at the page's lower edge and half-covered by wave paper, hinting at boating and sleepless gazing | no-crop | slice | Generated | Cut from sheet_moon.png row 2 cell 3 | none | local |
+| cloud_band.png | 647×275 | 14:6 | Auspicious cloud band — midground paper layer | Illustration element | Sweeps horizontally across the page, sitting between the moon and the text to establish the midground | no-crop | slice | Generated | Cut from sheet_moon.png row 3 cell 1 | none | local |
+| osmanthus_sprig.png | 483×500 | 23:24 | Osmanthus sprig — corner component | Illustration element | Angles out from a page corner, may bleed, changes angle and scale across pages | no-crop | slice | Generated | Cut from sheet_moon.png row 3 cell 2 | none | local |
+| mountain_ridge.png | 621×191 | 13:4 | Distant mountain ridge — background paper layer | Illustration element | The bottom-most paper-cut layer hugging the page's lower edge, establishing the horizon | no-crop | slice | Generated | Cut from sheet_moon.png row 3 cell 3 | none | local |
+| change_e.png | 755×633 | 19:16 | Chang'e flying to the moon, in silhouette | Illustration element | The main figure, which the title may overlap, forming the foreground layer | no-crop | slice | Generated | Cut from sheet_legend.png row 1 cell 1 | none | local |
+| wu_gang.png | 393×706 | 10:18 | Wu Gang felling the osmanthus tree, in silhouette | Illustration element | Placed as a pair with the tree, expressing the "no sooner cut than healed" cycle | no-crop | slice | Generated | Cut from sheet_legend.png row 1 cell 2 | none | local |
+| osmanthus_tree.png | 704×623 | 17:15 | The osmanthus tree on the moon | Illustration element | On the same page as Wu Gang, as the object that is cut and regrows | no-crop | slice | Generated | Cut from sheet_legend.png row 1 cell 3 | none | local |
+| jade_rabbit.png | 524×605 | 13:15 | Jade Rabbit pounding the elixir | Illustration element | In a kneeling pose, placed inside or beside the moon disc | no-crop | slice | Generated | Cut from sheet_legend.png row 2 cell 1 | none | local |
+| toad.png | 579×481 | 12:10 | Toad | Illustration element | A small piece, juxtaposed with Chang'e to mark the later-added "toad transformation" layer | no-crop | slice | Generated | Cut from sheet_legend.png row 2 cell 2 | none | local |
+| elixir_jar.png | 408×508 | 12:15 | Jar of immortality elixir | Illustration element | A small piece, the material evidence at the start of the narrative | no-crop | slice | Generated | Cut from sheet_legend.png row 2 cell 3 | none | local |
+| fire_dragon.png | 797×912 | 14:16 | Tai Hang fire dragon dance | Illustration element | The largest piece on the custom page, running diagonally and allowed to bleed | no-crop | slice | Generated | Cut from sheet_custom.png row 1 cell 1 | none | local |
+| lantern_tower.png | 624×912 | 13:19 | Pagoda-burning / tile-lamp tower | Illustration element | Grouped with the fire dragon, one size smaller | no-crop | slice | Generated | Cut from sheet_custom.png row 1 cell 2 | none | local |
+| lantern_pole.png | 376×932 | 2:5 | Tall lantern poles of the "treeing Mid-Autumn" custom | Illustration element | A vertical component, used to break the horizontal rhythm | no-crop | slice | Generated | Cut from sheet_custom.png row 2 cell 1 | none | local |
+| dice_bowl.png | 821×636 | 22:17 | Bobing dice bowl | Illustration element | A small piece seen from above, serving as a semantic cue for the "how to play" section | no-crop | slice | Generated | Cut from sheet_custom.png row 2 cell 2 | none | local |
+| rabbit_lord.png | 891×1755 | 10:20 | Lord Rabbit clay figurine | Illustration element | The single protagonist of the listings page, seated frontally | no-crop | slice | Generated | Cut from sheet_figures.png cell 1 | none | local |
+| walking_pair.png | 934×1678 | 10:18 | A pair of walkers on the moon-walking stroll | Illustration element | Small-scale human silhouettes, reused across the Lin'an and custom pages | no-crop | slice | Generated | Cut from sheet_figures.png cell 2 | none | local |
+| cake_guang.png | 611×635 | 23:24 | Cantonese-style mooncake | Illustrated icon | Row label aligned with the table's first column; never placed in a container | no-crop | slice | Generated | Cut from sheet_mooncake.png row 1 cell 1 | none | local |
+| cake_su.png | 629×503 | 10:8 | Suzhou-style mooncake | Illustrated icon | Same as above; also enlarged on P08 as evidence of "Southern Song pastry" | no-crop | slice | Generated | Cut from sheet_mooncake.png row 1 cell 2 | none | local |
+| cake_jing.png | 602×592 | 10:10 | Beijing-style mooncake | Illustrated icon | Same as above; also enlarged on P08 as evidence of the "Ming-dynasty gift" | no-crop | slice | Generated | Cut from sheet_mooncake.png row 1 cell 3 | none | local |
+| cake_chao.png | 599×604 | 10:10 | Chaozhou-style mooncake | Illustrated icon | Row label aligned with the table's first column | no-crop | slice | Generated | Cut from sheet_mooncake.png row 2 cell 1 | none | local |
+| cake_dian.png | 633×504 | 10:8 | Yunnan-style mooncake | Illustrated icon | Row label aligned with the table's first column | no-crop | slice | Generated | Cut from sheet_mooncake.png row 2 cell 2 | none | local |
+| cake_mold.png | 678×638 | 17:16 | Wooden mooncake mold | Illustration element | The main object on chapter and transition pages; a large bleed is allowed | no-crop | slice | Generated | Cut from sheet_mooncake.png row 2 cell 3 | none | local |
+| letter_zhongqiu.png | 874×615 | 17:12 | Papercut lettering "Mid-Autumn" | Decorative lettering | Cover display layer, kept separate from the native title | no-crop | slice | Generated | Cut from sheet_lettering.png row 1 cell 1; the native title is retained separately | embedded | local |
+| letter_yuexi.png | 845×620 | 15:11 | Papercut lettering "Moon Eve" | Decorative lettering | Act marker on the Act I chapter page | no-crop | slice | Generated | Cut from sheet_lettering.png row 1 cell 2; the chapter name also has native text | embedded | local |
+| letter_yuebing.png | 871×614 | 17:12 | Papercut lettering "Mooncake" | Decorative lettering | Act marker on the Act II chapter page | no-crop | slice | Generated | Cut from sheet_lettering.png row 2 cell 1; the chapter name also has native text | embedded | local |
+| letter_tuanyuan.png | 855×606 | 24:17 | Papercut lettering "Reunion" | Decorative lettering | Closing marker on the final page | no-crop | slice | Generated | Cut from sheet_lettering.png row 2 cell 2; the closing also has native text | embedded | local |
+| cover_night_field_dawn.jpg | 1600×893 | 18:10 | Low-energy variant of the same scene for the final page | Derivative | A full-bleed base, one step darker and more golden than the cover, as the same sea that bookends open and close | no-crop | ai | Generated | Derived from cover_night_field.jpg; treatment=duotone+brightness | none | local |
+| mooncake_mold_wash.png | 678×638 | 17:16 | Oversized low-contrast pattern behind the table pages | Derivative | An enlarged bleeding background pattern, placed under the table so it never competes with text for contrast | no-crop | ai | Generated | Derived from cake_mold.png; treatment=grayscale+brightness+fit | none | local |
+| changee_flight_scrim.png | 755×633 | 19:16 | Far-layer ghost on the Chang'e page | Derivative | A far layer of the same subject: huge and low-contrast, registering depth against the crisp foreground cutout | no-crop | ai | Generated | Derived from change_e.png; treatment=desaturate+brightness | none | local |
 
 ## X. Speaker Notes Requirements
 
 - **Generation**: enabled
 - **Filename**: match each SVG filename under `notes/`
-- **Content**: 每页讲稿以页面上的可见状态为锚，先接上一页的悬念，再说清本页的一个判断，最后抛出通向下一页的问句；古籍引文在讲稿中口语化转述而不逐字念读；所有可外部核实的数字与年份只使用页面已引的 fact，讲稿不得引入新的外部断言
-- **Total duration**: 约 25 分钟（16 页，平均每页 80–110 秒，章页更短）
-- **Notes style**: conversational — 像和听众聊天而不是念报告，用设问制造悬念，用「差不多三分之一」这类口语化说法处理数据
-- **Presentation purpose**: 先用「月饼」一词的迁徙把中秋从习惯变成历史，再解释每个熟悉意象的加入时点，最后落回今天的假期与数字
+- **Content**: Anchor each page's notes to the visible state on the page: first pick up the cliffhanger from the previous page, then state clearly the one judgment of this page, and finally raise the question that leads to the next page; classical quotations are paraphrased conversationally rather than read word for word; every externally verifiable number and year uses only the facts already cited on the page—notes must not introduce new external claims
+- **Total duration**: about 25 minutes (16 pages, averaging 80–110 seconds each; chapter pages run shorter)
+- **Notes style**: conversational — like chatting with the audience rather than reading a report; use rhetorical questions to create suspense, and handle data with colloquial phrasing such as "roughly a third"
+- **Presentation purpose**: First use the migration of the word "mooncake" to turn Mid-Autumn from habit into history, then explain when each familiar image first joined in, and finally land back on today's holiday and numbers

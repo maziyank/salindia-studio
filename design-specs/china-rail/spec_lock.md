@@ -7,20 +7,20 @@
 
 ## communication
 - primary_language: zh-CN
-- audience: 来访的省交通运输部门代表团,熟悉交通运输统计口径,未系统读过《2024年铁道统计公报》
-- objective: 完整汇报 2024 年全国铁路的运输生产、建设、装备、路网与节能减排数据,使来访方能复述关键数值及其同比方向并说出每个数字的出处
-- core_message: 2024 年全国铁路客运创历史高位(43.12 亿人,+11.9%),货运总量稳中有升而周转量小幅回落,路网与装备继续扩张,能耗强度微升而主要污染物持续下降
+- audience: A visiting delegation from the provincial transport department, familiar with transport statistics conventions, who have not systematically read the 2024 Railway Statistical Bulletin
+- objective: Fully report 2024 national railway data on transport operations, construction, equipment, network, and energy saving and emission reduction, so that the visitors can restate the key figures and their year-over-year direction and state the source of each number
+- core_message: In 2024 national railway passenger transport reached a historic high (4.312 billion people, +11.9%), total freight volume rose steadily while turnover fell slightly, the network and equipment continued to expand, energy intensity edged up while major pollutants continued to decline
 - consumption_mode: balanced
 
 ## mode
 - mode: custom
 - mode_references: pyramid, briefing
-- mode_behavior: 开篇用 pyramid 把全年判断提到第二页,主体按 briefing 的等权板块推进,每个板块标题写成一句可复述的判断句,板块内先给数字再给结构,末页回到三条判断收束。
+- mode_behavior: Open with pyramid by bringing the annual assessment up to the second page; the body advances through equally weighted sections in briefing style, with each section title written as a restatable assertion; within each section, give the numbers first and then the structure; the final page returns to three assertions to close.
 
 ## visual_style
 - visual_style: custom
 - visual_style_references: data-journalism, swiss-minimal, photo-editorial
-- visual_style_behavior: 数据页由 data-journalism 负责多栏证据密度、边注与页底来源条,由 swiss-minimal 负责左对齐栅格、直角容器、发丝分隔线与大留白(容器一律直角,不用圆角卡片堆叠);现场页由 photo-editorial 负责整幅出血照片、压暗安静区承接文字、极小字号的边缘署名。白底高密度的数据页与深色低密度的现场页交替出现。
+- visual_style_behavior: Data pages draw on data-journalism for multi-column evidence density, margin notes, and a source strip at the bottom; swiss-minimal governs the left-aligned grid, square-cornered containers, hairline dividers, and generous whitespace (containers are always square-cornered, never stacked rounded cards); scene pages draw on photo-editorial for full-bleed photographs, a darkened quiet zone to carry text, and extremely small-format corner credits. High-density white data pages alternate with low-density dark scene pages.
 
 ## colors
 - background: #FFFFFF
@@ -99,5 +99,5 @@
 ## forbidden
 - `mask`, `<style>`, `class`, external CSS, `<foreignObject>`, `textPath`, `@font-face`, `<animate*>`, `<set>`, `<script>` / event attributes, `<iframe>`
 - HTML named entities in text; write typography as raw Unicode and escape XML reserved characters
-- 数字只用附件里的 (user)
-- 不要用 AI 生图代替真实照片 (user)
+- Use only the numbers in the attachment (user)
+- Do not use AI-generated images in place of real photographs (user)

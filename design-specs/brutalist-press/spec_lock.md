@@ -96,10 +96,10 @@
 ## forbidden
 - `mask`, `<style>`, `class`, external CSS, `<foreignObject>`, `textPath`, `@font-face`, `<animate*>`, `<set>`, `<script>` / event attributes, `<iframe>`
 - HTML named entities in text; write typography as raw Unicode and escape XML reserved characters
-- font-family 写单一具体名不要逗号栈 (user)
-- 英文 deck 不要出现 CJK 字体名做主字体 (user)
-- 不能整张彩照直贴 (user)
-- 不为原生而降级图型 (user)
-- 音效不配 (user)
-- 配对两端都不能是 Native-ready 对象 (user)
-- 入场用 entrance 家族,别全部 fade (user)
+- Write font-family as a single specific name, not a comma stack (user)
+- For English decks, do not use a CJK font name as the primary font (user)
+- Do not paste a full color photo directly (user)
+- Do not downgrade the chart type to achieve native (user)
+- Do not add audio effects (user)
+- Neither end of a pairing may be a Native-ready object (user)
+- Use the entrance family for entrances; do not fade everything (user)

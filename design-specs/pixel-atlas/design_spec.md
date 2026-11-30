@@ -9,21 +9,21 @@
 | Canvas Format | PPT 16:9 · 1280×720 |
 | Page Count | 16 |
 | Primary Language | zh-CN |
-| Target Audience | 对饮食文化感兴趣的普通观众，没有餐饮或地方志背景，认得几种早餐但说不清各自的地域、年代与做法 |
-| Communication Intent | 以图鉴形式并列陈列各地代表性早餐；每条先给可核查的地域、主料、年代、口味与吃法，再在末尾给跨地区共性与两处争议；不树立中心论点，也不排名高下 |
-| Desired Audience Outcome | 观众能逐条辨认 11 种地方早餐、说出各自城市与关键特征，知道哪些数字有出处、哪些本次没有取得可核来源，并能复述"碳水为主、一碗热汤、现做现吃"这组共性 |
-| Core Message / Ask / Action | 中国早餐是 11 张各自成立的地方名片；它们的共性在碳水主料、一碗热汤与现做现吃，差异在主料、口味与年代 |
-| Delivery Context | 主要为有主讲人的轻松科普放映（约 12 分钟）；次要为会后自行翻阅的图鉴式电子文件 |
-| Artifact Afterlife | 收入公开示例库，作为像素风图鉴式 deck 的可复用参考，需保留可编辑的原生文字与表格 |
+| Target Audience | General viewers interested in food culture, with no background in the restaurant business or local chronicles; they recognize a few breakfasts but cannot explain each one's region, era, or method |
+| Communication Intent | Present representative breakfasts from various regions side by side in the form of an atlas; each entry first gives verifiable region, main ingredients, era, flavor, and how it is eaten, then ends with cross-regional commonalities and two points of contention; no central thesis, no ranking |
+| Desired Audience Outcome | Viewers can identify each of the 11 regional breakfasts one by one, name each city and key characteristic, know which numbers are sourced and which have no verifiable source obtained this time, and can repeat the set of commonalities: "carb-dominant, a bowl of hot soup, fresh-made and eaten on the spot" |
+| Core Message / Ask / Action | Chinese breakfast is 11 distinct local calling cards; their commonalities lie in carb-based staples, a bowl of hot soup, and fresh-made on-the-spot eating, while their differences lie in ingredients, flavor, and era |
+| Delivery Context | Mainly a relaxed popular-science presentation with a live speaker (about 12 minutes); secondarily an atlas-style electronic document for browsing after the event |
+| Artifact Afterlife | Included in a public example library as a reusable reference for pixel-style atlas decks; editable native text and tables must be retained |
 | Reading Mode | balanced |
-| Content Strategy | 平衡：以研究补充件的事实为唯一内容来源，按图鉴条目重新组织；数字必须带来源年份，本次未取得可核来源的字段一律显示 NO DATA，不估算、不补写 |
-| Design Style | 8-bit 图鉴：briefing 的并列等重骨架 + pixel-art 的严格像素网格与有限色板；深色瓷砖底上放大号食物 sprite，配 HUD 属性面板与图鉴进度条 |
+| Content Strategy | Balanced: use the facts in the research supplement as the sole content source, reorganized by atlas entry; every number must carry its source year, and any field with no verifiable source obtained this time is shown as NO DATA—no estimation, no filling in |
+| Design Style | 8-bit atlas: the briefing's side-by-side, equally weighted skeleton + pixel-art's strict pixel grid and limited palette; large food sprites on a dark tiled floor with HUD stat panels and an atlas progress bar |
 | AI Image Acquisition Path | auto |
 | Generation Mode | continuous |
 | Spec Refinement | disabled |
-| Speaker Notes | enabled — 用户明确要求"带逐页演讲者备注" |
-| Custom Animations | enabled — 用户明确要求跑完终检后执行 customize-animations 并重新导出 |
-| Narration Audio | disabled — 用户未要求旁白音频；工作流默认 |
+| Speaker Notes | enabled — the user explicitly requested "speaker notes page by page" |
+| Custom Animations | enabled — the user explicitly requested running customize-animations after final QA and re-exporting |
+| Narration Audio | disabled — the user did not request narration audio; workflow default |
 | Created Date | 2026-09-03 |
 
 ## II. Canvas Specification
@@ -33,7 +33,7 @@
 | Format | PPT 16:9 |
 | Dimensions | 1280 × 720 |
 | viewBox | `0 0 1280 720` |
-| Margins | 上下左右各 64px；底部瓷砖地带占 y=656..720，正文不进入 |
+| Margins | 64px on all sides; the bottom tiled strip occupies y=656..720, body text must not enter it |
 | Content Area | x=64..1216, y=64..656 |
 
 ## III. Visual Theme
@@ -42,39 +42,39 @@
 
 - **Mode**: custom
 - **Mode References**: briefing
-- **Mode Behavior**: 用 briefing 的中性完整骨架做一本图鉴：页标题是条目名而非论断，11 张条目页形状与权重完全一致以便比对与查找，每页 core message 说这页"陈列了什么"而不是"证明了什么"；条目按图鉴编号 No.01–No.11 顺序排列，前有一页读法与共性、后有争议页与对照表，全卷不设结论页。
+- **Mode Behavior**: Use the briefing's neutral, complete skeleton to make an atlas: page titles are entry names rather than claims; the 11 entry pages share identical shape and weight for comparison and lookup; each page's core message says what this page "displays" rather than what it "proves"; entries are ordered by atlas number No.01–No.11, preceded by a page on how to read it plus commonalities and followed by a controversy page and a comparison table; the whole deck has no conclusion page.
 - **Visual style**: custom
 - **Visual Style References**: pixel-art
-- **Visual Style Behavior**: 严格像素网格、无抗锯齿、块状轮廓、无渐变无滤镜无阴影；深色夜蓝底上铺一条底部瓷砖地带，条目页由 HUD 角括号框出内容区、阶梯像素分隔线切分栏位、底部一条 11 格图鉴进度条高亮当前条目；大号食物 sprite 稳稳压住页面左侧并留出四周空白，深浅只靠调色板分层（亮顶暗底）实现。
-- **Theme**: 图鉴（Pokédex）——每页一格档案：编号、名称、城市、sprite、HUD 属性面板、要点。跨页母题是"图鉴进度条 + HUD 角括号"，在 11 张条目页上逐格推进，复用模式为固定复现、仅高亮格位变化。
-- **Tone**: 轻松、克制、可查；游戏机的中性播报感，不煽情不排名
+- **Visual Style Behavior**: Strict pixel grid, no anti-aliasing, blocky outlines, no gradients, no filters, no shadows; on a dark night-blue background sits a bottom tiled strip; entry pages frame the content area with HUD corner brackets, divide columns with stepped pixel dividers, and highlight the current entry with an 11-cell atlas progress bar at the bottom; a large food sprite sits firmly on the left of the page with whitespace around it, and depth is conveyed only by palette layering (bright top, dark bottom).
+- **Theme**: Atlas (Pokédex)—each page is one archive slot: number, name, city, sprite, HUD stat panel, key points. The recurring motif is "atlas progress bar + HUD corner brackets," advancing slot by slot across the 11 entry pages, reused as a fixed pattern with only the highlighted cell changing.
+- **Tone**: Relaxed, restrained, verifiable; the neutral announcer feel of a game console—no sentimentality, no ranking
 
 ### Color Scheme
 
 | Role | HEX | Purpose |
 | --- | --- | --- |
-| Background | `#1A1C2C` | 全卷夜蓝底，像素游戏的暗场 |
-| Secondary background | `#2B2F4A` | HUD 面板与条目卡底板 |
-| Primary | `#EF8A3C` | 主体色：食物 sprite 主色、条目编号、进度条已过格 |
-| Accent | `#FFCD4D` | 高亮：当前进度格、关键数值、题字描边亮部 |
-| Secondary accent | `#41A6B5` | 冷向标签：清淡/无辣/地域格 |
-| Body text | `#F4F0E6` | 正文暖白 |
-| Secondary text | `#A0A8C0` | 图注、来源年份、NO DATA |
-| Divider | `#4A5578` | 阶梯像素分隔线与 HUD 边框 |
-| Surface | `#232741` | 面板抬起层（属性面板内条槽） |
-| Grid | `#3A4266` | 瓷砖地带网格细线与空条槽 |
-| Outline | `#0F1020` | 1 像素深色描边（所有块状形体） |
-| Block shade | `#C25A22` | primary 的暗部像素（亮顶暗底分层） |
-| Positive | `#7BD455` | 属性条低档/清淡 |
-| Negative | `#E4453A` | 属性条高档/主辣 |
+| Background | `#1A1C2C` | Deck-wide night-blue background, the dark stage of a pixel game |
+| Secondary background | `#2B2F4A` | HUD panels and entry-card backplates |
+| Primary | `#EF8A3C` | Main color: primary color of food sprites, entry numbers, filled cells of the progress bar |
+| Accent | `#FFCD4D` | Highlight: current progress cell, key values, bright parts of lettering outlines |
+| Secondary accent | `#41A6B5` | Cool-direction tags: light flavor/no heat/regional cells |
+| Body text | `#F4F0E6` | Warm white body text |
+| Secondary text | `#A0A8C0` | Captions, source years, NO DATA |
+| Divider | `#4A5578` | Stepped pixel dividers and HUD borders |
+| Surface | `#232741` | Raised panel layer (bar grooves inside stat panels) |
+| Grid | `#3A4266` | Fine grid lines of the tiled strip and empty bar grooves |
+| Outline | `#0F1020` | 1-pixel dark outline (all blocky shapes) |
+| Block shade | `#C25A22` | Dark pixels of primary (bright-top, dark-bottom layering) |
+| Positive | `#7BD455` | Low level/light flavor of stat bars |
+| Negative | `#E4453A` | High level/high heat of stat bars |
 
 ### AI Image Strategy
 
 - **Image Rendering**: custom
 - **Image Rendering References**: pixel-art
-- **Image Rendering Behavior**: 严格 8-bit 像素网格、零抗锯齿、像素大小完全一致；限定 14 色以内的复古色板，形体为块状剪影，1 像素深色描边（填充色的更暗一档）勾定轮廓；深度只靠亮顶暗底的调色板分层，不用渐变、不用模糊、不用投影；正交或轻微俯视，无透视灭点。
-- **Visual**: 深色底上的高对比像素 sprite——食物成为可辨认的图标化实体（碗口、面条纹理、蒸汽块都由离散像素块构成），配件与 HUD 元件是同一网格上的小尺寸块状图形
-- **Mood**: 怀旧、克制、可收集——像 90 年代掌机 RPG 的道具图鉴页，物品静静躺在暗色格子里等着被翻阅
+- **Image Rendering Behavior**: Strict 8-bit pixel grid, zero anti-aliasing, completely consistent pixel size; a retro palette limited to within 14 colors; blocky silhouettes with 1-pixel dark outlines (one step darker than the fill color) defining contours; depth conveyed only by bright-top/dark-bottom palette layering, with no gradients, no blur, no drop shadows; orthogonal or slightly top-down view, no perspective vanishing point.
+- **Visual**: High-contrast pixel sprites on a dark background—food becomes recognizable iconified entities (bowl rims, noodle textures, and steam blocks are all built from discrete pixel blocks); accessories and HUD elements are small blocky shapes on the same grid
+- **Mood**: Nostalgic, restrained, collectible—like a 90s handheld-RPG item atlas page, where items lie quietly in dark slots waiting to be browsed
 
 ## IV. Typography System
 
@@ -82,15 +82,15 @@
 
 | Role | Character (Reference) | Primary | English if non-English | Fallback tail |
 | --- | --- | --- | --- | --- |
-| Title | 粗壮无衬线、块面感强，撑得住像素框 | Microsoft YaHei | Microsoft YaHei | 无（单一具体字体名） |
-| Body | 中性易读无衬线 | Microsoft YaHei | Microsoft YaHei | 无（单一具体字体名） |
-| Display | 特大标题与结尾字，与 Title 同族加粗使用 | Microsoft YaHei | Microsoft YaHei | 无（单一具体字体名） |
-| Data | 等宽机读感，承载 HUD 数值与价格年份 | Consolas | Consolas | 无（单一具体字体名） |
-| Index | 等宽机读感的图鉴编号，块面大 | Consolas | Consolas | 无（单一具体字体名） |
-| Annotation | 中性小字 | Microsoft YaHei | Microsoft YaHei | 无（单一具体字体名） |
-| Footnote | 中性最小字，承载 Fact ID 与年份 | Microsoft YaHei | Microsoft YaHei | 无（单一具体字体名） |
+| Title | Sturdy sans-serif with strong blocky mass, able to hold up the pixel frame | Microsoft YaHei | Microsoft YaHei | None (single specific font name) |
+| Body | Neutral, legible sans-serif | Microsoft YaHei | Microsoft YaHei | None (single specific font name) |
+| Display | Oversized headings and closing words, used in bold within the same family as Title | Microsoft YaHei | Microsoft YaHei | None (single specific font name) |
+| Data | Monospace, machine-readable feel, carrying HUD values and price years | Consolas | Consolas | None (single specific font name) |
+| Index | Monospace, machine-readable atlas numbers, large blocky mass | Consolas | Consolas | None (single specific font name) |
+| Annotation | Neutral small text | Microsoft YaHei | Microsoft YaHei | None (single specific font name) |
+| Footnote | Neutral smallest text, carrying Fact IDs and years | Microsoft YaHei | Microsoft YaHei | None (single specific font name) |
 
-- **Typography upgrade (Reference)**: 若目标机安装了 Press Start 2P / VT323 等点阵字，Title 与 Data 可整体替换以取得真像素字形；本次导出不依赖它，像素字形由 AI 题字承担
+- **Typography upgrade (Reference)**: If the target machine has dot-matrix fonts such as Press Start 2P / VT323 installed, Title and Data can be swapped wholesale for true pixel glyphs; this export does not depend on it, and pixel glyphs are handled by AI lettering
 - **Title stack**: Microsoft YaHei
 - **Body stack**: Microsoft YaHei
 - **Display stack**: Microsoft YaHei
@@ -98,7 +98,7 @@
 - **Index stack**: Consolas
 - **Annotation stack**: Microsoft YaHei
 - **Footnote stack**: Microsoft YaHei
-- **Role rationale**: Data 与 Index 用 Consolas 是唯一的家族切换——HUD 数值、价格与年份逐页对齐读取，图鉴编号 No.01–No.11 在 11 张条目页与结尾页反复出现且必须与中文标题拉开机读感；两者字号差一倍，故分列两个锚点。Display 与 Title 同族，只在封面与结尾的特大字号上单列锚点。
+- **Role rationale**: Using Consolas for Data and Index is the only family switch—HUD values, prices, and years are read in alignment page by page, and atlas numbers No.01–No.11 recur across the 11 entry pages and the closing page and must be given a machine-readable feel distinct from the Chinese titles; the two differ in size by a factor of two, so they are listed as two separate anchors. Display shares the same family as Title and gets its own anchor only for the oversized type on cover and closing pages.
 
 ### Font Size Hierarchy
 
@@ -118,11 +118,11 @@
 
 ### Deck-wide Direction
 
-- **Hierarchy direction**: 条目页从左侧大 sprite 起读 → 右上编号与名称 → 右中 HUD 属性面板 → 右下要点两三句 → 底部进度条定位；视线一次横穿，不做 Z 字回折
-- **Composition tendency**: 左重右轻的双区结构，左区放尺寸压场的单一 sprite 并四周留白，右区用 HUD 角括号框出信息栈；封面、共性页、争议页、表格页与结尾页各自另立构图，不套条目模板
-- **Cross-page continuity**: 底部瓷砖地带、HUD 角括号、11 格图鉴进度条在 11 张条目页上固定复现且只有高亮格变化；食物 sprite 一物一页不复用，配件与 HUD 图元跨页复用且保持同一缩放比
-- **Spacing posture**: 变化——条目页 dense、共性页与争议页 breathing、封面与结尾 anchor
-- **Spacing anchors**: 页边距 64px；块间距 32px；分栏槽 32px；圆角 0px（像素纪律，一律直角）；正文行距 36px
+- **Hierarchy direction**: Entry pages read from the large sprite on the left → number and name at top right → HUD stat panel at middle right → two or three key points at bottom right → progress bar at the bottom for orientation; the eye sweeps across once, with no Z-shaped backtracking
+- **Composition tendency**: A two-zone structure, left-heavy and right-light; the left zone holds a single dominant sprite with whitespace around it, and the right zone frames the information stack with HUD corner brackets; cover, commonalities, controversy, table, and closing pages each get their own composition and do not follow the entry template
+- **Cross-page continuity**: The bottom tiled strip, HUD corner brackets, and 11-cell atlas progress bar recur on all 11 entry pages, with only the highlighted cell changing; each food sprite is used once and not reused, while accessories and HUD elements are reused across pages at the same scale
+- **Spacing posture**: varies—dense on entry pages, breathing on commonalities and controversy pages, anchor on cover and closing pages
+- **Spacing anchors**: Page margin 64px; block spacing 32px; column gutter 32px; corner radius 0px (pixel discipline, always right angles); body line height 36px
 
 ## VI. Icon Usage Specification
 
@@ -135,59 +135,59 @@
 
 | Page | Family | Template | Usage |
 | --- | --- | --- | --- |
-| P15 | table | record_table | 把 11 条图鉴逐行对照：编号、名称、城市、碳水主料、口味标签、定型年代、可核价格 |
+| P15 | table | record_table | Compare all 11 atlas entries row by row: number, name, city, carb staple, flavor tag, era of standardization, verifiable price |
 
 ## VIII. Image Resource List
 
 | Filename | Dimensions | Ratio | Purpose | Type | Image pattern | Crop Policy | Acquire Via | Status | Reference | text_policy | page_role |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| dish_doujiao.png | 1090x1110 | 0.98:1 | No.01 豆汁焦圈主体 sprite | Illustration element | 左区大 sprite 压场，四周留白，不进容器 | no-crop | slice | Generated | 取自 sheet_food_a 第 1 格 | none | local |
-| dish_jianbing.png | 1233x987 | 1.25:1 | No.02 煎饼馃子主体 sprite | Illustration element | 左区大 sprite 压场，四周留白 | no-crop | slice | Generated | 取自 sheet_food_a 第 2 格 | none | local |
-| dish_sidajingang.png | 1254x1212 | 1.03:1 | No.03 上海四大金刚主体 sprite | Illustration element | 左区大 sprite 压场，四件并排成一组 | no-crop | slice | Generated | 取自 sheet_food_a 第 3 格 | none | local |
-| dish_reganmian.png | 1254x1211 | 1.04:1 | No.04 热干面主体 sprite | Illustration element | 左区大 sprite 压场，四周留白 | no-crop | slice | Generated | 取自 sheet_food_a 第 4 格 | none | local |
-| dish_changfen.png | 1274x1069 | 1.19:1 | No.05 广州肠粉主体 sprite | Illustration element | 左区大 sprite 压场，配蒸笼配件 | no-crop | slice | Generated | 取自 sheet_food_a 第 5 格 | none | local |
-| dish_changshafen.png | 1252x1151 | 1.09:1 | No.06 长沙米粉主体 sprite | Illustration element | 左区大 sprite 压场，四周留白 | no-crop | slice | Generated | 取自 sheet_food_a 第 6 格 | none | local |
-| dish_xiaomian.png | 1254x1212 | 1.03:1 | No.07 重庆小面主体 sprite | Illustration element | 左区大 sprite 压场，旁挂辣椒图元 | no-crop | slice | Generated | 取自 sheet_food_a 第 7 格 | none | local |
-| dish_roujiamo.png | 1233x1029 | 1.2:1 | No.08 西安肉夹馍主体 sprite | Illustration element | 左区大 sprite 压场，四周留白 | no-crop | slice | Generated | 取自 sheet_food_a 第 8 格 | none | local |
-| dish_niuroumian.png | 1254x1130 | 1.11:1 | No.09 兰州牛肉面主体 sprite | Illustration element | 左区大 sprite 压场，四周留白 | no-crop | slice | Generated | 取自 sheet_food_a 第 9 格 | none | local |
-| dish_xiaoguomixian.png | 1885x1189 | 1.59:1 | No.10 云南小锅米线主体 sprite | Illustration element | 左区大 sprite 压场，配红铜小锅配件 | no-crop | slice | Generated | 取自 sheet_food_b 第 1 格 | none | local |
-| dish_kaobaozi.png | 1721x1230 | 1.4:1 | No.11 新疆烤包子主体 sprite | Illustration element | 左区大 sprite 压场，与奶茶并置 | no-crop | slice | Generated | 取自 sheet_food_b 第 2 格 | none | local |
-| dish_naicha.png | 1640x1353 | 40:33 | No.11 咸奶茶配套 sprite | Illustration element | 与烤包子并置的次级元素，尺寸小一档 | no-crop | slice | Generated | 取自 sheet_food_b 第 3 格 | none | local |
-| dish_doufunao.png | 1640x1353 | 40:33 | 豆腐脑咸甜争议页主体 sprite | Illustration element | 页面中轴单件，左右两侧各接一路配料标注 | no-crop | slice | Generated | 取自 sheet_food_b 第 4 格 | none | local |
-| prop_bowl.png | 598x512 | 1.17:1 | 通用碗配件 | Illustration element | 共性页小图元，跨页复用同一缩放 | no-crop | slice | Generated | 取自 sheet_props 第 1 格 | none | local |
-| prop_chopsticks.png | 647x596 | 1.09:1 | 筷子配件 | Illustration element | 共性页小图元，斜置不进容器 | no-crop | slice | Generated | 取自 sheet_props 第 2 格 | none | local |
-| prop_steamer.png | 579x630 | 0.92:1 | 蒸笼配件 | Illustration element | 肠粉页次级元素，贴主 sprite 边缘 | no-crop | slice | Generated | 取自 sheet_props 第 3 格 | none | local |
-| prop_cup.png | 427x631 | 0.68:1 | 豆浆纸杯配件 | Illustration element | 四大金刚页次级元素 | no-crop | slice | Generated | 取自 sheet_props 第 4 格 | none | local |
-| prop_copperpot.png | 698x512 | 1.36:1 | 红铜小锅配件 | Illustration element | 小锅米线页次级元素 | no-crop | slice | Generated | 取自 sheet_props 第 5 格 | none | local |
-| prop_spoon.png | 529x359 | 1.47:1 | 勺配件 | Illustration element | 争议页次级元素 | no-crop | slice | Generated | 取自 sheet_props 第 6 格 | none | local |
-| hud_chili.png | 394x557 | 0.71:1 | 辣度行图标 | Illustrated icon | HUD 属性面板行首小图标，11 页复用同一尺寸 | no-crop | slice | Generated | 取自 sheet_hud 第 1 格 | none | local |
-| hud_coin.png | 536x536 | 1:1 | 价格行图标 | Illustrated icon | HUD 属性面板行首小图标 | no-crop | slice | Generated | 取自 sheet_hud 第 2 格 | none | local |
-| hud_clock.png | 536x537 | 1.0:1 | 年代行图标 | Illustrated icon | HUD 属性面板行首小图标 | no-crop | slice | Generated | 取自 sheet_hud 第 3 格 | none | local |
-| hud_rice.png | 557x515 | 1.08:1 | 口味行图标 | Illustrated icon | HUD 属性面板行首小图标 | no-crop | slice | Generated | 取自 sheet_hud 第 4 格 | none | local |
-| hud_steam.png | 475x515 | 0.92:1 | 蒸汽块图元 | Illustrated icon | 条目页 sprite 上方点缀，位置与角度逐页变化 | no-crop | slice | Generated | 取自 sheet_hud 第 5 格 | none | local |
-| hud_star.png | 557x536 | 1.04:1 | 星标图元 | Illustrated icon | 表格页与结尾页的强调点 | no-crop | slice | Generated | 取自 sheet_hud 第 6 格 | none | local |
-| hud_tile.png | 556x557 | 1.0:1 | 瓷砖块图元 | Illustrated icon | 共性页地块拼接单元 | no-crop | slice | Generated | 取自 sheet_hud 第 7 格 | none | local |
-| hud_bracket.png | 578x557 | 1.04:1 | HUD 角括号图元 | Illustrated icon | 条目页信息区四角，固定复现 | no-crop | slice | Generated | 取自 sheet_hud 第 8 格 | none | local |
-| hud_heart.png | 557x515 | 1.08:1 | 心形图元 | Illustrated icon | 结尾页收藏感点缀 | no-crop | slice | Generated | 取自 sheet_hud 第 9 格 | none | local |
-| scene_stall.png | 588x634 | 0.93:1 | 早市推车摊位 | Illustration element | 共性页右下角落地元素，接住底部瓷砖带 | no-crop | slice | Generated | 取自 sheet_scene 第 1 格 | none | local |
-| scene_signboard.png | 794x358 | 2.22:1 | 早点铺招牌灯箱 | Illustration element | 封面右上，可越出画布边缘 | no-crop | slice | Generated | 取自 sheet_scene 第 2 格 | none | local |
-| scene_steamcloud.png | 714x301 | 2.37:1 | 宽蒸汽云 | Illustration element | 封面与共性页题字后方的低对比衬底 | no-crop | slice | Generated | 取自 sheet_scene 第 3 格 | none | local |
-| scene_ground.png | 1012x347 | 2.92:1 | 瓷砖地带条 | Illustration element | 封面与结尾页底边满幅铺开 | no-crop | slice | Generated | 取自 sheet_scene 第 4 格 | none | local |
-| player_stand.png | 373x649 | 0.57:1 | 玩家小人·站立 | Illustration element | 封面地带上的人形尺度参照 | no-crop | slice | Generated | 取自 sheet_player 第 1 格 | none | local |
-| player_walk.png | 445x648 | 0.69:1 | 玩家小人·行走 | Illustration element | 图鉴进度条上的移动标记，相邻两页位置不同 | no-crop | slice | Generated | 取自 sheet_player 第 2 格 | none | local |
-| player_bowl.png | 360x649 | 0.55:1 | 玩家小人·端碗 | Illustration element | 共性页"现做现吃"一条的图示 | no-crop | slice | Generated | 取自 sheet_player 第 3 格 | none | local |
-| player_eat.png | 408x696 | 17:29 | 玩家小人·吃 | Illustration element | 结尾页与「开吃！」题字并置 | no-crop | slice | Generated | 取自 sheet_player 第 4 格 | none | local |
-| player_cheer.png | 529x696 | 0.76:1 | 玩家小人·欢呼 | Illustration element | 结尾页与「图鉴完成」题字并置 | no-crop | slice | Generated | 取自 sheet_player 第 5 格 | none | local |
-| player_sit.png | 408x588 | 0.69:1 | 玩家小人·蹲坐 | Illustration element | 争议页中立位置，坐在咸甜两侧之间 | no-crop | slice | Generated | 取自 sheet_player 第 6 格 | none | local |
-| letter_title.png | 4128x897 | 4.6:1 | 封面主标题题字「中国早餐图鉴」 | Lettering | 封面上部题字层，旁边另留原生可编辑标题 | no-crop | slice | Generated | 取自 sheet_letter_title 唯一格；精确字符串「中国早餐图鉴」 | embedded | local |
-| letter_kaichi.png | 1563x600 | 2.6:1 | 小题字「开吃！」 | Lettering | 共性页右下装饰，贴摊位元素 | no-crop | slice | Generated | 取自 sheet_letter_marks 第 1 格；精确字符串「开吃！」 | embedded | local |
-| letter_complete.png | 2526x623 | 4.05:1 | 小题字「图鉴完成」 | Lettering | 结尾页题字层，旁边另留原生可编辑标题 | no-crop | slice | Generated | 取自 sheet_letter_marks 第 2 格；精确字符串「图鉴完成」 | embedded | local |
+| dish_doujiao.png | 1090x1110 | 0.98:1 | No.01 Douzhi with Jiaoquan main sprite | Illustration element | Dominates the left zone, whitespace around, not in a container | no-crop | slice | Generated | Taken from sheet_food_a cell 1 | none | local |
+| dish_jianbing.png | 1233x987 | 1.25:1 | No.02 Jianbing Guozi main sprite | Illustration element | Dominates the left zone, whitespace around | no-crop | slice | Generated | Taken from sheet_food_a cell 2 | none | local |
+| dish_sidajingang.png | 1254x1212 | 1.03:1 | No.03 Shanghai Four Heavenly Kings main sprite | Illustration element | Dominates the left zone, four items arranged in a group | no-crop | slice | Generated | Taken from sheet_food_a cell 3 | none | local |
+| dish_reganmian.png | 1254x1211 | 1.04:1 | No.04 Hot Dry Noodles main sprite | Illustration element | Dominates the left zone, whitespace around | no-crop | slice | Generated | Taken from sheet_food_a cell 4 | none | local |
+| dish_changfen.png | 1274x1069 | 1.19:1 | No.05 Guangzhou Rice Noodle Rolls main sprite | Illustration element | Dominates the left zone, paired with a steamer accessory | no-crop | slice | Generated | Taken from sheet_food_a cell 5 | none | local |
+| dish_changshafen.png | 1252x1151 | 1.09:1 | No.06 Changsha Rice Noodles main sprite | Illustration element | Dominates the left zone, whitespace around | no-crop | slice | Generated | Taken from sheet_food_a cell 6 | none | local |
+| dish_xiaomian.png | 1254x1212 | 1.03:1 | No.07 Chongqing Xiaomian main sprite | Illustration element | Dominates the left zone, with a chili element alongside | no-crop | slice | Generated | Taken from sheet_food_a cell 7 | none | local |
+| dish_roujiamo.png | 1233x1029 | 1.2:1 | No.08 Xi'an Roujiamo main sprite | Illustration element | Dominates the left zone, whitespace around | no-crop | slice | Generated | Taken from sheet_food_a cell 8 | none | local |
+| dish_niuroumian.png | 1254x1130 | 1.11:1 | No.09 Lanzhou Beef Noodles main sprite | Illustration element | Dominates the left zone, whitespace around | no-crop | slice | Generated | Taken from sheet_food_a cell 9 | none | local |
+| dish_xiaoguomixian.png | 1885x1189 | 1.59:1 | No.10 Yunnan Small-Pot Rice Noodles main sprite | Illustration element | Dominates the left zone, paired with a red copper pot accessory | no-crop | slice | Generated | Taken from sheet_food_b cell 1 | none | local |
+| dish_kaobaozi.png | 1721x1230 | 1.4:1 | No.11 Xinjiang Roast Buns main sprite | Illustration element | Dominates the left zone, placed alongside milk tea | no-crop | slice | Generated | Taken from sheet_food_b cell 2 | none | local |
+| dish_naicha.png | 1640x1353 | 40:33 | No.11 Salted Milk Tea companion sprite | Illustration element | Secondary element placed alongside the roast buns, one size smaller | no-crop | slice | Generated | Taken from sheet_food_b cell 3 | none | local |
+| dish_doufunao.png | 1640x1353 | 40:33 | Main sprite for the savory-vs-sweet tofu pudding controversy page | Illustration element | Single piece on the page axis, with condiment labels on either side | no-crop | slice | Generated | Taken from sheet_food_b cell 4 | none | local |
+| prop_bowl.png | 598x512 | 1.17:1 | Generic bowl accessory | Illustration element | Small element on the commonalities page, reused across pages at the same scale | no-crop | slice | Generated | Taken from sheet_props cell 1 | none | local |
+| prop_chopsticks.png | 647x596 | 1.09:1 | Chopsticks accessory | Illustration element | Small element on the commonalities page, angled, not in a container | no-crop | slice | Generated | Taken from sheet_props cell 2 | none | local |
+| prop_steamer.png | 579x630 | 0.92:1 | Steamer accessory | Illustration element | Secondary element on the rice noodle rolls page, abutting the main sprite's edge | no-crop | slice | Generated | Taken from sheet_props cell 3 | none | local |
+| prop_cup.png | 427x631 | 0.68:1 | Soy milk paper cup accessory | Illustration element | Secondary element on the Four Heavenly Kings page | no-crop | slice | Generated | Taken from sheet_props cell 4 | none | local |
+| prop_copperpot.png | 698x512 | 1.36:1 | Red copper pot accessory | Illustration element | Secondary element on the small-pot rice noodles page | no-crop | slice | Generated | Taken from sheet_props cell 5 | none | local |
+| prop_spoon.png | 529x359 | 1.47:1 | Spoon accessory | Illustration element | Secondary element on the controversy page | no-crop | slice | Generated | Taken from sheet_props cell 6 | none | local |
+| hud_chili.png | 394x557 | 0.71:1 | Heat-level row icon | Illustrated icon | Small leading icon of a HUD stat panel row, reused at the same size on 11 pages | no-crop | slice | Generated | Taken from sheet_hud cell 1 | none | local |
+| hud_coin.png | 536x536 | 1:1 | Price row icon | Illustrated icon | Small leading icon of a HUD stat panel row | no-crop | slice | Generated | Taken from sheet_hud cell 2 | none | local |
+| hud_clock.png | 536x537 | 1.0:1 | Era row icon | Illustrated icon | Small leading icon of a HUD stat panel row | no-crop | slice | Generated | Taken from sheet_hud cell 3 | none | local |
+| hud_rice.png | 557x515 | 1.08:1 | Flavor row icon | Illustrated icon | Small leading icon of a HUD stat panel row | no-crop | slice | Generated | Taken from sheet_hud cell 4 | none | local |
+| hud_steam.png | 475x515 | 0.92:1 | Steam block element | Illustrated icon | Accents above the entry-page sprite, with position and angle varying page by page | no-crop | slice | Generated | Taken from sheet_hud cell 5 | none | local |
+| hud_star.png | 557x536 | 1.04:1 | Star element | Illustrated icon | Emphasis points on the table page and closing page | no-crop | slice | Generated | Taken from sheet_hud cell 6 | none | local |
+| hud_tile.png | 556x557 | 1.0:1 | Tile block element | Illustrated icon | Tiling unit for the ground blocks on the commonalities page | no-crop | slice | Generated | Taken from sheet_hud cell 7 | none | local |
+| hud_bracket.png | 578x557 | 1.04:1 | HUD corner bracket element | Illustrated icon | Four corners of the entry-page information area, recurring as a fixed pattern | no-crop | slice | Generated | Taken from sheet_hud cell 8 | none | local |
+| hud_heart.png | 557x515 | 1.08:1 | Heart element | Illustrated icon | Collectible-feel accent on the closing page | no-crop | slice | Generated | Taken from sheet_hud cell 9 | none | local |
+| scene_stall.png | 588x634 | 0.93:1 | Morning market pushcart stall | Illustration element | Grounded element at the bottom right of the commonalities page, meeting the bottom tiled strip | no-crop | slice | Generated | Taken from sheet_scene cell 1 | none | local |
+| scene_signboard.png | 794x358 | 2.22:1 | Breakfast shop signboard lightbox | Illustration element | Top right of the cover, may extend beyond the canvas edge | no-crop | slice | Generated | Taken from sheet_scene cell 2 | none | local |
+| scene_steamcloud.png | 714x301 | 2.37:1 | Wide steam cloud | Illustration element | Low-contrast backdrop behind the lettering on cover and commonalities pages | no-crop | slice | Generated | Taken from sheet_scene cell 3 | none | local |
+| scene_ground.png | 1012x347 | 2.92:1 | Tiled strip band | Illustration element | Spread full-width along the bottom edge of cover and closing pages | no-crop | slice | Generated | Taken from sheet_scene cell 4 | none | local |
+| player_stand.png | 373x649 | 0.57:1 | Player sprite · standing | Illustration element | Human-scale reference on the cover strip | no-crop | slice | Generated | Taken from sheet_player cell 1 | none | local |
+| player_walk.png | 445x648 | 0.69:1 | Player sprite · walking | Illustration element | Moving marker on the atlas progress bar, at a different position on adjacent pages | no-crop | slice | Generated | Taken from sheet_player cell 2 | none | local |
+| player_bowl.png | 360x649 | 0.55:1 | Player sprite · holding a bowl | Illustration element | Illustration for the "fresh-made, eaten on the spot" item on the commonalities page | no-crop | slice | Generated | Taken from sheet_player cell 3 | none | local |
+| player_eat.png | 408x696 | 17:29 | Player sprite · eating | Illustration element | Placed alongside the "Dig in!" lettering on the closing page | no-crop | slice | Generated | Taken from sheet_player cell 4 | none | local |
+| player_cheer.png | 529x696 | 0.76:1 | Player sprite · cheering | Illustration element | Placed alongside the "Atlas Complete" lettering on the closing page | no-crop | slice | Generated | Taken from sheet_player cell 5 | none | local |
+| player_sit.png | 408x588 | 0.69:1 | Player sprite · squatting/sitting | Illustration element | Neutral position on the controversy page, seated between the savory and sweet sides | no-crop | slice | Generated | Taken from sheet_player cell 6 | none | local |
+| letter_title.png | 4128x897 | 4.6:1 | Cover main title lettering "Chinese Breakfast Atlas" | Lettering | Lettering layer at the top of the cover, with a separately retained native editable title alongside | no-crop | slice | Generated | Taken from the sole cell of sheet_letter_title; exact string "Chinese Breakfast Atlas" | embedded | local |
+| letter_kaichi.png | 1563x600 | 2.6:1 | Small lettering "Dig in!" | Lettering | Decorative element at bottom right of the commonalities page, abutting the stall element | no-crop | slice | Generated | Taken from sheet_letter_marks cell 1; exact string "Dig in!" | embedded | local |
+| letter_complete.png | 2526x623 | 4.05:1 | Small lettering "Atlas Complete" | Lettering | Lettering layer on the closing page, with a separately retained native editable title alongside | no-crop | slice | Generated | Taken from sheet_letter_marks cell 2; exact string "Atlas Complete" | embedded | local |
 
 ## X. Speaker Notes Requirements
 
 - **Generation**: enabled
 - **Filename**: match each SVG filename under `notes/`
-- **Content**: 每页备注从该页最终 SVG 的可见内容出发，平实读出这一页陈列了什么；数字照页面复述并带来源年份，NO DATA 的字段要口头说明"本次未取得可核来源"；不加页面上没有的事实，不制造悬念或"所以呢"式的收束
-- **Total duration**: 约 12 分钟（封面与结尾各约 30 秒，共性页与争议页各约 60 秒，11 张条目页各约 45 秒，表格页约 60 秒）
-- **Notes style**: conversational — 中性平实的播报口吻，句子短，数字念清楚
-- **Presentation purpose**: 以图鉴形式并列陈列各地代表性早餐，先给可核查的地域、主料、年代、口味与吃法，再给跨地区共性与两处争议；不树立中心论点
+- **Content**: Each page's notes start from the visible content of that page's final SVG and plainly read out what the page displays; numbers are repeated as shown on the page with their source years, and fields marked NO DATA are stated aloud as "no verifiable source obtained this time"; do not add facts not on the page, and do not create suspense or "so what" style wrap-ups
+- **Total duration**: about 12 minutes (cover and closing about 30 seconds each, commonalities and controversy pages about 60 seconds each, the 11 entry pages about 45 seconds each, table page about 60 seconds)
+- **Notes style**: conversational — a neutral, plain announcer tone, short sentences, numbers spoken clearly
+- **Presentation purpose**: Present representative breakfasts from various regions side by side in atlas form, first giving verifiable region, main ingredients, era, flavor, and how it is eaten, then cross-regional commonalities and two points of contention; no central thesis

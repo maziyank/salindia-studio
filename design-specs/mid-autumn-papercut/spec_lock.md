@@ -7,20 +7,20 @@
 
 ## communication
 - primary_language: zh-CN
-- audience: 普通中文读者与听众，对中秋有生活经验但没有系统历史知识
-- objective: 用「月饼」一词的迁徙把中秋从习惯变成可查的历史，讲清每个熟悉意象的加入时点，使听众能复述三个关键时点并愿意在今年中秋转述其中一条
-- core_message: 中秋的每一层——礼、诗、饼、传说、灯火、名录、假期——都有可查的加入时间
+- audience: Ordinary Chinese readers and listeners, who have lived experience of Mid-Autumn but no systematic historical knowledge
+- objective: Use the migration of the word "mooncake" to turn Mid-Autumn from a habit into verifiable history and to explain clearly when each familiar image joined, so that listeners can retell the three key points in time and are willing to pass on one of them this Mid-Autumn
+- core_message: Every layer of Mid-Autumn - gifts, poetry, cakes, legends, lights, the list of names, the holiday - has a verifiable time of entry
 - consumption_mode: balanced
 
 ## mode
 - mode: custom
 - mode_references: narrative
-- mode_behavior: 以 situation → tension → resolution 贯穿全卷并切成四幕，用「月饼一词早于送月饼」与「化蟾不出《淮南子》」两次转折把观众的既有认知变成冲突，末幕以名录、假期、数字落回当下并以苏轼的词收束；页标题写成推进弧线的判断句而非标签，章页只换幕不论证。
+- mode_behavior: Uses situation -> tension -> resolution throughout the deck, cut into four acts, turning the audience's existing understanding into conflict through two turns - "the word 'mooncake' predates the giving of mooncakes" and "the toad transformation does not come from the Huainanzi" - and the final act lands back on the present with the list of names, the holiday, and the numbers, closing with Su Shi's ci; page titles are written as judgment sentences that advance the arc rather than labels, and chapter pages only change the act without arguing.
 
 ## visual_style
 - visual_style: custom
 - visual_style_references: paper-cut
-- visual_style_behavior: 完整采用分层剪纸体系——形体由略不规则的剪切边定义、不画描边，每个色值是一张纸，层间落 8–12% 柔影，纸面带细颗粒；构图用大剪圆锚定、模切窗口露下层、层叠波形纸自下而上三种几何。唯一定制是把暖白桌面换成深靛夜场，层叠对比靠明度而非暖度建立；内容块坐在可出血、可轻微旋转、可互相压边的裁切纸片上，不使用等宽等重的卡片网格。
+- visual_style_behavior: Fully adopts the layered paper-cut system - forms are defined by slightly irregular cut edges with no drawn outlines, each color value is a sheet of paper, layers fall with 8-12% soft shadow, and paper surfaces carry fine grain; composition uses three geometries - a large cut circle as anchor, a die-cut window revealing the layer below, and stacked wavy paper rising from the bottom. The only custom change is replacing the warm white tabletop with a deep indigo night field, establishing layer contrast through lightness rather than warmth; content blocks sit on cut paper pieces that may bleed, rotate slightly, and overlap each other's edges, without using an equal-width, equal-weight card grid.
 
 ## colors
 - background: #131A33
@@ -36,7 +36,7 @@
 - block_shade: #0E1329
 - image_rendering: custom
 - image_rendering_references: paper-cut
-- image_rendering_behavior: 分层剪纸工艺——剪切边界无描边，每色一张纸，层间 8–12% 柔影产生厚度，纸面 10–15% 纤维颗粒，造型简化为可辨剪纸而非插画；全部元素在夜靛底纸上以月光金、朱砂红、米白、月色青四张纸构成，人物一律剪影级简化不做面部细节。
+- image_rendering_behavior: Layered paper-cut craft - cut boundaries with no outlines, one sheet per color, 8-12% soft shadow between layers producing thickness, 10-15% fiber grain on the paper surface, and forms simplified into recognizable paper-cut rather than illustration; all elements are composed on the night-indigo base paper from four sheets of moon-gold, cinnabar red, cream white, and moonlight blue, and figures are always simplified to the level of silhouettes with no facial details.
 
 ## typography
 - font_family: Microsoft YaHei, Arial, sans-serif

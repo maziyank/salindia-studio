@@ -11,9 +11,9 @@
 | **Project Name** | ppt169_indie_bookstore_zine_guide_20260517 |
 | **Canvas Format** | PPT 16:9 (1280×720) |
 | **Page Count** | 18 |
-| **Design Style** | A) General Versatile + Risograph zine 印刷工艺 / DIY 海报美学 |
-| **Target Audience** | 对独立出版 / zine / 艺术书感兴趣的入门读者；可二次用于独立书店推广、设计教学、城市文化分享会 |
-| **Use Case** | 线下分享会 / 咖啡馆放映 / 设计学院 onboarding / 文化媒体二创素材 |
+| **Design Style** | A) General Versatile + Risograph zine print craft / DIY poster aesthetics |
+| **Target Audience** | Beginner readers interested in independent publishing / zines / art books; reusable for indie bookstore promotion, design teaching, and city culture talks |
+| **Use Case** | Offline talks / café screenings / design school onboarding / culture media re-creative assets |
 | **Created Date** | 2026-05-17 |
 
 ---
@@ -25,7 +25,7 @@
 | **Format** | PPT 16:9 |
 | **Dimensions** | 1280×720 |
 | **viewBox** | `0 0 1280 720` |
-| **Margins** | 左右 60px / 上下 50px |
+| **Margins** | Left/right 60px / top/bottom 50px |
 | **Content Area** | 1160×620 |
 
 ---
@@ -34,39 +34,39 @@
 
 ### Theme Style
 
-- **Style**: Risograph zine —— 套色错位 + 半色调网点 + 限定调色 + zine 手作粗粝
-- **Theme**: Light theme (暖米色纸底)
-- **Tone**: 印刷工艺感、海报感、DIY 张力、复古独立出版气质
+- **Style**: Risograph zine — misregistered spot color + halftone dots + limited palette + zine handmade roughness
+- **Theme**: Light theme (warm beige paper base)
+- **Tone**: Print-craft feel, poster feel, DIY tension, retro indie-publishing character
 
 ### Color Scheme
 
 | Role | HEX | Purpose |
 | ---- | --- | ------- |
-| **Background (paper)** | `#F5EFE0` | 暖米色仿牛皮纸 / 再生纸感页面底色 |
-| **Secondary bg** | `#EAE2CC` | 卡片 / 节区微差异底色 |
-| **Primary (Riso Federal Blue)** | `#1E4DBC` | 主色块、标题描边、关键图形 |
-| **Accent (Riso Fluorescent Pink)** | `#FF5C8A` | 强对比色、套色错位的另一层、装饰 |
-| **Secondary accent (Mustard)** | `#E8A02E` | 第三色 <5%，用于焦点强调 |
-| **Body text** | `#1A1A1A` | 近黑（贴近 Riso 油墨的不纯黑） |
-| **Secondary text** | `#5A5A5A` | 注解、页码、caption |
-| **Tertiary text** | `#8C8275` | 极淡背景文字 |
-| **Border/divider** | `#1A1A1A` | 主分隔线一律近黑（zine 印刷感） |
+| **Background (paper)** | `#F5EFE0` | Warm beige faux kraft / recycled paper page base |
+| **Secondary bg** | `#EAE2CC` | Slight tonal variation for cards / sections |
+| **Primary (Riso Federal Blue)** | `#1E4DBC` | Main blocks, title strokes, key graphics |
+| **Accent (Riso Fluorescent Pink)** | `#FF5C8A` | High-contrast color, the other layer of misregistration, decoration |
+| **Secondary accent (Mustard)** | `#E8A02E` | Third color <5%, for focal emphasis |
+| **Body text** | `#1A1A1A` | Near-black (mimicking Riso ink's impure black) |
+| **Secondary text** | `#5A5A5A` | Annotations, page numbers, captions |
+| **Tertiary text** | `#8C8275` | Very faint background text |
+| **Border/divider** | `#1A1A1A` | Main dividers always near-black (zine print feel) |
 
-> **Riso 美学硬约束**：套色错位 1–3px、半色调网点纹理、相同色块叠加产生第三色错觉。SVG 上以多个偏移色块 + opacity + 网点 `<pattern>` 模拟。
+> **Hard Riso aesthetic constraints**: misregistration 1–3px, halftone dot texture, overlapping identical color blocks producing an optical third color. Simulated in SVG with several offset color blocks + opacity + halftone `<pattern>`.
 
 ### AI Image Strategy
 
 - **Image Rendering**: `screen-print`
 - **Image Palette**: `duotone`
 
-> 用户预先锁定（绕过三候选呈现）。screen-print × duotone 在矩阵中为 ✓✓ 推荐组合。所有 ai 图都使用同一 rendering + palette，HEX 从上表实色值注入（Federal Blue + Fluorescent Pink + 偶用 Mustard）。
+> Pre-locked by the user (bypasses the three-candidate presentation). screen-print × duotone is a ✓✓ recommended pairing in the matrix. All AI images use the same rendering + palette, with HEX injected from the solid values above (Federal Blue + Fluorescent Pink + occasional Mustard).
 
 ### Gradient Scheme
 
-> Risograph zine 一般不用渐变（违反扁平套色逻辑）；只在极少数处用 stop-opacity 模拟纸纹晕染。
+> Risograph zines generally avoid gradients (they violate flat spot-color logic); only in rare cases is stop-opacity used to mimic paper bleed.
 
 ```xml
-<!-- 纸面半色调晕染（轻微，0.05–0.12 opacity） -->
+<!-- Paper halftone bleed (subtle, 0.05–0.12 opacity) -->
 <radialGradient id="paperHalftone" cx="50%" cy="50%" r="60%">
   <stop offset="0%" stop-color="#F5EFE0" stop-opacity="0"/>
   <stop offset="100%" stop-color="#5A5A5A" stop-opacity="0.08"/>
@@ -79,7 +79,7 @@
 
 ### Font Plan
 
-**Typography direction**: Contrast 方案 —— zine punk DIY 张力，标题用 Impact 海报字体，body 用 YaHei，annotation 用等宽 Consolas 制造"打字机/复印机"感
+**Typography direction**: Contrast approach — zine punk DIY tension; titles use the Impact poster font, body uses YaHei, annotations use monospaced Consolas for a "typewriter/photocopier" feel
 
 | Role | Chinese | English | Fallback tail |
 | ---- | ------- | ------- | ------------- |
@@ -97,14 +97,14 @@
 
 ### Font Size Hierarchy
 
-**Baseline**: Body font size = **20px**（zine 信息密度适中，介于 dense 18 和 relaxed 24 之间）
+**Baseline**: Body font size = **20px** (moderate zine info density, between dense 18 and relaxed 24)
 
 | Purpose | Ratio to body | Example @ body=20 | Weight |
 | ------- | ------------- | ----------------- | ------ |
-| Cover title (Impact 大字) | 4-5x | 80-100px | Heavy |
+| Cover title (Impact display) | 4-5x | 80-100px | Heavy |
 | Chapter / section opener | 2.5-3x | 50-60px | Bold |
 | Page title | 1.6-2x | 32-40px | Bold |
-| Hero number / 大字强调 | 2.5-4x | 50-80px | Heavy |
+| Hero number / display emphasis | 2.5-4x | 50-80px | Heavy |
 | Subtitle | 1.2-1.4x | 24-28px | SemiBold |
 | **Body content** | **1x** | **20px** | Regular |
 | Annotation / caption | 0.7-0.85x | 14-17px | Regular |
@@ -116,24 +116,24 @@
 
 ### Page Structure
 
-- **Header area**: 60px 高（页码 + 节标识 + 装饰条）
-- **Content area**: 600px 高（主信息区）
-- **Footer area**: 40px 高（页码 + footer 装饰条）
+- **Header area**: 60px tall (page number + section marker + decorative rule)
+- **Content area**: 600px tall (main information zone)
+- **Footer area**: 40px tall (page number + footer decorative rule)
 
 ### Layout Pattern Library
 
-> **原则 —— 比例服从信息权重，不拘泥固定网格。** zine 美学鼓励打破均匀网格、有意"乱排"、保留留白与高密度的对位。
+> **Principle — proportion follows information weight, not a rigid grid.** The zine aesthetic encourages breaking the even grid, deliberate "messy" placement, and retaining the counterpoint between whitespace and high density.
 
 | Pattern | Suitable Scenarios |
 | ------- | ----------------- |
-| **Single column centered** | 封面 / 封底 / 大字 outro |
-| **Asymmetric split (3:7 / 2:8)** | 章节图 + 大字标题 / 单 hero + 边栏 |
-| **Top-bottom split** | banner 图 + 多列内容 |
-| **Three/four column cards** | 四浪潮 / 城市并列 / 工具列举 |
-| **Full-bleed + floating text** | hero_page 封面 / Jimbocho / 柏林 |
-| **Figure-text overlap** | 大字与图边缘交叠（zine 经典手法） |
-| **Negative-space-driven** | breathing 页 —— 单元素 + 大量留白 |
-| **Z-pattern waterfall** | 步骤型页（八页折叠 / Risograph 流程） |
+| **Single column centered** | Cover / back cover / display outro |
+| **Asymmetric split (3:7 / 2:8)** | Section image + display title / single hero + sidebar |
+| **Top-bottom split** | Banner image + multi-column content |
+| **Three/four column cards** | Four waves / city side-by-side / tools list |
+| **Full-bleed + floating text** | hero_page cover / Jimbocho / Berlin |
+| **Figure-text overlap** | Display text overlapping image edges (zine classic) |
+| **Negative-space-driven** | Breathing pages — single element + ample whitespace |
+| **Z-pattern waterfall** | Step-based pages (eight-page fold / Risograph process) |
 
 ### Spacing Specification
 
@@ -141,24 +141,24 @@
 
 | Element | Recommended Range | Current Project |
 | ------- | ---------------- | --------------- |
-| Safe margin from canvas edge | 40-60px | **60px 左右 / 50px 上下** |
+| Safe margin from canvas edge | 40-60px | **60px left/right / 50px top/bottom** |
 | Content block gap | 24-40px | **32px** |
 | Icon-text gap | 8-16px | **12px** |
 
-**Card-based layouts** (used on P12 表 / P08 内容类型 grid / P10 三城并列 / P13 双书展卡 / P14-P15 vertical_list):
+**Card-based layouts** (used on P12 table / P08 content-type grid / P10 three-city side-by-side / P13 two-fair cards / P14-P15 vertical_list):
 
 | Element | Recommended Range | Current Project |
 | ------- | ---------------- | --------------- |
 | Card gap | 20-32px | **24px** |
 | Card padding | 20-32px | **24px** |
-| Card border radius | 8-16px | **0px**（Risograph 美学 = 硬边、无圆角）|
+| Card border radius | 8-16px | **0px** (Risograph aesthetic = hard edges, no rounding) |
 | Three-column card width | 360-380px each | **360px** |
 
-**Non-card containers** (breathing 页 / hero pages):
+**Non-card containers** (breathing pages / hero pages):
 
 - Line-height: 1.5x body (= 30px @ body 20)
-- Full-bleed text placement: 大字标题与图边缘交叠为常见手法
-- 信息按权重排版，不回算"列宽"
+- Full-bleed text placement: display titles overlapping image edges is a common technique
+- Information is laid out by weight; "column width" is not back-calculated
 
 ---
 
@@ -166,42 +166,42 @@
 
 ### Source
 
-- **Built-in icon library**: `templates/icons/chunk-filled/` (粗实心几何，与 Riso 色块面感最协调)
-- **Library lock**: **chunk-filled**（全 deck 单一库；混用 forbidden）
+- **Built-in icon library**: `templates/icons/chunk-filled/` (thick solid geometry, best matched to Riso spot-color mass)
+- **Library lock**: **chunk-filled** (single library for the whole deck; mixing is forbidden)
 - **Usage method**: SVG placeholder `<use data-icon="chunk-filled/icon-name" .../>`
 
 ### Recommended Icon List
 
 | Purpose | Icon Path | Page |
 | ------- | --------- | ---- |
-| zine / 杂志 / 书 | `chunk-filled/book` | P03, P14 |
-| 翻开的书 | `chunk-filled/book-open` | P02 (TOC) |
-| 多本书 / 书架 | `chunk-filled/books` | P09, P10, P11 |
-| 报刊 | `chunk-filled/newspaper` | P04 |
-| 便签 / 短文 | `chunk-filled/sticky-note` | P08 |
-| 打印机 | `chunk-filled/printer` | P05, P06 |
-| 复制 / 复印 | `chunk-filled/copy` | P06 |
-| 油墨 / 笔刷 | `chunk-filled/brush` | P05 |
-| 剪刀（折 zine 工具） | `chunk-filled/scissors` | P07 |
-| 铅笔 / 内容创作 | `chunk-filled/pencil` | P08 |
-| 钢笔 / 写作 | `chunk-filled/pen-nib` | P08 |
-| 工具箱 | `chunk-filled/toolbox` | P07 |
-| 地图 | `chunk-filled/map` | P12 |
-| 地图针 / 定位 | `chunk-filled/map-pin` | P09, P10, P11, P12 |
-| 地球 / 全球 | `chunk-filled/globe` | P09 |
-| 日历 / 书展 | `chunk-filled/calendar` | P13 |
-| 时钟 | `chunk-filled/clock` | P13 |
-| 心 / 收藏 | `chunk-filled/heart` | P15 |
-| 星 / 推荐 | `chunk-filled/star` | P12 |
-| 旗帜 / 行动 | `chunk-filled/flag` | P16 |
-| 箭头 right | `chunk-filled/arrow-right` | 多处 |
-| 圆形箭头 | `chunk-filled/circle-arrow-right` | P02, P16 |
-| 建筑 / 书店 | `chunk-filled/building` | P12 |
-| 购物袋 / 买买 | `chunk-filled/shopping-bag` | P14 |
-| 文件夹 / 收藏 | `chunk-filled/folders` | P15 |
-| 网格 / 库 | `chunk-filled/grid` | P02 |
-| 手 / 自制 | `chunk-filled/hand` | P07, P16 |
-| 用户 / 社群 | `chunk-filled/users` | P04 (Riot grrrl) |
+| zine / magazine / book | `chunk-filled/book` | P03, P14 |
+| Open book | `chunk-filled/book-open` | P02 (TOC) |
+| Multiple books / bookshelf | `chunk-filled/books` | P09, P10, P11 |
+| Newspaper | `chunk-filled/newspaper` | P04 |
+| Sticky note / short piece | `chunk-filled/sticky-note` | P08 |
+| Printer | `chunk-filled/printer` | P05, P06 |
+| Copy / duplicate | `chunk-filled/copy` | P06 |
+| Ink / brush | `chunk-filled/brush` | P05 |
+| Scissors (zine-folding tool) | `chunk-filled/scissors` | P07 |
+| Pencil / content creation | `chunk-filled/pencil` | P08 |
+| Pen nib / writing | `chunk-filled/pen-nib` | P08 |
+| Toolbox | `chunk-filled/toolbox` | P07 |
+| Map | `chunk-filled/map` | P12 |
+| Map pin / location | `chunk-filled/map-pin` | P09, P10, P11, P12 |
+| Globe / global | `chunk-filled/globe` | P09 |
+| Calendar / book fair | `chunk-filled/calendar` | P13 |
+| Clock | `chunk-filled/clock` | P13 |
+| Heart / favorite | `chunk-filled/heart` | P15 |
+| Star / recommended | `chunk-filled/star` | P12 |
+| Flag / action | `chunk-filled/flag` | P16 |
+| Arrow right | `chunk-filled/arrow-right` | Multiple |
+| Circular arrow | `chunk-filled/circle-arrow-right` | P02, P16 |
+| Building / bookstore | `chunk-filled/building` | P12 |
+| Shopping bag / shop | `chunk-filled/shopping-bag` | P14 |
+| Folders / collection | `chunk-filled/folders` | P15 |
+| Grid / library | `chunk-filled/grid` | P02 |
+| Hand / handmade | `chunk-filled/hand` | P07, P16 |
+| Users / community | `chunk-filled/users` | P04 (Riot grrrl) |
 
 ---
 
@@ -211,56 +211,56 @@
 
 | Page | Template | Path | Summary-quote (verbatim from `charts_index.json`) | Usage |
 | ---- | -------- | ---- | ------------------------------------------------- | ----- |
-| P02 | agenda_list | `templates/charts/agenda_list.svg` | "Pick for table of contents, meeting agendas, or presentation roadmap — numbered items + brief description + duration / owner per row. Skip for substantive content lists (use vertical_list) or single-page section dividers (use a cover layout)." | 18 页 deck 的目录（5 节 + 简述 + 页码区间） |
-| P04 | timeline | `templates/charts/timeline.svg` | "Pick for 3-8 milestone events on a horizontal time axis (no duration). Skip for tasks with start/end ranges (use gantt_chart) or vertical layout (use roadmap_vertical)." | zine 简史四浪潮（业余出版 1920s / 科幻 1930s / 朋克 1976 / Riot grrrl 1991 / 当代 2010s）= 5 milestones |
-| P05 | vertical_list | `templates/charts/vertical_list.svg` | "Pick for 3-6 numbered key points each with a short description — design principles, core tenets, action items, key takeaways, recommendations, executive summary points. Skip for icon-style cards (use icon_grid) or sequential steps (use numbered_steps)." | Risograph 4 大视觉特征：限定调色板 / 套色错位 / 网点纹理 / 油墨气味 |
-| P06 | numbered_steps | `templates/charts/numbered_steps.svg` | "Pick for 3-6 horizontal sequential steps with numeric emphasis — how-it-works section, getting-started guide, methodology overview, implementation phases. Skip if steps need connector arrows (use process_flow) or named output artifacts (use pipeline_with_stages)." | Risograph 工作流 5 步：数字图像 → 烧蚀母版 → 包裹墨筒 → 滚压油墨 → 多次过纸 |
-| P07 | numbered_steps | `templates/charts/numbered_steps.svg` | "Pick for 3-6 horizontal sequential steps with numeric emphasis — how-it-works section, getting-started guide, methodology overview, implementation phases. Skip if steps need connector arrows (use process_flow) or named output artifacts (use pipeline_with_stages)." | 八页折叠法 4 步：折叠 → 关键剪口 → 组装 → 填内容 |
-| P08 | icon_grid | `templates/charts/icon_grid.svg` | "Pick for 4-9 parallel features/capabilities/services as icon cards — feature grid, service lineup, benefits matrix, brand values, product highlights. Skip for sequential ordering (use numbered_steps) or hierarchical layers (use pyramid_chart)." | zine 6 大内容类型：草图 / 诗 + 宣言 / 食谱插图 / 私人写作 / 拼贴 / 漫画 |
-| P10 | vertical_pillars | `templates/charts/vertical_pillars.svg` | "Pick for 1×3 / 1×4 / 1×5 vertical column layout where each pillar = one independent category with title + bullets — PEST (Political/Economic/Social/Technological), four-pillar strategy overview, side-by-side independent categories. Skip for 2×2 quadrant (use quadrant_text_bullets), pricing tiers (use comparison_columns), or 2×2 parallel aspects (use labeled_card)." | 三城三店并列：Shakespeare and Company（巴黎）/ Daunt + Word on the Water（伦敦）/ Strand + Yu and Me（纽约） |
-| P12 | basic_table | `templates/charts/basic_table.svg` | "Pick for plain tabular text/number grid, 3-8 columns. Skip if cells need visual bars (use consulting_table) or qualitative scores (use harvey_balls_table)." | 中国大陆 15 家 zine 倾向独立书店地图（书店 / 城市 / 特色 / zine 倾向 4 列） |
-| P13 | labeled_card | `templates/charts/labeled_card.svg` | "Pick for 3-4 parallel aspects of one subject with per-aspect titles + short body (self-introduction, four-pillar overview, capability quadrant). Skip for plain feature lists (use icon_grid), sequential steps (use numbered_steps), or strategic quadrants (use quadrant_text_bullets / matrix_2x2)." | 双书展并列卡：abC（2015 创办，京沪双城）+ UNFOLD（高摊位费，大客流） |
-| P14 | vertical_list | `templates/charts/vertical_list.svg` | "Pick for 3-6 numbered key points each with a short description — design principles, core tenets, action items, key takeaways, recommendations, executive summary points. Skip for icon-style cards (use icon_grid) or sequential steps (use numbered_steps)." | 怎么逛独立书店 4 条要点：看选品 / 留 1 小时 / 带现金 / 拍照先问 |
-| P15 | vertical_list | `templates/charts/vertical_list.svg` | "Pick for 3-6 numbered key points each with a short description — design principles, core tenets, action items, key takeaways, recommendations, executive summary points. Skip for icon-style cards (use icon_grid) or sequential steps (use numbered_steps)." | 怎么收藏 zine 4 条：从兴趣切入 / 塑封保护 / 跟踪作者 IG / 参加 zine fair |
-| P16 | numbered_steps | `templates/charts/numbered_steps.svg` | "Pick for 3-6 horizontal sequential steps with numeric emphasis — how-it-works section, getting-started guide, methodology overview, implementation phases. Skip if steps need connector arrows (use process_flow) or named output artifacts (use pipeline_with_stages)." | 第一本 zine 行动清单 4 步：选主题 / 折一张 A4 / 填 8 页 / 印 10 份送出去 |
+| P02 | agenda_list | `templates/charts/agenda_list.svg` | "Pick for table of contents, meeting agendas, or presentation roadmap — numbered items + brief description + duration / owner per row. Skip for substantive content lists (use vertical_list) or single-page section dividers (use a cover layout)." | TOC of the 18-page deck (5 sections + briefs + page ranges) |
+| P04 | timeline | `templates/charts/timeline.svg` | "Pick for 3-8 milestone events on a horizontal time axis (no duration). Skip for tasks with start/end ranges (use gantt_chart) or vertical layout (use roadmap_vertical)." | Four waves of zine history (amateur publishing 1920s / sci-fi 1930s / punk 1976 / Riot grrrl 1991 / contemporary 2010s) = 5 milestones |
+| P05 | vertical_list | `templates/charts/vertical_list.svg` | "Pick for 3-6 numbered key points each with a short description — design principles, core tenets, action items, key takeaways, recommendations, executive summary points. Skip for icon-style cards (use icon_grid) or sequential steps (use numbered_steps)." | 4 major Risograph visual traits: limited palette / misregistration / halftone texture / ink smell |
+| P06 | numbered_steps | `templates/charts/numbered_steps.svg` | "Pick for 3-6 horizontal sequential steps with numeric emphasis — how-it-works section, getting-started guide, methodology overview, implementation phases. Skip if steps need connector arrows (use process_flow) or named output artifacts (use pipeline_with_stages)." | 5-step Risograph workflow: digital image → burn master → wrap drum → ink roller → multiple passes |
+| P07 | numbered_steps | `templates/charts/numbered_steps.svg` | "Pick for 3-6 horizontal sequential steps with numeric emphasis — how-it-works section, getting-started guide, methodology overview, implementation phases. Skip if steps need connector arrows (use process_flow) or named output artifacts (use pipeline_with_stages)." | 4-step eight-page fold: fold → key cut → assemble → fill content |
+| P08 | icon_grid | `templates/charts/icon_grid.svg` | "Pick for 4-9 parallel features/capabilities/services as icon cards — feature grid, service lineup, benefits matrix, brand values, product highlights. Skip for sequential ordering (use numbered_steps) or hierarchical layers (use pyramid_chart)." | 6 major zine content types: sketches / poetry + manifestos / recipe illustrations / personal writing / collage / comics |
+| P10 | vertical_pillars | `templates/charts/vertical_pillars.svg` | "Pick for 1×3 / 1×4 / 1×5 vertical column layout where each pillar = one independent category with title + bullets — PEST (Political/Economic/Social/Technological), four-pillar strategy overview, side-by-side independent categories. Skip for 2×2 quadrant (use quadrant_text_bullets), pricing tiers (use comparison_columns), or 2×2 parallel aspects (use labeled_card)." | Three cities, three stores side-by-side: Shakespeare and Company (Paris) / Daunt + Word on the Water (London) / Strand + Yu and Me (New York) |
+| P12 | basic_table | `templates/charts/basic_table.svg` | "Pick for plain tabular text/number grid, 3-8 columns. Skip if cells need visual bars (use consulting_table) or qualitative scores (use harvey_balls_table)." | Map of 15 zine-friendly indie bookstores in mainland China (bookstore / city / specialty / zine inclination, 4 columns) |
+| P13 | labeled_card | `templates/charts/labeled_card.svg` | "Pick for 3-4 parallel aspects of one subject with per-aspect titles + short body (self-introduction, four-pillar overview, capability quadrant). Skip for plain feature lists (use icon_grid), sequential steps (use numbered_steps), or strategic quadrants (use quadrant_text_bullets / matrix_2x2)." | Two book-fair cards: abC (founded 2015, Beijing + Shanghai) + UNFOLD (high booth fees, heavy footfall) |
+| P14 | vertical_list | `templates/charts/vertical_list.svg` | "Pick for 3-6 numbered key points each with a short description — design principles, core tenets, action items, key takeaways, recommendations, executive summary points. Skip for icon-style cards (use icon_grid) or sequential steps (use numbered_steps)." | 4 tips for browsing indie bookstores: check curation / allow 1 hour / bring cash / ask before photographing |
+| P15 | vertical_list | `templates/charts/vertical_list.svg` | "Pick for 3-6 numbered key points each with a short description — design principles, core tenets, action items, key takeaways, recommendations, executive summary points. Skip for icon-style cards (use icon_grid) or sequential steps (use numbered_steps)." | 4 tips for collecting zines: start from interest / bag and protect / follow creators on IG / attend zine fairs |
+| P16 | numbered_steps | `templates/charts/numbered_steps.svg` | "Pick for 3-6 horizontal sequential steps with numeric emphasis — how-it-works section, getting-started guide, methodology overview, implementation phases. Skip if steps need connector arrows (use process_flow) or named output artifacts (use pipeline_with_stages)." | First-zine action list, 4 steps: pick a theme / fold an A4 / fill 8 pages / print 10 and give them out |
 
 **Runners-up considered**:
 
-- `roadmap_vertical` | rejected for P04: timeline 数据是横向年代轴的"事件 milestone"（无 duration），roadmap_vertical 适用"项目里程碑+状态"，本页是文化史轴更贴 timeline
-- `agenda_list` | rejected for P02 备选 `vertical_list`: agenda_list 含 duration/owner 列匹配"目录+页码区间"语义；vertical_list 是"原则/要点"型清单，语义不符
-- `process_flow` | rejected for P06: process_flow 有连接箭头适合审批流；Riso 工作流是"工艺步骤"无分叉无审批语义，numbered_steps 更轻
-- `icon_grid` | rejected for P08 内容类型本身就是 icon_grid（用作正选）；rejected for P14/P15 因 P14/P15 是"原则要点"非"能力/特性"
-- `consulting_table` | rejected for P12: 表格是纯文本+定性标签（★），无 micro bar 数据可视；basic_table 正解
+- `roadmap_vertical` | rejected for P04: the timeline data are "event milestones" on a horizontal chronological axis (no duration); roadmap_vertical suits "project milestones + status", and this page is a cultural-history axis, better matched to timeline
+- `agenda_list` | rejected for P02, backup `vertical_list`: agenda_list includes duration/owner columns matching "TOC + page ranges" semantics; vertical_list is a "principles/key points" list, semantically mismatched
+- `process_flow` | rejected for P06: process_flow has connector arrows suited to approval flows; the Riso workflow is a "craft process" with no branching or approvals, so numbered_steps is lighter
+- `icon_grid` | rejected for P08, since the content types themselves are icon_grid (used as the primary choice); rejected for P14/P15 because P14/P15 are "principle key points", not "capabilities/features"
+- `consulting_table` | rejected for P12: the table is plain text + qualitative labels (★), with no micro-bar data visualization; basic_table is the right call
 
 ---
 
 ## VIII. Image Resource List
 
-> Layout pattern 列内的 `#<id>` 全部 verbatim 引用 `references/image-layout-patterns.md`（Part 1 Primary + Part 2 Modifiers）。Image-as-canvas coverage（#38–#46）由 P07 + P09 承担。
+> The `#<id>` entries in the Layout pattern column are all verbatim references to `references/image-layout-patterns.md` (Part 1 Primary + Part 2 Modifiers). Image-as-canvas coverage (#38–#46) is handled by P07 + P09.
 
 | Filename | Dimensions | Ratio | Purpose | Type | Layout pattern | Acquire Via | Status | Reference | text_policy | page_role |
 | -------- | --------- | ----- | ------- | ---- | -------------- | ----------- | ------ | --------- | ----------- | --------- |
-| cover_hero.jpg | 1280×720 | 1.78 | P01 封面 hero | Background | `#1 Full-bleed background with floating title + #27 Linear gradient mask for text legibility + #29 Two-stop scrim — opaque on text side, transparent on focal side` | ai | Pending | "A risograph print studio scene: a hand-pulled silkscreen 'pull' of a two-color zine sheet rising from a paper stack; ink rollers and color drums visible in the lower edge; left side reserved as calm flat color block for large title overlay; bold silhouette composition" | none | hero_page |
-| zine_history_collage.jpg | 760×420 | 1.81 | P03 装饰图：zine 是什么 | Illustration | `#13 Narrow vertical image strip + giant horizontal title + #21 Rounded rectangle crop` | ai | Pending | "Collage silhouette of stacked zines across eras: a sci-fi pulp magazine corner, a punk fanzine front, a riot grrrl xeroxed page, a modern art-book spine — overlapping at slight angles like a desk pile; the stack is the only motif, off-white paper background visible behind" | none | local |
-| risograph_machine.jpg | 720×900 | 0.80 | P05 Risograph 工艺侧栏 | Illustration | `#18 Image as full-height sidebar column + #21 Rounded rectangle crop` | ai | Pending | "Front-three-quarter view of a vintage Risograph duplicator (Riso EZ200 era), boxy industrial silhouette, two color drums visible through a side panel slot, paper tray protruding from front; clean stencil-cut machine outline, no operator, isolated against off-white paper field" | none | local |
-| risograph_process_banner.jpg | 1280×280 | 4.57 | P06 工艺横幅 | Diagram | `#14 Horizontal banner strip cutting through mid-section + #29 Two-stop scrim` | ai | Pending | "Horizontal silkscreen frieze depicting Risograph workflow: from left to right — a digital file glyph, a stencil master sheet, a wrapped color drum, an inked roller pressing paper, a paper output stack; five stages connected by subtle ink-trail lines; bold stencil silhouettes, no text labels on the image" | none | local |
-| zine_folding_hands.jpg | 1080×720 | 1.50 | P07 八页折叠示意 hero | Illustration | `#38 Background image + annotation cards with bezier leader lines + #21 Rounded rectangle crop` | ai | Pending | "Overhead view of two hands folding a single A4 sheet into an 8-page zine; the sheet partially folded mid-crease, scissors and pencil nearby; composition leaves four open negative-space pockets in corners for native SVG annotation cards to overlay; soft top-down vantage" | none | local |
-| jimbocho_hero.jpg | 1280×720 | 1.78 | P09 神保町 hero | Background | `#1 Full-bleed background with floating title + #29 Two-stop scrim + #27 Linear gradient mask for text legibility` | ai | Pending | "Tokyo Jimbocho bookstore street at evening: rows of paper-lantern shop signs glowing, stacked secondhand books spilling onto sidewalk shelves, narrow alley vanishing into perspective; bold silhouette of pedestrian browsing in foreground; cinematic poster framing" | none | hero_page |
-| three_cities_triptych.jpg | 1160×400 | 2.90 | P10 三城三店三联 | Illustration | `#56 Image triptych + #21 Rounded rectangle crop + #70 Image with thin colored matte frame` | ai | Pending | "Three-panel triptych baked in one image, panels equal width separated by 4px gutters. Left panel: Paris's Shakespeare and Company exterior — narrow green-fronted shop with cobbled foreground. Middle panel: London Word-on-the-Water bookbarge on canal at dusk. Right panel: New York Strand Bookstore corner with the red awning visible. All three panels in matching screen-print silhouette style, unified color treatment for visual continuity" | none | local |
-| berlin_bucherbogen.jpg | 1280×720 | 1.78 | P11 柏林 hero | Background | `#1 Full-bleed background with floating title + #12 Faded image as backdrop with oversized overlay text` | ai | Pending | "Berlin Bücherbogen under S-Bahn arches: arched brick vault interior, light spilling from book-lined walls under the curved ceiling, a single train rumble silhouette implied above; central calm zone reserved for huge overlay title; atmospheric depth via halftone gradation" | none | hero_page |
-| zine_fair_scene.jpg | 720×720 | 1.00 | P13 书展现场氛围 | Illustration | `#2 Left-third image + right text body + #21 Rounded rectangle crop + #70 Image with thin colored matte frame` | ai | Pending | "Art-book-fair booth aisle scene: rows of low tables stacked with zines and small-press books, a few visitor silhouettes browsing, hand-lettered booth signs visible but unreadable, ceiling string-lights overhead; bold flat composition, no readable text in scene" | none | local |
-| zine_action_outro.jpg | 1280×720 | 1.78 | P18 封底 outro hero | Background | `#1 Full-bleed background with floating title + #12 Faded image as backdrop with oversized overlay text + #29 Two-stop scrim` | ai | Pending | "Single open hand from above holding up a small folded zine toward the viewer; the zine cover slightly halftoned; rest of canvas is open paper field; composition designed to host enormous closing-line typography overlay in upper region" | none | hero_page |
+| cover_hero.jpg | 1280×720 | 1.78 | P01 cover hero | Background | `#1 Full-bleed background with floating title + #27 Linear gradient mask for text legibility + #29 Two-stop scrim — opaque on text side, transparent on focal side` | ai | Pending | "A risograph print studio scene: a hand-pulled silkscreen 'pull' of a two-color zine sheet rising from a paper stack; ink rollers and color drums visible in the lower edge; left side reserved as calm flat color block for large title overlay; bold silhouette composition" | none | hero_page |
+| zine_history_collage.jpg | 760×420 | 1.81 | P03 decorative image: what a zine is | Illustration | `#13 Narrow vertical image strip + giant horizontal title + #21 Rounded rectangle crop` | ai | Pending | "Collage silhouette of stacked zines across eras: a sci-fi pulp magazine corner, a punk fanzine front, a riot grrrl xeroxed page, a modern art-book spine — overlapping at slight angles like a desk pile; the stack is the only motif, off-white paper background visible behind" | none | local |
+| risograph_machine.jpg | 720×900 | 0.80 | P05 Risograph process sidebar | Illustration | `#18 Image as full-height sidebar column + #21 Rounded rectangle crop` | ai | Pending | "Front-three-quarter view of a vintage Risograph duplicator (Riso EZ200 era), boxy industrial silhouette, two color drums visible through a side panel slot, paper tray protruding from front; clean stencil-cut machine outline, no operator, isolated against off-white paper field" | none | local |
+| risograph_process_banner.jpg | 1280×280 | 4.57 | P06 process banner | Diagram | `#14 Horizontal banner strip cutting through mid-section + #29 Two-stop scrim` | ai | Pending | "Horizontal silkscreen frieze depicting Risograph workflow: from left to right — a digital file glyph, a stencil master sheet, a wrapped color drum, an inked roller pressing paper, a paper output stack; five stages connected by subtle ink-trail lines; bold stencil silhouettes, no text labels on the image" | none | local |
+| zine_folding_hands.jpg | 1080×720 | 1.50 | P07 eight-page fold hero | Illustration | `#38 Background image + annotation cards with bezier leader lines + #21 Rounded rectangle crop` | ai | Pending | "Overhead view of two hands folding a single A4 sheet into an 8-page zine; the sheet partially folded mid-crease, scissors and pencil nearby; composition leaves four open negative-space pockets in corners for native SVG annotation cards to overlay; soft top-down vantage" | none | local |
+| jimbocho_hero.jpg | 1280×720 | 1.78 | P09 Jimbocho hero | Background | `#1 Full-bleed background with floating title + #29 Two-stop scrim + #27 Linear gradient mask for text legibility` | ai | Pending | "Tokyo Jimbocho bookstore street at evening: rows of paper-lantern shop signs glowing, stacked secondhand books spilling onto sidewalk shelves, narrow alley vanishing into perspective; bold silhouette of pedestrian browsing in foreground; cinematic poster framing" | none | hero_page |
+| three_cities_triptych.jpg | 1160×400 | 2.90 | P10 three cities, three stores triptych | Illustration | `#56 Image triptych + #21 Rounded rectangle crop + #70 Image with thin colored matte frame` | ai | Pending | "Three-panel triptych baked in one image, panels equal width separated by 4px gutters. Left panel: Paris's Shakespeare and Company exterior — narrow green-fronted shop with cobbled foreground. Middle panel: London Word-on-the-Water bookbarge on canal at dusk. Right panel: New York Strand Bookstore corner with the red awning visible. All three panels in matching screen-print silhouette style, unified color treatment for visual continuity" | none | local |
+| berlin_bucherbogen.jpg | 1280×720 | 1.78 | P11 Berlin hero | Background | `#1 Full-bleed background with floating title + #12 Faded image as backdrop with oversized overlay text` | ai | Pending | "Berlin Bücherbogen under S-Bahn arches: arched brick vault interior, light spilling from book-lined walls under the curved ceiling, a single train rumble silhouette implied above; central calm zone reserved for huge overlay title; atmospheric depth via halftone gradation" | none | hero_page |
+| zine_fair_scene.jpg | 720×720 | 1.00 | P13 book-fair atmosphere | Illustration | `#2 Left-third image + right text body + #21 Rounded rectangle crop + #70 Image with thin colored matte frame` | ai | Pending | "Art-book-fair booth aisle scene: rows of low tables stacked with zines and small-press books, a few visitor silhouettes browsing, hand-lettered booth signs visible but unreadable, ceiling string-lights overhead; bold flat composition, no readable text in scene" | none | local |
+| zine_action_outro.jpg | 1280×720 | 1.78 | P18 back-cover outro hero | Background | `#1 Full-bleed background with floating title + #12 Faded image as backdrop with oversized overlay text + #29 Two-stop scrim` | ai | Pending | "Single open hand from above holding up a small folded zine toward the viewer; the zine cover slightly halftoned; rest of canvas is open paper field; composition designed to host enormous closing-line typography overlay in upper region" | none | hero_page |
 
-> **User-provided photos** (in `sources/`, available as visual references for Image_Generator prompts — not embedded directly): `riso_ez200_printer.jpg`, `risograph_two_color_print.jpg`, `shakespeare_and_company_paris.jpg`, `jimbocho_yaguchi_koga.jpg`, `jimbocho_used_books.jpg`, `sanseido_bookstore.jpg`. Strategist 不将其作为 §VIII 资源行（避免与 ai 行 hero 冲突）；Image_Generator 在 prompt 撰写时可参照其构图与氛围。
+> **User-provided photos** (in `sources/`, available as visual references for Image_Generator prompts — not embedded directly): `riso_ez200_printer.jpg`, `risograph_two_color_print.jpg`, `shakespeare_and_company_paris.jpg`, `jimbocho_yaguchi_koga.jpg`, `jimbocho_used_books.jpg`, `sanseido_bookstore.jpg`. The Strategist does not list them as §VIII resource rows (to avoid clashing with the ai hero rows); Image_Generator may refer to their composition and mood when writing prompts.
 
 ---
 
 ## X. Speaker Notes Requirements
 
-- **Filename**: 与 SVG 名一一对应（`01_cover.svg` → `notes/01_cover.md`）
-- **Style**: conversational（适合咖啡馆 / 分享会场景，不走正式）
-- **Total duration**: ~12-15 分钟（每页 40-50 秒）
-- **Purpose**: inspire（让人想做一本 zine 而不只是知道 zine）
+- **Filename**: One-to-one with SVG names (`01_cover.svg` → `notes/01_cover.md`)
+- **Style**: conversational (suited to café / talk settings, not formal)
+- **Total duration**: ~12-15 minutes (40-50 seconds per page)
+- **Purpose**: inspire (make people want to make a zine, not just know about zines)
 
 ---
 
@@ -274,19 +274,19 @@
 4. Transparency defaults to `fill-opacity` / `stroke-opacity`; `rgba()` remains converter-compatible
 5. FORBIDDEN: `mask`, `<style>`, `class`, `foreignObject`, `textPath`, `animate*`, `script`
 6. Text characters: raw Unicode (`—`, `→`, `©`, NBSP); HTML named entities (`&nbsp;`, `&mdash;`) FORBIDDEN. XML reserved chars escape as `&amp; &lt; &gt; &quot; &apos;`
-7. **Risograph 美学专项**：
-   - 套色错位用偏移色块叠加模拟（如同一形状的 Federal Blue 与 Fluorescent Pink 副本 offset 1-3px）
-   - 半色调网点用 `<pattern>` + 小 circles 模拟（dot density 控制）
-   - 卡片无圆角（border-radius: 0）—— 与 Riso 印刷工艺一致
-8. `clipPath` 仅允许应用于 `<image>` 元素；卡片 / 块面用原生 `<rect>` 描述
-9. Icon 严格只用 `chunk-filled/` 库列表中的 27 个；缺失图标在库内找最近替代，禁止混库
+7. **Risograph aesthetic specifics**:
+   - Misregistration simulated by overlaying offset color blocks (e.g. a copy of the same shape in Federal Blue and Fluorescent Pink offset 1-3px)
+   - Halftone dots simulated with `<pattern>` + small circles (dot density controls tone)
+   - Cards have no rounding (border-radius: 0) — consistent with Riso print craft
+8. `clipPath` may only be applied to `<image>` elements; cards / blocks are described with native `<rect>`
+9. Icons are restricted strictly to the 27 in the `chunk-filled/` library list; for missing icons find the nearest substitute within the library, no library mixing
 
 ### PPT Compatibility Rules
 
-- 默认逐子元素设置 opacity；`<g opacity="...">` 可转换但会产生近似保真 warning
-- Image transparency 用覆盖层 (`<rect fill="bg-color" opacity="0.x"/>`)
-- Inline styles only；external CSS 与 `@font-face` FORBIDDEN
-- Impact 字体是 PPT 内置 display 字体，可安全使用；Microsoft YaHei / Consolas 同样 Windows 预装
+- Set opacity per child element by default; `<g opacity="...">` is convertible but triggers an approximate-fidelity warning
+- Image transparency via an overlay layer (`<rect fill="bg-color" opacity="0.x"/>`)
+- Inline styles only; external CSS and `@font-face` FORBIDDEN
+- The Impact font is a PPT built-in display font and safe to use; Microsoft YaHei / Consolas are likewise preinstalled on Windows
 
 ---
 

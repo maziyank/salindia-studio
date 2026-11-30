@@ -7,20 +7,20 @@
 
 ## communication
 - primary_language: zh-CN
-- audience: 没有统计学背景、希望在 15 分钟内看懂 2025 年中国经济全貌的普通读者
-- objective: 按读者视角重排统计公报的官方数字，使读者建立总量与结构的坐标系并能自行判断走向，成功标志是能复述五个关键数字与三条主要走向
-- core_message: 2025 年国内生产总值 1401879 亿元、增长 5.0%；人口减少 339 万人、投资下降 3.8% 的同时，消费、外贸与新质生产力支撑了这个增速
+- audience: General readers with no statistics background who want to grasp the full picture of China's economy in 2025 within 15 minutes
+- objective: Re-sequence the official figures from the statistical communique from a reader's perspective, so that readers build a coordinate system of total and structure and can judge the trend themselves; success means being able to restate five key numbers and three main trends
+- core_message: In 2025, GDP reached CNY 140,187.9 billion, growing 5.0%; while population fell by 3.39 million and investment declined 3.8%, consumption, foreign trade, and new quality productive forces supported this growth rate
 - consumption_mode: balanced
 
 ## mode
 - mode: custom
 - mode_references: briefing
-- mode_behavior: 中性完整可扫读；页标题写主题不写论断，每页 core message 说这一页铺开了什么；同级事实等权，不制造转折与悬念，不替读者下结论；按读者视角分组并给出组标签，顺序可预期。
+- mode_behavior: Neutral, complete, and scannable; page titles state topics rather than claims, and each page's core message says what this page lays out; facts at the same level carry equal weight, without manufactured twists or suspense and without drawing conclusions for the reader; grouped from a reader's perspective with group labels, in a predictable order.
 
 ## visual_style
 - visual_style: custom
 - visual_style_references: data-journalism
-- visual_style_behavior: 出版级密度；图表是版面脊椎，版面绕着可视化排而不装进卡片；发丝分隔线与横贯规则线代替重卡片，规则线落进统计带；侧栏切进栅格承载口径；小倍数条带优于单个大图；数字按含义着色，图表用同族色阶；整体平面，无发光与装饰阴影。
+- visual_style_behavior: Publication-grade density; charts are the spine of the layout, and the layout arranges around the visualization rather than boxing it into cards; hairline dividers and full-width rule lines replace heavy cards, with rule lines falling into statistical bands; sidebars cut into the grid to carry definitions; small-multiple strips are preferred over a single large chart; numbers are colored by meaning, and charts use a single-family color scale; overall flat, with no glow or decorative shadows.
 
 ## colors
 - background: #F4F1EA
@@ -100,6 +100,6 @@
 ## forbidden
 - `mask`, `<style>`, `class`, external CSS, `<foreignObject>`, `textPath`, `@font-face`, `<animate*>`, `<set>`, `<script>` / event attributes, `<iframe>`
 - HTML named entities in text; write typography as raw Unicode and escape XML reserved characters
-- 公报没有的数字不写、不推算（需要标注的写 NO DATA） (user)
-- font-family 写单一具体名不要逗号栈 (user)
-- 音效不配 (user)
+- Do not write or estimate any figures not in the communique (write NO DATA where annotation is needed) (user)
+- Write font-family as a single specific name, not a comma stack (user)
+- Do not add audio effects (user)

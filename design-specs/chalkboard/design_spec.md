@@ -1,29 +1,29 @@
 <!-- ppt-master-schema: design-spec/v1 -->
-# 粉笔写下的节日 · 教师节黑板报 - Design Spec
+# The Festival Written in Chalk · Teacher's Day Chalkboard Newspaper - Design Spec
 
 ## I. Project Information
 
 | Item | Value |
 | --- | --- |
-| Project Name | 粉笔写下的节日 · 教师节黑板报 |
+| Project Name | The Festival Written in Chalk · Teacher's Day Chalkboard Newspaper |
 | Canvas Format | PPT 16:9 (1280×720) |
 | Page Count | 13 |
 | Primary Language | zh-Hans-CN |
-| Target Audience | 中小学师生与到校家长,以及负责出黑板报的宣传委员和班主任;他们知道教师节是 9 月 10 日,但基本说不出这个日期怎么定下来的,也没见过教师队伍的整体数字 |
-| Communication Intent | 先把教师节的来历讲清楚(四次改期与 1985 年设节的动议链条),再用官方数据让"老师"这个群体有具体体量感,最后落到今天就能做出的尊师表达;顺序上"讲清来历"优先于"讲数据",数据服务于情感落点 |
-| Desired Audience Outcome | 看完能说出教师节为什么定在 9 月 10 日、能举出至少一个尊师典故,并愿意在今天对老师说一句具体的话 |
-| Core Message / Ask / Action | 教师节不是凭空定下来的——它被提了四次、改了四次日期,才在 1985 年落到 9 月 10 日;今天全国有 1870.10 万名专任教师站在讲台后面 |
-| Delivery Context | 主:教室投影,班会课上由老师或宣传委员逐页讲;次:导出后作为校园公众号推文素材与打印板报底稿留存 |
-| Artifact Afterlife | 存档复用——明年教师节换一组数据可再用;也可拆页作为黑板报版式参考 |
+| Target Audience | Primary and secondary school teachers and students, plus parents visiting the school, and the publicity committee members and homeroom teachers responsible for making the chalkboard newspaper; they know Teacher's Day is September 10, but can hardly explain how that date was decided, and have never seen the overall figures for the teaching workforce |
+| Communication Intent | First explain clearly where Teacher's Day came from (the chain of four proposals for setting the holiday and four date changes), then use official data to give the group called "teachers" a concrete sense of scale, and finally land on an expression of respect for teachers that can be made today; in order, "explaining the origin" takes priority over "telling the data," and the data serves the emotional landing point |
+| Desired Audience Outcome | After watching, the audience can explain why Teacher's Day is set on September 10, can cite at least one classic anecdote about respecting teachers, and is willing to say something specific to their teacher today |
+| Core Message / Ask / Action | Teacher's Day did not come out of nowhere — it was proposed four times and had its date changed four times before landing on September 10 in 1985; today, 18.7010 million full-time teachers stand behind the podium across the country |
+| Delivery Context | Primary: classroom projection, narrated page by page by the teacher or publicity committee member during a class meeting; secondary: retained after export as material for the school's WeChat public account posts and as a draft for a printed chalkboard |
+| Artifact Afterlife | Archived and reused — a new set of data can be swapped in for Teacher's Day next year; individual pages can also be split out as layout references for chalkboard newspapers |
 | Reading Mode | balanced |
-| Content Strategy | 自采事实为唯一数字与史实来源,官方共识与出处不确的传闻分开写并标注;版式上按黑板报栏目自由重组,不受源文件段落顺序约束 |
-| Design Style | 黑板报:深板面 + 干涩粉笔笔触 + 粉质彩粉点缀;每页一块板报版面(报头 + 主栏 + 小栏目 + 粉笔花边) |
+| Content Strategy | Self-gathered facts serve as the sole source of figures and historical facts; official consensus and rumors of uncertain provenance are written separately and labeled; the layout freely reorganizes around chalkboard newspaper columns, unconstrained by the paragraph order of the source document |
+| Design Style | Chalkboard newspaper: deep board surface + dry chalk strokes + powdery chalk accents; each page is one board layout (masthead + main column + small columns + chalk flourishes) |
 | AI Image Acquisition Path | auto |
 | Generation Mode | continuous |
 | Spec Refinement | disabled |
-| Speaker Notes | enabled — 最终 Stage-2 proactive 默认值 `true`,用户未作相反指示 |
-| Custom Animations | enabled — 用户在任务书中明确要求 `animations.json` 与自定义入场/承接动画 |
-| Narration Audio | disabled — 最终 Stage-2 proactive 默认值 `false` |
+| Speaker Notes | enabled — final Stage-2 proactive default is `true`, and the user did not instruct otherwise |
+| Custom Animations | enabled — the user explicitly requested `animations.json` and custom entrance/continuation animations in the task brief |
+| Narration Audio | disabled — final Stage-2 proactive default is `false` |
 | Created Date | 2026-09-10 |
 
 ## II. Canvas Specification
@@ -33,8 +33,8 @@
 | Format | PPT 16:9 |
 | Dimensions | 1280 × 720 |
 | viewBox | `0 0 1280 720` |
-| Margins | 上下左右各 56px;板面木框内侧再留 20px 粉笔留白 |
-| Content Area | x 56–1224, y 56–664(可用 1168 × 608) |
+| Margins | 56px on all sides; leave an additional 20px chalk margin inside the wooden frame of the board |
+| Content Area | x 56–1224, y 56–664 (usable 1168 × 608) |
 
 ## III. Visual Theme
 
@@ -42,33 +42,33 @@
 
 - **Mode**: custom
 - **Mode References**: narrative, instructional
-- **Mode Behavior**: 全卷主轴用 narrative 的 situation → tension → resolution 走"教师节被提了四次、改了四次日期,才落到 9 月 10 日"这条曲折;每一页内部改用 instructional 的分块并列——一个主栏把这一段讲透,两到三个小栏目(数字角/小知识角/名言角)平行承载可扫读的碎片,像真实黑板报那样一版多栏。转场页用板擦擦过的动作完成幕的切换。
+- **Mode Behavior**: the overall through-line follows narrative's situation → tension → resolution to trace the winding path of "Teacher's Day was proposed four times and had its date changed four times before landing on September 10"; within each page it shifts to instructional's parallel blocks — one main column explains this segment thoroughly, while two to three small columns (numbers corner / trivia corner / quotes corner) carry scannable fragments in parallel, making a multi-column board like a real chalkboard newspaper. Transition pages complete act changes with a board-wiped-by-eraser motion.
 - **Visual style**: chalkboard
-- **Theme**: 教室后墙的一整排黑板报——深板面、木框、粉笔槽;报头是手写粉笔艺术字,主栏用手绘粉笔框圈住,小栏目用非对齐点的粉笔线框,页脚有粉笔灰与半截粉笔头
-- **Tone**: 怀旧、亲切、课堂气;不端着,也不卖萌
+- **Theme**: a whole row of chalkboard newspapers on the back wall of a classroom — deep board surface, wooden frame, chalk tray; the masthead is handwritten chalk lettering, the main column is circled by a hand-drawn chalk frame, the small columns are outlined with chalk lines that skip the alignment points, and the footer has chalk dust and half a chalk stub
+- **Tone**: nostalgic, warm, classroom-like; neither stiff nor cutesy
 
 ### Color Scheme
 
 | Role | HEX | Purpose |
 | --- | --- | --- |
-| Background | #1E2B27 | 黑板板面主色(深墨绿石板) |
-| Secondary background | #26352F | 栏目底板、板面分区、木框内侧的稍亮区块 |
-| Primary | #F4F1E8 | 主粉笔白——报头、主标题、主栏正文的主要笔迹 |
-| Accent | #F3C969 | 粉质暖黄——重点圈画、关键数字、当前节点 |
-| Secondary accent | #9FD0C0 | 粉质薄荷绿——次级强调、图表第二序列、时间轴刻度 |
-| Body text | #E8E4D8 | 正文粉笔字 |
-| Secondary text | #B4AE9E | 注释、栏目落款、图注、来源行 |
-| Divider | #46564F | 粉笔分栏线、表格格线、栏目边框 |
-| Chalk rose | #E8A0A8 | 粉质胭脂——图表第三序列与引文标记 |
-| Surface | #2B3A34 | 小栏目卡片抬起一档的底 |
-| Grid | #38473F | 图表网格发丝线(比 divider 更淡) |
-| Block shade | #24322C | 手绘框的错位投影块(平涂,非阴影) |
+| Background | #1E2B27 | Main board surface color (deep ink-green slate) |
+| Secondary background | #26352F | Column base panels, board subdivisions, slightly brighter blocks inside the wooden frame |
+| Primary | #F4F1E8 | Main chalk white — the main strokes of the masthead, main title, and main column body text |
+| Accent | #F3C969 | Powdery warm yellow — emphasis circles, key numbers, current node |
+| Secondary accent | #9FD0C0 | Powdery mint green — secondary emphasis, second chart series, timeline ticks |
+| Body text | #E8E4D8 | Body chalk lettering |
+| Secondary text | #B4AE9E | Annotations, column signatures, captions, source lines |
+| Divider | #46564F | Chalk column dividers, table rules, column borders |
+| Chalk rose | #E8A0A8 | Powdery rouge — third chart series and quotation marks |
+| Surface | #2B3A34 | Base of small column cards raised one level |
+| Grid | #38473F | Hairline grid lines in charts (lighter than divider) |
+| Block shade | #24322C | Offset shadow block of hand-drawn frames (flat fill, not a shadow) |
 
 ### AI Image Strategy
 
 - **Image Rendering**: chalkboard
-- **Visual**: 粉笔画在深色石板上——干涩起毛的白色主线、粉质彩色点染、笔画末端有断续与粉尘,没有渐变与高光,没有描边外框
-- **Mood**: 课间刚被人画完的那块黑板报,粉笔灰还浮在空气里;像小学教室后墙拍下来的一角
+- **Visual**: chalk drawings on dark slate — dry, fuzzy white main lines, powdery colored stippling, broken and dusty stroke ends, no gradients or highlights, no outlined borders
+- **Mood**: the chalkboard newspaper that was just finished during the class break, chalk dust still floating in the air; like a corner photographed from the back wall of an elementary classroom
 
 ## IV. Typography System
 
@@ -76,21 +76,21 @@
 
 | Role | Character (Reference) | Primary | English if non-English | Fallback tail |
 | --- | --- | --- | --- | --- |
-| Title | 手写楷体,粉笔书写的顿挫感 | KaiTi | Trebuchet MS | serif |
-| Body | 清晰黑体,投影可读 | Microsoft YaHei | Arial | sans-serif |
-| Quote | 古文引句,竖排感的楷书 | KaiTi | Times New Roman | serif |
-| Data | 等高数字,图表与数字角专用 | Trebuchet MS | Trebuchet MS | sans-serif |
-| Annotation | 小字注释与图注 | Microsoft YaHei | Arial | sans-serif |
-| Emphasis | 等高数字,比率强调 | Trebuchet MS | Trebuchet MS | sans-serif |
+| Title | Handwritten kai, with the staccato feel of chalk writing | KaiTi | Trebuchet MS | serif |
+| Body | Clear hei (sans-serif), readable when projected | Microsoft YaHei | Arial | sans-serif |
+| Quote | Classical Chinese quotations, kai with a vertical-writing feel | KaiTi | Times New Roman | serif |
+| Data | Tabular figures, dedicated to charts and the numbers corner | Trebuchet MS | Trebuchet MS | sans-serif |
+| Annotation | Small-print annotations and captions | Microsoft YaHei | Arial | sans-serif |
+| Emphasis | Tabular figures, emphasis on ratios | Trebuchet MS | Trebuchet MS | sans-serif |
 
-- **Typography upgrade (Reference)**: 若目标机安装了「华文行楷」或「方正粉笔体」,可将 Title 与 Quote 角色替换为其一,粉笔手写感更强;未安装时保持 KaiTi
+- **Typography upgrade (Reference)**: if the target machine has "STXingkai" or "Founder Chalk" installed, either can replace the Title and Quote roles for a stronger handwritten chalk feel; keep KaiTi when not installed
 - **Title stack**: `KaiTi, "Trebuchet MS", serif`
 - **Body stack**: `"Microsoft YaHei", Arial, sans-serif`
 - **Quote stack**: `KaiTi, "Times New Roman", serif`
 - **Data stack**: `"Trebuchet MS", "Microsoft YaHei", sans-serif`
 - **Annotation stack**: `"Microsoft YaHei", Arial, sans-serif`
 - **Emphasis stack**: `"Trebuchet MS", "Microsoft YaHei", sans-serif`
-- **Role rationale**: Emphasis 是 P09 三个生师比数字反复出现的比率显示档,低于 Data 的 64 而高于 Subtitle,须单独命名;Quote 与 Data 各自需要不同族——古文引句要楷体的书写体势,而 KaiTi 的数字不等高,图表与数字角必须换成等高数字的 Trebuchet MS
+- **Role rationale**: Emphasis is the ratio display tier for the three student-teacher ratio figures that recur on P09; it sits below Data's 64 and above Subtitle, so it must be named separately; Quote and Data each need a different family — classical Chinese quotations need the written posture of kai, whereas KaiTi's figures are not tabular, so charts and the numbers corner must switch to Trebuchet MS with tabular figures
 
 ### Font Size Hierarchy
 
@@ -112,11 +112,11 @@
 
 ### Deck-wide Direction
 
-- **Hierarchy direction**: 视线从左上角报头(艺术字 + 原生标题)进入,沿主栏向右下读完,再被粉笔花边引到右侧或下方的小栏目;每页只有一个主栏
-- **Composition tendency**: 一版多栏的板报式分区——主栏占约三分之二,小栏目沿一条边排开;分区靠粉笔线与留白,不靠卡片堆叠
-- **Cross-page continuity**: 木框与粉笔槽每页复现且位置不变;报头永远在左上;页脚右下角永远有半截粉笔与粉笔灰;时间轴弧线在 P03–P05 连续推移
-- **Spacing posture**: variable by page rhythm——anchor 页放空,dense 页栏目排满但每栏内部保持行距宽松
-- **Spacing anchors**: 页边距 56px;区块间距 32px;分栏槽 40px;圆角 12px;正文行高 38px
+- **Hierarchy direction**: the eye enters from the masthead in the top-left corner (art lettering + native title), reads down along the main column toward the bottom right, then is led by chalk flourishes to the small columns on the right or below; each page has only one main column
+- **Composition tendency**: a board-style subdivision with multiple columns per layout — the main column takes about two-thirds, and the small columns line up along one edge; subdivision relies on chalk lines and whitespace, not stacked cards
+- **Cross-page continuity**: the wooden frame and chalk tray recur on every page and never move; the masthead is always at the top left; there is always half a chalk stub and chalk dust in the bottom-right footer; the timeline arc advances continuously across P03–P05
+- **Spacing posture**: variable by page rhythm — anchor pages are airy, dense pages fill their columns but keep generous line spacing within each
+- **Spacing anchors**: page margin 56px; block spacing 32px; column gutter 40px; corner radius 12px; body line height 38px
 
 ## VI. Icon Usage Specification
 
@@ -125,59 +125,59 @@
 
 | Icon Path | Suitable Scenarios |
 | --- | --- |
-| icons/tabler-outline/chalkboard-teacher.svg | 教师、讲台、课堂角色 |
-| icons/tabler-outline/school.svg | 学校、学段、校园场景 |
-| icons/tabler-outline/pencil.svg | 书写、提议、起草 |
-| icons/tabler-outline/book-2.svg | 典籍、课文、引文出处 |
-| icons/tabler-outline/calendar-event.svg | 日期、节点、改期 |
-| icons/tabler-outline/quote.svg | 名言角、引句标记 |
-| icons/tabler-outline/award.svg | 表彰、优秀教师 |
-| icons/tabler-outline/users-group.svg | 教师队伍、人数规模 |
-| icons/tabler-outline/star.svg | 粉笔星点缀、重点标记 |
-| icons/tabler-outline/bulb.svg | 小知识角、提示 |
-| icons/tabler-outline/ruler-2.svg | 度量、比例、生师比 |
-| icons/tabler-outline/world.svg | 各国教师节 |
-| icons/tabler-outline/snowflake.svg | 程门立雪 |
-| icons/tabler-outline/mail-heart.svg | 慰问信、给老师的话 |
-| icons/tabler-outline/link.svg | 来源链接栏 |
+| icons/tabler-outline/chalkboard-teacher.svg | Teacher, podium, classroom roles |
+| icons/tabler-outline/school.svg | School, school stage, campus scenes |
+| icons/tabler-outline/pencil.svg | Writing, proposal, drafting |
+| icons/tabler-outline/book-2.svg | Classics, lessons, quotation sources |
+| icons/tabler-outline/calendar-event.svg | Dates, nodes, date changes |
+| icons/tabler-outline/quote.svg | Quotes corner, quotation marks |
+| icons/tabler-outline/award.svg | Commendation, outstanding teachers |
+| icons/tabler-outline/users-group.svg | Teaching workforce, headcount scale |
+| icons/tabler-outline/star.svg | Chalk star flourishes, emphasis marks |
+| icons/tabler-outline/bulb.svg | Trivia corner, tips |
+| icons/tabler-outline/ruler-2.svg | Measures, ratios, student-teacher ratio |
+| icons/tabler-outline/world.svg | Teacher's Day in various countries |
+| icons/tabler-outline/snowflake.svg | Standing in the Snow at the Cheng Gate |
+| icons/tabler-outline/mail-heart.svg | Letters of appreciation, words for the teacher |
+| icons/tabler-outline/link.svg | Source links column |
 
 ## VII. Visualization Reference List
 
 | Page | Family | Template | Usage |
 | --- | --- | --- | --- |
-| P08 | chart | column_chart | 按学段比较 2025 年专任教师人数,让"1870 万"落成七根可读的柱子 |
-| P09 | chart | horizontal_bar_chart | 比较四个学段专任教师中本科及以上学历的比例,呈现学历结构的台阶 |
-| P10 | table | record_table | 六个国家/国际组织各占一行,列出教师节日期与它的来历 |
+| P08 | chart | column_chart | Compare the number of full-time teachers by school stage in 2025, turning "18.7 million" into seven readable columns |
+| P09 | chart | horizontal_bar_chart | Compare the share of full-time teachers with a bachelor's degree or above across four school stages, showing the steps of the educational structure |
+| P10 | table | record_table | Six countries/international organizations each take one row, listing the Teacher's Day date and its origin |
 
 ## VIII. Image Resource List
 
 | Filename | Dimensions | Ratio | Purpose | Type | Image pattern | Crop Policy | Acquire Via | Status | Reference | text_policy | page_role |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| cover_lettering.png | 1760×627 | 2.81:1 | 封面刊头艺术字「粉笔写下的节日」 | Illustration | 横贯封面上半的手写粉笔大字,原生副标题在其正下方另起一行 | no-crop | slice | Generated | Derived from cover_head_sheet.png; grid cell 1 | embedded | local |
-| head_p02.png | 800×158 | 5.06:1 | P02 刊头字 | Illustration | 报头左上角,原生小标题在其右下 | no-crop | slice | Generated | Derived from head_sheet_a.png; grid cell 1 | embedded | local |
-| head_p03.png | 800×124 | 6.46:1 | P03 刊头字 | Illustration | 报头左上角 | no-crop | slice | Generated | Derived from head_sheet_a.png; grid cell 2 | embedded | local |
-| head_p04.png | 800×139 | 5.75:1 | P04 刊头字 | Illustration | 报头左上角,与 P03 同位承接 | no-crop | slice | Generated | Derived from head_sheet_a.png; grid cell 3 | embedded | local |
-| head_p05.png | 800×170 | 4.7:1 | P05 刊头字 | Illustration | 报头左上角 | no-crop | slice | Generated | Derived from head_sheet_a.png; grid cell 4 | embedded | local |
-| head_p06.png | 800×174 | 4.61:1 | P06 刊头字 | Illustration | 报头左上角 | no-crop | slice | Generated | Derived from head_sheet_a.png; grid cell 5 | embedded | local |
-| head_p07.png | 1400×255 | 5.49:1 | P07 转场页刊头字 | Illustration | 居中放大,作为幕间大字 | no-crop | slice | Generated | Derived from head_sheet_a.png; grid cell 6 | embedded | local |
-| head_p08.png | 800×148 | 5.4:1 | P08 刊头字 | Illustration | 报头左上角 | no-crop | slice | Generated | Derived from head_sheet_b.png; grid cell 1 | embedded | local |
-| head_p09.png | 800×143 | 5.58:1 | P09 刊头字 | Illustration | 报头左上角 | no-crop | slice | Generated | Derived from head_sheet_b.png; grid cell 2 | embedded | local |
-| head_p10.png | 800×201 | 3.99:1 | P10 刊头字 | Illustration | 报头左上角 | no-crop | slice | Generated | Derived from head_sheet_b.png; grid cell 3 | embedded | local |
-| head_p11.png | 800×234 | 3.42:1 | P11 刊头字 | Illustration | 报头左上角 | no-crop | slice | Generated | Derived from head_sheet_b.png; grid cell 4 | embedded | local |
-| head_p12.png | 800×251 | 3.18:1 | P12 刊头字 | Illustration | 报头左上角 | no-crop | slice | Generated | Derived from head_sheet_b.png; grid cell 5 | embedded | local |
-| head_p13.png | 800×201 | 3.98:1 | P13 刊头字 | Illustration | 报头左上角 | no-crop | slice | Generated | Derived from head_sheet_b.png; grid cell 6 | embedded | local |
-| art_chalk_stub.png | 694×483 | 1.44:1 | 半截粉笔与板擦——页脚复现物与承接件 | Illustration | 页脚右下角小尺寸复现;P07 放大为主角 | no-crop | slice | Generated | Derived from chalk_sheet.png; grid cell 1 | none | local |
-| art_podium.png | 765×593 | 1.29:1 | 讲台与黑板一角——封面与数字页的场景锚 | Illustration | 封面右下角压住木框;P08 缩小为栏目角标 | no-crop | slice | Generated | Derived from chalk_sheet.png; grid cell 2 | none | local |
-| art_book_brush.png | 792×519 | 1.53:1 | 线装书与毛笔——典故与引文栏的插图 | Illustration | P11 主栏右侧 | no-crop | slice | Generated | Derived from chalk_sheet.png; grid cell 3 | none | local |
-| art_snow_gate.png | 800×604 | 1.32:1 | 程门立雪——雪中门前两个身影 | Illustration | P11 主栏主视觉,与引文左右并置 | no-crop | slice | Generated | Derived from chalk_sheet.png; grid cell 4 | none | local |
-| art_globe_caps.png | 800×511 | 1.56:1 | 地球与不同学士帽——各国教师节栏插图 | Illustration | P10 表格右上角留白处 | no-crop | slice | Generated | Derived from chalk_sheet.png; grid cell 5 | none | local |
-| art_flower_card.png | 771×469 | 1.64:1 | 粉笔花与贺卡——收尾页尾花 | Illustration | P13 右下尾花 | no-crop | slice | Generated | Derived from chalk_sheet.png; grid cell 6 | none | local |
+| cover_lettering.png | 1760×627 | 2.81:1 | Cover masthead art lettering "The Festival Written in Chalk" | Illustration | Large handwritten chalk lettering spanning the upper half of the cover, with the native subtitle starting on a new line directly below | no-crop | slice | Generated | Derived from cover_head_sheet.png; grid cell 1 | embedded | local |
+| head_p02.png | 800×158 | 5.06:1 | P02 masthead lettering | Illustration | Top-left corner of the masthead, with the native subtitle at its bottom right | no-crop | slice | Generated | Derived from head_sheet_a.png; grid cell 1 | embedded | local |
+| head_p03.png | 800×124 | 6.46:1 | P03 masthead lettering | Illustration | Top-left corner of the masthead | no-crop | slice | Generated | Derived from head_sheet_a.png; grid cell 2 | embedded | local |
+| head_p04.png | 800×139 | 5.75:1 | P04 masthead lettering | Illustration | Top-left corner of the masthead, continuing in the same position as P03 | no-crop | slice | Generated | Derived from head_sheet_a.png; grid cell 3 | embedded | local |
+| head_p05.png | 800×170 | 4.7:1 | P05 masthead lettering | Illustration | Top-left corner of the masthead | no-crop | slice | Generated | Derived from head_sheet_a.png; grid cell 4 | embedded | local |
+| head_p06.png | 800×174 | 4.61:1 | P06 masthead lettering | Illustration | Top-left corner of the masthead | no-crop | slice | Generated | Derived from head_sheet_a.png; grid cell 5 | embedded | local |
+| head_p07.png | 1400×255 | 5.49:1 | P07 transition page masthead lettering | Illustration | Enlarged and centered as large interlude type | no-crop | slice | Generated | Derived from head_sheet_a.png; grid cell 6 | embedded | local |
+| head_p08.png | 800×148 | 5.4:1 | P08 masthead lettering | Illustration | Top-left corner of the masthead | no-crop | slice | Generated | Derived from head_sheet_b.png; grid cell 1 | embedded | local |
+| head_p09.png | 800×143 | 5.58:1 | P09 masthead lettering | Illustration | Top-left corner of the masthead | no-crop | slice | Generated | Derived from head_sheet_b.png; grid cell 2 | embedded | local |
+| head_p10.png | 800×201 | 3.99:1 | P10 masthead lettering | Illustration | Top-left corner of the masthead | no-crop | slice | Generated | Derived from head_sheet_b.png; grid cell 3 | embedded | local |
+| head_p11.png | 800×234 | 3.42:1 | P11 masthead lettering | Illustration | Top-left corner of the masthead | no-crop | slice | Generated | Derived from head_sheet_b.png; grid cell 4 | embedded | local |
+| head_p12.png | 800×251 | 3.18:1 | P12 masthead lettering | Illustration | Top-left corner of the masthead | no-crop | slice | Generated | Derived from head_sheet_b.png; grid cell 5 | embedded | local |
+| head_p13.png | 800×201 | 3.98:1 | P13 masthead lettering | Illustration | Top-left corner of the masthead | no-crop | slice | Generated | Derived from head_sheet_b.png; grid cell 6 | embedded | local |
+| art_chalk_stub.png | 694×483 | 1.44:1 | Half a chalk stub and the eraser — recurring footer object and continuation piece | Illustration | Reproduced at small size in the bottom-right footer; enlarged as the protagonist on P07 | no-crop | slice | Generated | Derived from chalk_sheet.png; grid cell 1 | none | local |
+| art_podium.png | 765×593 | 1.29:1 | A podium and a corner of the blackboard — scene anchor for the cover and numbers pages | Illustration | Overlapping the wooden frame in the bottom-right corner of the cover; shrunk to a column corner mark on P08 | no-crop | slice | Generated | Derived from chalk_sheet.png; grid cell 2 | none | local |
+| art_book_brush.png | 792×519 | 1.53:1 | Thread-bound book and brush — illustration for the anecdotes and quotations column | Illustration | Right side of the main column on P11 | no-crop | slice | Generated | Derived from chalk_sheet.png; grid cell 3 | none | local |
+| art_snow_gate.png | 800×604 | 1.32:1 | Standing in the Snow at the Cheng Gate — two figures before a gate in the snow | Illustration | Main visual of the P11 main column, placed left and right with the quotation | no-crop | slice | Generated | Derived from chalk_sheet.png; grid cell 4 | none | local |
+| art_globe_caps.png | 800×511 | 1.56:1 | Globe and academic caps — illustration for the Teacher's Day around the world column | Illustration | In the whitespace at the top-right of the P10 table | no-crop | slice | Generated | Derived from chalk_sheet.png; grid cell 5 | none | local |
+| art_flower_card.png | 771×469 | 1.64:1 | Chalk flower and greeting card — closing tail flourish | Illustration | Tail flourish at the bottom right of P13 | no-crop | slice | Generated | Derived from chalk_sheet.png; grid cell 6 | none | local |
 
 ## X. Speaker Notes Requirements
 
 - **Generation**: enabled
 - **Filename**: match each SVG filename under `notes/`
-- **Content**: 每页写给站在班上讲这块板报的老师或宣传委员——先一句把本页的板报版面指给听众看,再按主栏、小栏目的顺序讲;所有数字与史实只复述页面上已有的内容,不引入页面外的新事实;古文引句先读原文再给一句白话;涉及出处不确的传闻一律不讲
-- **Total duration**: 全卷约 11–13 分钟,平均每页 50–60 秒,P07 转场页约 20 秒
-- **Notes style**: conversational——课堂口语,可以直接对学生发问
-- **Presentation purpose**: 先把教师节的来历讲清楚,再用官方数据让教师群体有体量感,最后落到今天就能做出的尊师表达
+- **Content**: written for each page for the teacher or publicity committee member standing in front of the class presenting this board — first, in one sentence, point the audience to this page's board layout, then speak in the order of the main column and the small columns; all figures and historical facts only restate what is already on the page and introduce no facts beyond it; for classical Chinese quotations, read the original first and then give one plain-language sentence; any rumor of uncertain provenance is never mentioned
+- **Total duration**: about 11–13 minutes for the whole deck, averaging 50–60 seconds per page, with the P07 transition page at about 20 seconds
+- **Notes style**: conversational — classroom spoken language, free to pose questions directly to the students
+- **Presentation purpose**: first explain Teacher's Day's origin clearly, then use official data to give the teaching community a sense of scale, and finally land on an expression of respect for teachers that can be made today

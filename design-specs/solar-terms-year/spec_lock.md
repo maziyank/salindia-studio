@@ -7,9 +7,9 @@
 
 ## communication
 - primary_language: zh-CN
-- audience: 对二十四节气有兴趣的普通读者、家长与中小学教师
-- objective: 先给一张全年的时间地图，再逐格交出可查的交节时刻、三候原文与一条时令，最后交出全部来源，使读者能在任意一天翻到当天的节气页说出时刻、复述三候、挑出一件可做的事并顺着来源核对
-- core_message: 二十四节气是一套精确到分钟的时间系统，也是一本可以照着过的一年生活手账
+- audience: Ordinary readers interested in the 24 solar terms, parents, and primary and secondary school teachers
+- objective: First give a year-long map of time, then, cell by cell, deliver verifiable solar-term onset times, the original text of the three pentads, and one seasonal practice, and finally deliver all sources, so readers can turn on any day to that day's solar-term page, state the time, recount the three pentads, pick one thing they can do, and check it against the sources
+- core_message: The 24 solar terms are a time system accurate to the minute and also a year-long life planner you can live by
 - consumption_mode: balanced
 
 ## mode
@@ -151,4 +151,4 @@
 ## forbidden
 - `mask`, `<style>`, `class`, external CSS, `<foreignObject>`, `textPath`, `@font-face`, `<animate*>`, `<set>`, `<script>` / event attributes, `<iframe>`
 - HTML named entities in text; write typography as raw Unicode and escape XML reserved characters
-- 音效不配 (user)
+- Do not add audio effects (user)

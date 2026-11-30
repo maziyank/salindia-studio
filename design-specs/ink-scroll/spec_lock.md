@@ -7,20 +7,20 @@
 
 ## communication
 - primary_language: zh-CN
-- audience: 对中国艺术与历史有兴趣的普通文化受众，多数人只见过这幅画的一小段
-- objective: 让听众"看见"这幅画并复述三件事（十八岁半年成画、矿物颜料五层叠出、2017 年首次全卷打开），并把"再展出时去看、慢慢看"记在心里
-- core_message: 一卷近十二米的青绿，是一个十八岁少年半年的功夫，也是九百年里无数双手的接力；它极少打开，值得你等一次、看一次
+- audience: General cultural audiences interested in Chinese art and history, most of whom have only seen a small section of this painting
+- objective: Let listeners "see" this painting and retell three things (finished at age eighteen in half a year, five layers of mineral pigments built up, first fully unrolled in 2017), and keep "go see it when it is shown again, and look slowly" in mind
+- core_message: A scroll of nearly twelve meters of blue-green is the work of half a year by an eighteen-year-old youth, and also a relay of countless hands over nine hundred years; it is rarely opened, and is worth your waiting once and looking once
 - consumption_mode: presentation
 
 ## mode
 - mode: custom
 - mode_references: narrative
-- mode_behavior: 以 narrative 的情境—张力—转折—回望—邀请为唯一骨架：P01–P02 熟悉的世界，P03–P04 张力，P05–P06 人物与工艺，P07–P08 画面证据，P09 最克制的转折，P10–P11 回望，P12 今天，P13 邀请，P14 出处；标题是推进节拍的句子，一页一个主导元素。
+- mode_behavior: Uses narrative's situation-tension-turn-recollection-invitation as the sole skeleton: P01-P02 the familiar world, P03-P04 tension, P05-P06 the person and the craft, P07-P08 visual evidence, P09 the most restrained turn, P10-P11 recollection, P12 today, P13 invitation, P14 sources; titles are sentences that drive the beat, and each page has one dominant element.
 
 ## visual_style
 - visual_style: custom
 - visual_style_references: ink-wash
-- visual_style_behavior: 取 ink-wash 的绢纸留白、极少装饰、一枚印章作焦点的纪律，把近单色水墨换成青绿重彩：石青作主色块与大字，石绿作第二色带，赭石作衬底与过渡，朱砂只在印章与一处强调出现；载体是出血的画卷视窗、绢面大字与印章、透明底矿物与画具元素；一条低矮的横向线统一节奏，不用卡片网格、圆角容器与投影；文字压画时用同色系 scrim 或画面安静区。
+- visual_style_behavior: Adopts ink-wash's discipline of silk-paper whitespace, minimal decoration, and a single seal as the focal point, replacing near-monochrome ink with blue-green heavy mineral color: azurite as the primary color block and large type, malachite as the second color band, ochre as the backing ground and transition, and cinnabar appearing only in the seal and one point of emphasis; the carriers are a bleeding scroll viewport, silk-ground large type and seals, and mineral and painting-tool elements on transparent grounds; a single low horizontal line unifies the rhythm, with no card grids, rounded containers, or drop shadows; when text overlaps the painting, a same-hue scrim or a quiet area of the image is used.
 
 ## colors
 - background: #F3ECDA
@@ -36,7 +36,7 @@
 - scrim: #10282C
 - image_rendering: custom
 - image_rendering_references: watercolor
-- image_rendering_behavior: 青绿重彩的矿物颜料质感——墨线轻勾轮廓，以石青、石绿、赭石的颗粒状矿物色层层堆出体积，颜色不透明、有细微颗粒与绢纹，边缘保留一点 watercolor 式洇开；不用平涂描边与摄影质感，深度靠饱和度前后差，不加投影。
+- image_rendering_behavior: The mineral-pigment texture of blue-green heavy color - ink lines lightly outlining forms, with volume built layer upon layer from the granular mineral colors of azurite, malachite, and ochre, the colors opaque with fine granulation and silk weave, and edges retaining a little watercolor-style bleed; no flat outlines and photographic texture, depth comes from the saturation difference between foreground and background, and no drop shadows are added.
 
 ## typography
 - font_family: Microsoft YaHei, Arial, sans-serif

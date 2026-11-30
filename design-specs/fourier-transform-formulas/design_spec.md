@@ -9,21 +9,21 @@
 | Canvas Format | PPT 4:3 (1024×768) |
 | Page Count | 15 |
 | Primary Language | zh-CN |
-| Target Audience | 有高中数学基础的大学新生,以及做信号/图像/通信的工程师;他们会用正弦、积分和复数记号,但没系统学过变换 |
-| Communication Intent | 先教会:用一节公开课把"时域→频域"这件事讲通,顺序是直觉→级数→变换→性质→离散与快速→应用;其次是让公式可带走(课后能直接复制编辑) |
-| Desired Audience Outcome | 听众能说出傅里叶变换在做什么、读懂并复述一条变换对与卷积定理、解释 FFT 为什么快,并能在自己领域指认一个傅里叶应用 |
-| Core Message / Ask / Action | 傅里叶变换是一本可逆的字典:把"随时间怎么变"翻译成"由哪些频率组成",难的部分是记号,不是思想 |
-| Delivery Context | 主要是有主讲人的 45 分钟公开课现场投影(传统 4:3 投影仪);次要是课后自读与公式复用 |
-| Artifact Afterlife | 课后自学材料、公式取用来源、延伸阅读索引 |
+| Target Audience | College freshmen with high-school math, plus engineers working in signals/images/communications; they can use sine, integral and complex notation but have never systematically learned transforms |
+| Communication Intent | Teach first: use one open lecture to make "time domain → frequency domain" click, in the order intuition → series → transform → properties → discrete & fast → applications; second, make the formulas portable (editable directly after class) |
+| Desired Audience Outcome | Listeners can say what the Fourier transform does, read and restate one transform pair and the convolution theorem, explain why FFT is fast, and point to one Fourier application in their own field |
+| Core Message / Ask / Action | The Fourier transform is a reversible dictionary: it translates "how something changes over time" into "which frequencies it's made of"; the hard part is notation, not the idea |
+| Delivery Context | Primarily live projection in a 45-minute open lecture with a speaker (a traditional 4:3 projector); secondarily after-class self-reading and formula reuse |
+| Artifact Afterlife | Post-class self-study material, a source for pulling formulas, an index of further reading |
 | Reading Mode | balanced |
-| Content Strategy | 平衡默认(用户未填写素材贴合度):事实全部取自 `sources/` 的研究对并标出处,讲授路径与类比由本卷整理 |
-| Design Style | 方向二「科学期刊」— 教科书跨页式栅格,细分隔线,衬线标题配黑体正文,公式独占带状区并留边注栏 |
+| Content Strategy | Balanced default (user left content fit blank): all facts come from the research pairs in `sources/` with sources marked, while the teaching path and analogies are organized in this deck |
+| Design Style | Direction 2 "Scientific journal"—textbook spread grid, thin dividers, serif titles paired with sans-serif body, formulas in their own banded area with a margin-note column |
 | AI Image Acquisition Path | auto |
 | Generation Mode | continuous |
 | Spec Refinement | disabled |
-| Speaker Notes | enabled — 工作流默认(用户未指定),公开课需要讲稿 |
-| Custom Animations | enabled — 用户明确要求"要有自定义动画和 Morph" |
-| Narration Audio | disabled — 工作流默认(用户未要求旁白) |
+| Speaker Notes | enabled — workflow default (not specified by the user), as the open lecture needs a script |
+| Custom Animations | enabled — explicit user request for "custom animations and Morph" |
+| Narration Audio | disabled — workflow default (user did not request narration) |
 | Created Date | 2026-09-12 |
 
 ## II. Canvas Specification
@@ -33,8 +33,8 @@
 | Format | PPT 4:3 |
 | Dimensions | 1024 × 768 |
 | viewBox | `0 0 1024 768` |
-| Margins | 上下 56 px,左右 64 px |
-| Content Area | x 64–960(896 px 版面宽),y 56–712 |
+| Margins | Top and bottom 56 px, left and right 64 px |
+| Content Area | x 64–960 (896 px content width), y 56–712 |
 
 ## III. Visual Theme
 
@@ -42,33 +42,33 @@
 
 - **Mode**: custom
 - **Mode References**: instructional, briefing
-- **Mode Behavior**: 以教学阶梯为主干:每页一个可验证的理解台阶,页标题写成陈述句("求和变成积分"),上一页的结论是下一页的前提;`instructional` 负责概念分解与推导顺序,`briefing` 负责变换对表与应用页那种中性、可扫读的均权陈列。每个小节先给一句直觉,再给公式,再给一句"这条公式让你能做什么"。
+- **Mode Behavior**: Built on a teaching ladder: each page is one verifiable step in understanding, page titles are declarative ("summation becomes integration"), and each page's conclusion is the next page's premise; `instructional` handles concept decomposition and derivation order, while `briefing` handles the neutral, scannable, equally weighted presentation of the transform-pair table and application pages. Each section gives one intuition first, then the formula, then one line of "what this formula lets you do".
 - **Visual style**: custom
 - **Visual Style References**: swiss-minimal, editorial, data-journalism
-- **Visual Style Behavior**: 教科书跨页语言:`swiss-minimal` 定 12 栅格、硬边直角与大留白;`editorial` 提供细规则线、边注栏、小节序号与衬线/黑体互文的层级;`data-journalism` 只负责公式与图表下方的来源行与刻度注记。公式独占一条浅底带状区(secondary_bg)并以左侧 3 px 主色竖条起头,右侧留 200 px 边注栏写"读法";装饰只有细线、带状区和刻度,没有卡片阴影、没有圆角、没有渐变。
-- **Theme**: 一本摊开的讲义:左页讲道理,右页留公式与边注
-- **Tone**: 克制、精确、可被复制;像一份排得很好的讲义而不是发布会
+- **Visual Style Behavior**: Textbook-spread language: `swiss-minimal` sets the 12-column grid, hard right angles and generous white space; `editorial` supplies thin rules, the margin-note column, section numbering and the serif/sans-serif interplay of hierarchy; `data-journalism` only handles the source line and scale annotations below formulas and charts. Formulas occupy their own light banded area (secondary_bg) starting with a 3 px primary vertical bar on the left, with a 200 px margin-note column on the right for "how to read it"; decoration is limited to thin lines, the banded area and scales, with no card shadows, no rounded corners and no gradients.
+- **Theme**: An open lecture handout: the left page makes the argument, the right page holds the formulas and margin notes
+- **Tone**: Restrained, precise, reproducible; like a well-typeset handout rather than a product launch
 
 ### Color Scheme
 
 | Role | HEX | Purpose |
 | --- | --- | --- |
-| Background | #FFFFFF | 页面底色,投影下最大对比 |
-| Secondary background | #F2F4F7 | 公式带状区、表头、边注栏底 |
-| Primary | #123B63 | 标题、公式竖条、坐标轴与结构线 |
-| Accent | #C2452D | 频域侧的强调:重点项、谐波峰、结论标记 |
-| Secondary accent | #2E7D7B | 时域侧的第二色:原始波形、对照序列 |
-| Body text | #1B2027 | 正文与公式文字 |
-| Secondary text | #5A6472 | 边注、刻度、来源行 |
-| Divider | #D6DBE1 | 细规则线、表格线、栅格分隔 |
+| Background | #FFFFFF | Page base color, maximum contrast under projection |
+| Secondary background | #F2F4F7 | Formula banded area, table headers, margin-note column background |
+| Primary | #123B63 | Titles, formula bars, axes and structural lines |
+| Accent | #C2452D | Frequency-side emphasis: key terms, harmonic peaks, conclusion markers |
+| Secondary accent | #2E7D7B | Second color on the time side: raw waveforms, comparison sequences |
+| Body text | #1B2027 | Body copy and formula text |
+| Secondary text | #5A6472 | Margin notes, scales, source lines |
+| Divider | #D6DBE1 | Thin rules, table rules, grid separators |
 
 ### AI Image Strategy
 
 - **Image Rendering**: custom
 - **Image Rendering References**: blueprint, editorial
-- **Image Rendering Behavior**: 讲义插图而非海报:`blueprint` 给出等宽刻度、细网格底与描线感的技术图语言,`editorial` 给出杂志信息图那种干净留白与层级清晰的构成。线条均匀细实,无渐变、无发光、无立体投影;只用本卷的主色、时域青碧与频域朱红三色,底为纸白。
-- **Visual**: 一条复合波形在左,向右逐渐分解成若干等间距的单频正弦,末端收成一排高低不同的频率竖线;浅网格与刻度暗示坐标系
-- **Mood**: 冷静、可验证,像教科书扉页的示意图或科学期刊的图 1
+- **Image Rendering Behavior**: Lecture-handout illustration rather than poster: `blueprint` supplies the technical-drawing language of equal-width scales, fine grid grounds and line-drawing feel, while `editorial` supplies the clean white space and clearly layered composition of a magazine infographic. Lines are evenly thin and solid, with no gradients, no glow and no 3D shadows; only the deck's primary color, time-domain teal and frequency-domain vermilion are used, on a paper-white ground.
+- **Visual**: A composite waveform on the left gradually decomposing to the right into several evenly spaced single-frequency sines, ending in a row of frequency bars of varying heights; a light grid and scales suggest the coordinate system
+- **Mood**: Calm and verifiable, like a textbook frontispiece diagram or Figure 1 of a scientific journal
 
 ## IV. Typography System
 
@@ -76,12 +76,12 @@
 
 | Role | Character (Reference) | Primary | English if non-English | Fallback tail |
 | --- | --- | --- | --- | --- |
-| Title | 衬线/教科书体,笔画有起收,承担"讲义"性格 | SimSun | Cambria | serif |
-| Body | 无衬线/黑体,投影清晰,长句不糊 | Microsoft YaHei | Cambria | sans-serif |
-| Formula | 数学排版体,与导出的原生公式同族 | Cambria Math | Cambria Math | serif |
-| Annotation | 黑体小字,边注与刻度 | Microsoft YaHei | Cambria | sans-serif |
-| Footnote | 黑体极小字,来源行与页码 | Microsoft YaHei | Cambria | sans-serif |
-| Display | 衬线大字,章节序号与量级数字 | SimSun | Cambria | serif |
+| Title | Serif/textbook face with flared stroke endings, carrying the "handout" character | SimSun | Cambria | serif |
+| Body | Sans-serif, clear under projection, no blur in long sentences | Microsoft YaHei | Cambria | sans-serif |
+| Formula | Mathematical typesetting face, same family as the exported native formulas | Cambria Math | Cambria Math | serif |
+| Annotation | Small sans-serif, for margin notes and scales | Microsoft YaHei | Cambria | sans-serif |
+| Footnote | Very small sans-serif, for source lines and page numbers | Microsoft YaHei | Cambria | sans-serif |
+| Display | Large serif, for section numbers and order-of-magnitude figures | SimSun | Cambria | serif |
 
 - **Title stack**: SimSun, Cambria, serif
 - **Body stack**: Microsoft YaHei, Cambria, sans-serif
@@ -89,7 +89,7 @@
 - **Annotation stack**: Microsoft YaHei, Cambria, sans-serif
 - **Footnote stack**: Microsoft YaHei, Cambria, sans-serif
 - **Display stack**: SimSun, Cambria, serif
-- **Role rationale**: 新增 `formula` 角色,让 SVG 里手写的公式回退与导出后的原生公式共用 Cambria Math,避免同一页出现两套数学字形;`display` 只用于章节序号与量级数字(N²、N log N),仍在标题族内。
+- **Role rationale**: A new `formula` role lets hand-drawn formulas in the SVG and the exported native formulas share the Cambria Math fallback, avoiding two sets of math glyphs on one page; `display` is used only for section numbers and order-of-magnitude figures (N², N log N) and stays within the title family.
 
 ### Font Size Hierarchy
 
@@ -107,11 +107,11 @@
 
 ### Deck-wide Direction
 
-- **Hierarchy direction**: 自上而下——页标题(陈述句)→ 一句直觉 → 公式带状区 → 边注读法 / 来源行;视线先落在公式带上,再回到左侧文字
-- **Composition tendency**: 主栏 + 边注栏的讲义式双区;公式页让公式带横贯主栏、边注栏写"每个符号读作什么";图表页反过来,图占上三分之二、公式与结论在下
-- **Cross-page continuity**: 每页左上角有小节序号(Display 体)与小节名;公式带状区的样式(浅底 + 左侧主色竖条)全卷不变,是本卷的识别母题;时域一律青碧、频域一律朱红
-- **Spacing posture**: variable by page rhythm——推导页 dense,小节入口与收束页 breathing
-- **Spacing anchors**: 页边距 64 px,块间距 32 px,栏间距 24 px,圆角 0 px,正文行距 1.55
+- **Hierarchy direction**: Top to bottom—page title (declarative) → one line of intuition → formula band → margin-note reading / source line; the eye lands on the formula band first, then returns to the text on the left
+- **Composition tendency**: A handout-style two-zone layout of main column + margin-note column; on formula pages the formula band runs across the main column and the margin note explains "how to read each symbol"; chart pages reverse this, with the chart in the top two-thirds and formulas and conclusions below
+- **Cross-page continuity**: Each page has a section number (Display face) and section name at the top left; the formula-band style (light ground + left primary vertical bar) stays constant deck-wide and is this deck's identifying motif; the time domain is always teal and the frequency domain always vermilion
+- **Spacing posture**: Variable by page rhythm—derivation pages dense, section openings and closing pages breathing
+- **Spacing anchors**: page margin 64 px, block gap 32 px, column gutter 24 px, corner radius 0 px, body leading 1.55
 
 ## VI. Icon Usage Specification
 
@@ -120,39 +120,39 @@
 
 | Icon Path | Suitable Scenarios |
 | --- | --- |
-| icons/tabler-outline/wave-sine.svg | 时域波形、单频分量 |
-| icons/tabler-outline/math-function.svg | 公式、函数与变换 |
-| icons/tabler-outline/chart-histogram.svg | 频谱、幅度分布 |
-| icons/tabler-outline/photo.svg | 图像压缩类应用 |
-| icons/tabler-outline/wifi.svg | 无线通信类应用 |
-| icons/tabler-outline/activity-heartbeat.svg | 医学成像类应用 |
-| icons/tabler-outline/music.svg | 音频与均衡 |
-| icons/tabler-outline/clock.svg | 时间轴、时移 |
-| icons/tabler-outline/repeat.svg | 周期、循环与可逆往返 |
-| icons/tabler-outline/book.svg | 历史文献与延伸阅读 |
-| icons/tabler-outline/bulb.svg | 直觉提示与小结 |
-| icons/tabler-outline/arrows-right-left.svg | 正变换与逆变换的成对关系 |
+| icons/tabler-outline/wave-sine.svg | Time-domain waveforms, single-frequency components |
+| icons/tabler-outline/math-function.svg | Formulas, functions and transforms |
+| icons/tabler-outline/chart-histogram.svg | Spectra, amplitude distributions |
+| icons/tabler-outline/photo.svg | Image-compression applications |
+| icons/tabler-outline/wifi.svg | Wireless-communication applications |
+| icons/tabler-outline/activity-heartbeat.svg | Medical-imaging applications |
+| icons/tabler-outline/music.svg | Audio and equalization |
+| icons/tabler-outline/clock.svg | Timelines, time shifts |
+| icons/tabler-outline/repeat.svg | Periodicity, cycles and reversible round trips |
+| icons/tabler-outline/book.svg | Historical documents and further reading |
+| icons/tabler-outline/bulb.svg | Intuition prompts and summaries |
+| icons/tabler-outline/arrows-right-left.svg | The paired relationship of the forward and inverse transforms |
 
 ## VII. Visualization Reference List
 
 | Page | Family | Template | Usage |
 | --- | --- | --- | --- |
-| P05 | chart | column_chart | 展示方波前若干奇次谐波的幅度按 1/k 递减 |
-| P08 | table | record_table | 四对常见变换对的时域式、频域式与读法并列 |
-| P13 | chart | line_chart | 对比 N² 与 N·log₂N 随 N 增长的计算量 |
+| P05 | chart | column_chart | Show the amplitudes of the first few odd harmonics of a square wave decaying as 1/k |
+| P08 | table | record_table | Four common transform pairs with their time-domain form, frequency-domain form and reading side by side |
+| P13 | chart | line_chart | Compare the computational cost of N² and N·log₂N as N grows |
 
 ## VIII. Image Resource List
 
 | Filename | Dimensions | Ratio | Purpose | Type | Image pattern | Crop Policy | Acquire Via | Status | Reference | text_policy | page_role |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| cover_wave_decomposition.png | 3168x1344 | 2.36:1 | 封面主视觉的生成原件,仅用于派生落位尺寸的副本 | Source | 不上页 | adaptive | ai | Generated | 抽象示意图:左侧一条复合波形,向右渐次分离出三到四条等间距单频正弦,最右收成一排高低不同的频率竖线;浅网格与刻度暗示坐标系;无文字、无人物 | none | local |
-| cover_wave_band.jpg | 1024x434 | 2.36:1 | 封面主视觉:一条复合波向右分解成单频正弦并收成频率竖线 | Illustration | 横贯封面下半的通栏带状插图,标题压在其上方留白处,不要让波形穿过标题 | adaptive | ai | Generated | Derived from cover_wave_decomposition.png; treatment=fit 1024x435; 按封面落位尺寸缩小,内容不变 | none | local |
+| cover_wave_decomposition.png | 3168x1344 | 2.36:1 | Original master of the cover hero visual, used only to derive a copy at the placed size | Source | Not placed on the page | adaptive | ai | Generated | Abstract diagram: a composite waveform on the left separating to the right into three or four evenly spaced single-frequency sines, ending at the far right in a row of frequency bars of varying heights; a light grid and scales suggest the coordinate system; no text, no people | none | local |
+| cover_wave_band.jpg | 1024x434 | 2.36:1 | Cover hero visual: a composite wave decomposing to the right into single-frequency sines and collapsing into frequency bars | Illustration | Full-width banded illustration across the lower half of the cover, with the title resting in the white space above it; do not let the waveform cross the title | adaptive | ai | Generated | Derived from cover_wave_decomposition.png; treatment=fit 1024x435; scaled down to the placed cover size, content unchanged | none | local |
 
 ## X. Speaker Notes Requirements
 
 - **Generation**: enabled
 - **Filename**: match each SVG filename under `notes/`
-- **Content**: 每页一段讲稿:先一句进入这页的过渡,再逐符号读出本页公式(把 e^{-iωt}、积分上下限、求和下标读成人话),最后一句给出这页要留下的结论;历史与参数类说法在备注里重复出处与年份,便于讲者当场引用;不改动页面上的事实,不添加页面外的新数字
-- **Total duration**: 约 45 分钟(15 页,平均每页 2.5–3.5 分钟,推导页偏长)
-- **Notes style**: 讲授式口语,面向大一新生的解释度,允许一次提问互动
-- **Presentation purpose**: 先教会时域→频域这条路径,再让公式可带走复用
+- **Content**: One script paragraph per page: first a one-line transition into the page, then read the page's formula symbol by symbol (turning e^{-iωt}, integration limits and summation indices into plain language), and finish with one line stating the conclusion to take away; in the notes, repeat the source and year for historical and parameter claims so the speaker can cite them on the spot; do not alter facts on the page or add new numbers beyond it
+- **Total duration**: About 45 minutes (15 pages, 2.5–3.5 minutes each on average, longer on derivation pages)
+- **Notes style**: Lecture-style spoken language, explained for freshman level, allowing one Q&A interaction
+- **Presentation purpose**: First teach the time-domain→frequency-domain path, then make the formulas portable for reuse

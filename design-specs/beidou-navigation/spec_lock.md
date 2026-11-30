@@ -7,20 +7,20 @@
 
 ## communication
 - primary_language: zh-CN
-- audience: 科普展厅循环播放区的公众观众(含中小学生与家长),日常使用手机地图但不了解卫星导航原理与北斗建设历程,停留时间短且可能中途加入
-- objective: 用可核验的事实讲清北斗的三步走、三轨混合与短报文独创,使观众离开时能自述"三步、三轨、短报文"并知道自己手机里就有北斗
-- core_message: 北斗不是"中国版GPS",而是按自己的路线走出来的时空基础设施——三步走完、三轨混合、导航与通信合一
+- audience: General public visitors at a science-exhibition hall's looping-display area (including primary and secondary school students and their parents), who use phone maps daily but do not understand satellite navigation principles or the history of BeiDou's construction, with short dwell time and possibly joining midway
+- objective: Use verifiable facts to clearly explain BeiDou's three-step path, three-orbit hybrid constellation, and unique short-message capability, so that visitors leave able to state "three steps, three orbits, short messages" and know that BeiDou is already in their phones
+- core_message: BeiDou is not a "Chinese GPS" but a spatiotemporal infrastructure built along its own path - three steps completed, three orbits mixed, navigation and communication unified
 - consumption_mode: presentation
 
 ## mode
 - mode: custom
 - mode_references: instructional, narrative
-- mode_behavior: 骨架用 instructional 的概念分解与分步推进,每一场景只推进一个理解台阶,前一台阶的结论是下一台阶的前提;三步走那一段按 narrative 的张力走(起点"只有一颗试验星、用户还得自己发信号",转折"从有源到无源",收束"提前半年、18箭30星")。讲"怎么回事"的页用分解,讲"怎么走过来"的页用故事推进;标题一律写成陈述句,让中途加入的观众读标题即拿到该页主张。
+- mode_behavior: The skeleton uses instructional concept decomposition and stepwise progression, each scene advancing only one step of understanding, with the conclusion of the previous step as the premise of the next; the three-step section follows narrative tension (opening "only one test satellite, and users still had to send signals themselves," turning point "from active to passive," resolution "half a year early, 18 rockets and 30 satellites"). Pages explaining "how it works" use decomposition; pages telling "how it got here" use story-driven progression; all titles are written as declarative sentences, so viewers joining midway grasp each page's claim just by reading the title.
 
 ## visual_style
 - visual_style: custom
 - visual_style_references: dark-tech, blueprint, data-journalism
-- visual_style_behavior: 近黑深蓝的连续天场作底,其上用示意线语言——细实线、细虚线、刻度、引出线与标注,几何一律用原生形状画,不用卡片网格承载概念;面板只在需要把读数与天场分开时出现,直角无圆角,靠 1px 分隔线而非阴影抬起。每个外部事实数字下方有一条极小的来源行(来源名+年份),来源行是全片的视觉签名。装饰密度低,除轨道弧线、刻度与那条贯穿页面的仪器横梁外不加纯装饰元素;大面积留白留给天场。标题用钝头黑体对住天场,数字用等宽体排成仪表读数,二者对比是本片的字体戏剧。
+- visual_style_behavior: A continuous near-black deep-blue sky field serves as the base, over which a schematic-line language is used - thin solid lines, thin dashed lines, tick marks, leader lines, and annotations; all geometry is drawn with native shapes, and concept cards are not used to carry concepts; panels appear only when readings need to be separated from the sky field, with square corners and no rounding, lifted by 1px dividers rather than shadows. Below each external fact number is a tiny source line (source name + year), and the source line is the visual signature of the entire deck. Decoration density is low; apart from orbit arcs, tick marks, and that instrument beam running across the page, no purely decorative elements are added; large areas of whitespace are left for the sky field. Titles use a blunt-headed sans against the sky field, numbers are set in monospace as instrument readings, and the contrast between the two is this deck's typographic drama.
 
 ## colors
 - background: #060B1A
@@ -36,7 +36,7 @@
 - scrim: #060B1A
 - image_rendering: custom
 - image_rendering_references: corporate-photo
-- image_rendering_behavior: 以真实摄影的线与质地为唯一基底,自然镜头虚化、克制的暗部噪点、冷蓝到近黑的连续影调过渡;材质靠光而不靠描边,深度来自景深与大气透视;低照度纪录片式的克制,不加风格化滤镜、渐变叠加或发光特效。
+- image_rendering_behavior: Real photography's lines and textures are the sole foundation, with natural lens bokeh, restrained shadow noise, and a continuous tonal transition from cool blue to near-black; materials are defined by light rather than outlines, and depth comes from depth of field and atmospheric perspective; restrained in a low-light documentary manner, with no stylized filters, gradient overlays, or glow effects.
 
 ## typography
 - font_family: Microsoft YaHei, Arial, sans-serif
@@ -95,6 +95,6 @@
 ## forbidden
 - `mask`, `<style>`, `class`, external CSS, `<foreignObject>`, `textPath`, `@font-face`, `<animate*>`, `<set>`, `<script>` / event attributes, `<iframe>`
 - HTML named entities in text; write typography as raw Unicode and escape XML reserved characters
-- 展示文字绝不用场景图或渐变填充;所有标题用单色实心字 (user)
-- 找不到可追溯出处的数字不用 (user)
-- Morph 只配相邻页,不配原生图表 (user)
+- Display text must never be filled with scene images or gradients; all titles use solid single-color type (user)
+- Do not use numbers without a traceable source (user)
+- Morph applies only to adjacent pages, not to native charts (user)

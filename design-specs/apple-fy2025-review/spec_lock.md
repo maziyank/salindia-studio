@@ -7,20 +7,20 @@
 
 ## communication
 - primary_language: zh-CN
-- audience: 苹果管理层与机构投资者,已熟悉业务与分部口径
-- objective: 先落定 FY2025 的整体结论再逐项解释每一处重大变化的来源,使受众能说出增长与毛利向服务集中的事实、识别净利润增速中的基数效应、定位大中华区与可穿戴两处收缩,并对三个未决问题各自形成判断
-- core_message: FY2025 总量健康、质量提升,但增长与毛利同时向服务集中,风险集中在大中华区与可穿戴两处;净利润 +19.50% 中含 FY24 一次性税项造成的基数效应,可比口径为 +7.72%
+- audience: Apple management and institutional investors, already familiar with the business and segment reporting
+- objective: First establish the overall conclusion for FY2025 and then explain the source of each major change item by item, so that the audience can state the fact that growth and gross margin are concentrating in services, identify the base effect in net profit growth, locate the two contractions in Greater China and Wearables, and form a judgment on each of the three open questions
+- core_message: FY2025 is healthy in aggregate and improving in quality, but growth and gross margin are concentrating in services at the same time, with risk concentrated in Greater China and Wearables; the +19.50% net profit growth includes a base effect caused by an FY24 one-time tax item, and the comparable basis is +7.72%
 - consumption_mode: balanced
 
 ## mode
 - mode: custom
 - mode_references: briefing, pyramid
-- mode_behavior: 以简报方式直接给出本期结果,不复述受众已有背景;随后对每一处重大变化用金字塔收口——偏差、解释其大部分的原因、证据、以及尚未定论的部分。深度跟随重要性而非版面对称,平稳指标一行带过,移动了的指标给完整链条;页面形状跨页与跨期保持稳定以便直接比较。
+- mode_behavior: Present the period's results directly in briefing mode without recapping background the audience already has; then close each major change with a pyramid - the variance, the reason explaining most of it, the evidence, and the part not yet settled. Depth follows importance rather than layout symmetry, stable metrics are covered in one line, and metrics that moved get the full chain; page shapes stay stable across pages and periods for direct comparison.
 
 ## visual_style
 - visual_style: custom
 - visual_style_references: data-journalism, swiss-minimal
-- visual_style_behavior: 账页式栅格——纸白场上用发丝细线而非卡片与阴影划分区域,分栏与基线严格对齐;每页固定顶部断言句带、中部数字/图表主体、底部来源与口径行三个区域,位置跨页不变。零装饰:无渐变、无发光、无圆角 KPI 卡与仪表盘外壳;状态由色加形状或符号双重编码,灰度可读。数字走等宽字族并右对齐,靠对齐而非容器分组;留白用于分开结果与解释,不用于稀释密度。
+- visual_style_behavior: An accounting-ledger grid - regions are divided on paper white with hairline rules rather than cards and shadows, and columns and baselines are strictly aligned; each page fixes three zones - a top assertion line band, a central numbers/chart body, and a bottom source and basis line - whose positions stay the same across pages. Zero decoration: no gradients, no glow, no rounded KPI cards or dashboard chrome; states are double-encoded by color plus shape or symbol and remain readable in grayscale. Numbers use a monospace family and are right-aligned, grouped by alignment rather than containers; whitespace serves to separate results from explanations, not to dilute density.
 
 ## colors
 - background: #FFFFFF
@@ -93,7 +93,7 @@
 ## forbidden
 - `mask`, `<style>`, `class`, external CSS, `<foreignObject>`, `textPath`, `@font-face`, `<animate*>`, `<set>`, `<script>` / event attributes, `<iframe>`
 - HTML named entities in text; write typography as raw Unicode and escape XML reserved characters
-- 不做任何 AI 生图、不搜网图 (user)
-- 不为"原生可编辑"降级视觉 (user)
-- 不配音效、不做路径动画 (user)
-- 不引入这两个文件之外的事实 (user)
+- No AI image generation and no web image search (user)
+- Do not downgrade visuals for the sake of "native editability" (user)
+- No sound effects and no path animation (user)
+- Do not introduce facts beyond these two files (user)

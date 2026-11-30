@@ -7,9 +7,9 @@
 
 ## communication
 - primary_language: zh-CN
-- audience: 整车企业高管团队与海外业务/战略负责人
-- objective: 让管理层接受"美国停滞、欧洲分化、新兴市场加速"三个判断,并批准三级市场优先级与 PHEV 先行的产品节奏
-- core_message: 增量重心已从欧美转向新兴市场,2026–2028 应分级投入并以 PHEV 打开低渗透市场
+- audience: The OEM's executive team and the heads of overseas business/strategy
+- objective: Get management to accept the three judgments "the US stalls, Europe diverges, emerging markets accelerate" and to approve the three-tier market priorities and a product cadence led by PHEV
+- core_message: The center of gravity for growth has shifted from Europe and the US to emerging markets; for 2026-2028, invest in tiers and open low-penetration markets with PHEV
 - consumption_mode: text
 
 ## mode
@@ -18,7 +18,7 @@
 ## visual_style
 - visual_style: custom
 - visual_style_references: swiss-minimal
-- visual_style_behavior: 白底咨询决策文档(文档密度,非演示密度):每页一个两行以内的行动标题顶在页首,标题下一行灰色单位/副题行,再一条深色细横线;右上角小字追踪器与「讨论稿」贴纸、右下角页码、页脚编号脚注加来源行;正文区左 2/3 并置两到三个证据面板(各带加粗小标题与单位行),右 1/3 为「关键信息」编号要点栏,图上用编号圆点 callout 对应要点;纯平面,只用 1px 发丝线和留白分隔,无卡片、圆角、阴影、渐变;藏青为主系列与标题,电蓝只标当页唯一强调,灰承担其余,深色满版仅封面与章节页;表格为细横线表,数字右对齐用 Arial。
+- visual_style_behavior: White-background consulting decision document (document density, not presentation density): each page has an action title of two lines or fewer at the top, a gray units/subtitle line beneath the title, then a thin dark horizontal rule; a small text tracker and a "DISCUSSION DRAFT" sticker at the top right, a page number at the bottom right, and a footer with numbered footnotes plus a source line; the body area has two to three evidence panels side by side in the left two-thirds (each with a bold subhead and a units line), and the right third is a "Key Messages" numbered bullet column, with numbered dot callouts on charts corresponding to the points; purely flat, separated only by 1px hairlines and white space, with no cards, rounded corners, shadows, or gradients; navy for the main series and titles, electric blue for only the single emphasis on the page, gray for everything else, and dark full-bleed only on the cover and section pages; tables are hairline-rule tables, with numbers right-aligned in Arial.
 
 ## colors
 - background: #FFFFFF

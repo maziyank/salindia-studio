@@ -1,32 +1,32 @@
 <!-- ppt-master-schema: design-spec/v1 -->
-# 电动车增长的下一站 - Design Spec
+# The Next Stop for EV Growth - Design Spec
 
 ## I. Project Information
 
 | Item | Value |
 | --- | --- |
-| Project Name | 电动车增长的下一站:2026–2028 车企市场优先级决策 |
+| Project Name | The Next Stop for EV Growth: 2026–2028 OEM Market Priority Decisions |
 | Canvas Format | PPT 16:9 (1280 × 720) |
 | Page Count | 14 |
 | Primary Language | zh-CN |
-| Target Audience | 整车企业的高管团队与海外业务/战略负责人;熟悉本国市场,但对各海外市场的真实增速与结构变化只有零散印象 |
-| Communication Intent | 先给出判断——全球电动车的增量重心正在从欧美转向新兴市场、PHEV 是低渗透市场的破冰产品——再用 IEA 数据逐条证明,最后请管理层对 2026–2028 的市场优先级与产品组合节奏做出决定 |
-| Desired Audience Outcome | 管理层接受"美国停滞、欧洲分化、新兴市场加速"三个事实判断,批准三级市场优先级和 PHEV 先行的产品节奏,并指定本季度要落实的三件事 |
-| Core Message / Ask / Action | 2025 年全球电动车 2,100 万辆、渗透率 25%,但增量结构已变:美国销量首次下滑、欧洲靠英德反弹、中国之外的新兴市场增量首次超过欧洲。2026–2028 的增量投入应按"中国深耕、欧洲选点、东南亚/拉美/印度抢滩、美国守势"分级,并以 PHEV 打开低渗透市场 |
-| Delivery Context | 以阅读为主的管理层讨论稿:先作为会前预读发出,会上由战略负责人逐页讲解、当场讨论;每页要能独立成立 |
-| Artifact Afterlife | 作为决策记录留档,后续可按季度用同口径数据更新;数字与来源要经得起追问 |
-| Reading Mode | text(文档密度:正文 14px,咨询文档惯例) |
-| Content Strategy | 事实与数值全部来自导入的 IEA 工作簿;结论、分级和路线图由这些数字推导,推导公式写在备注中;不引入工作簿之外的事实 |
-| Design Style | 麦肯锡式咨询决策文档:金字塔论证 + 瑞士网格的克制版式,行动标题、编号图表、每页来源行、追踪器与页码 |
+| Target Audience | EV makers' executive teams and heads of overseas business/strategy; they know their home market well but have only fragmented impressions of each overseas market's real growth rates and structural shifts |
+| Communication Intent | First give the judgment—the global EV increment is shifting from Europe and the US toward emerging markets, and PHEV is the ice-breaker product for low-penetration markets—then prove it point by point with IEA data, and finally ask management to decide on market priorities and product-portfolio rhythm for 2026–2028 |
+| Desired Audience Outcome | Management accepts the three factual judgments of "the US stalls, Europe diverges, emerging markets accelerate", approves the three-tier market priorities and the PHEV-first product rhythm, and assigns the three things to deliver this quarter |
+| Core Message / Ask / Action | Global EVs reached 21 million units in 2025 with a 25% penetration rate, but the increment structure has changed: US sales fell for the first time, Europe rebounded on the UK and Germany, and emerging markets outside China surpassed Europe in increment for the first time. Incremental investment for 2026–2028 should be tiered as "cultivate China, select Europe, grab the beachhead in Southeast Asia/Latin America/India, hold the line in the US", with PHEV opening low-penetration markets |
+| Delivery Context | Primarily a management discussion document read ahead: circulated as pre-reading before the meeting, then walked through page by page by the strategy lead and discussed live; each page must stand on its own |
+| Artifact Afterlife | Archived as a decision record and updatable quarterly with same-basis data; the figures and sources must withstand interrogation |
+| Reading Mode | text (document density: 14px body, consulting-document convention) |
+| Content Strategy | All facts and numbers come from the imported IEA workbook; conclusions, tiers and the roadmap are derived from these numbers, with derivation formulas written in the notes; no facts beyond the workbook are introduced |
+| Design Style | McKinsey-style consulting decision document: pyramid argument + a restrained Swiss-grid layout, with action titles, numbered charts, a source line on every page, a tracker and page numbers |
 | AI Image Acquisition Path | not applicable |
 | Generation Mode | continuous |
 | Spec Refinement | disabled |
-| Speaker Notes | enabled — workflow default (proactive policy true);备注承载推导公式与讲解口径 |
-| Custom Animations | enabled — explicit user instruction(示例库要求每份示例带自定义动画);对象级动画 + Morph 承接 |
+| Speaker Notes | enabled — workflow default (proactive policy true); the notes carry derivation formulas and presentation conventions |
+| Custom Animations | enabled — explicit user instruction (the example library requires custom animations in every example); object-level animation + Morph hand-offs |
 | Narration Audio | disabled — workflow default |
 | Created Date | 2026-09-05 |
 
-- **Template Application**: 采用已安装的 mbb-consulting 方法模板(自 consulting-decision 继承论证方法,视觉改为文档密度惯例):答案先行的论证链(总答案 → 关键支撑 → 页面信息 → 证据)、事实/假设/推论/建议四类表述分开、每页一个行动标题;其 swiss-minimal 视觉种子在本项目扩展为咨询文档惯例(见 §III),页面为自由设计的扁平结构,不引入模板原型或原生结构。
+- **Template Application**: Uses the installed mbb-consulting method template (inheriting its argument method from consulting-decision, with visuals changed to the document-density convention): an answer-first argument chain (answer → key supports → page message → evidence), keeping fact/assumption/inference/recommendation as four separate statement types, and one action title per page; its swiss-minimal visual seed is extended here into a consulting-document convention (see §III), with pages as freely designed flat structures and no template prototypes or native structures introduced.
 
 ## II. Canvas Specification
 
@@ -35,8 +35,8 @@
 | Format | PPT 16:9 |
 | Dimensions | 1280 × 720 |
 | viewBox | `0 0 1280 720` |
-| Margins | 上 56 / 下 48 / 左 56 / 右 56 |
-| Content Area | x 56–1224,y 56–648;标题区 y 56–120,正文区 y 140–620,页脚(来源行 + 页码)y 656–690 |
+| Margins | Top 56 / bottom 48 / left 56 / right 56 |
+| Content Area | x 56–1224, y 56–648; title zone y 56–120, body zone y 140–620, footer (source line + page number) y 656–690 |
 
 ## III. Visual Theme
 
@@ -45,25 +45,25 @@
 - **Mode**: pyramid
 - **Visual style**: custom
 - **Visual Style References**: swiss-minimal
-- **Visual Style Behavior**: 白底黑字的咨询决策文档,取文档密度而非演示密度(正文 14px ≈ 10.5pt,与咨询公司 11–12pt 的惯例一致)。每页一个两行以内的行动标题(陈述句,写清"所以呢")顶在页首,标题下一行灰色单位/副题行,再一条深色细横线;右上角追踪器与「讨论稿」贴纸,页脚编号脚注加来源行,右下角页码;正文区左 2/3 并置两到三个证据面板(各自带加粗小标题、单位行、直接标注、CAGR 括注),右 1/3 是「关键信息」编号要点栏,图上用编号圆点 callout 与要点对应;所有面为纯平面,只用发丝线(1px 灰)和留白分隔,不用卡片、圆角、阴影、渐变;色彩只做语义:藏青为主系列与标题,电蓝只标当页要读者看的那一个数字或系列,灰色承担其余;深色满版只出现在封面与章节页;表格是细横线表,数字右对齐、等宽字体;字号层级靠字重与大小,不靠装饰。
-- **Theme**: 一份把答案写在标题里的决策文档——读者只读 14 个标题就能复述结论,再往下看是逐页的证据
-- **Tone**: 冷静、精确、克制;每一句都可追溯到工作簿里的一个单元格或一个公式
+- **Visual Style Behavior**: A black-on-white consulting decision document, at document density rather than presentation density (14px body ≈ 10.5pt, consistent with the 11–12pt consulting convention). One action title of at most two lines (a declarative sentence stating the "so what") sits at the top of each page, followed by a gray unit/subtitle line and a dark thin horizontal rule; the top right holds the tracker and a "Discussion Draft" sticker, the footer carries numbered footnotes plus the source line, and the bottom right holds the page number; the left two-thirds of the body area holds two or three evidence panels side by side (each with a bold subtitle, unit line, direct labels and CAGR notes in parentheses), while the right third is a numbered "Key Messages" bullet column, with numbered dot callouts on the charts mapping to the bullets; all surfaces are perfectly flat, separated only by hairlines (1px gray) and white space, with no cards, rounded corners, shadows or gradients; color is purely semantic: navy for the main series and titles, electric blue only for the one number or series the page wants the reader to see, and gray for the rest; dark full-bleed appears only on the cover and chapter pages; tables are thin-rule tables with right-aligned figures in a monospaced face; the type hierarchy relies on weight and size, not decoration.
+- **Theme**: A decision document with the answer in the title—reading only the 14 titles lets you restate the conclusion, and below them lies the page-by-page evidence
+- **Tone**: Calm, precise, restrained; every sentence traces back to a cell or a formula in the workbook
 
 ### Color Scheme
 
 | Role | HEX | Purpose |
 | --- | --- | --- |
-| Background | #FFFFFF | 页面底色 |
-| Secondary background | #F2F2F2 | 附录与表格的隔行底、章节页的浅色分区 |
-| Primary | #051C2C | 标题、主系列(中国/全球)、封面与章节页满版 |
-| Accent | #2251FF | 当页唯一的强调:被讨论的数字、系列或表格行 |
-| Secondary accent | #8FB8FF | 次要系列(欧洲/PHEV 等)与强调色的浅阶 |
-| Body text | #333333 | 正文、表格正文 |
-| Secondary text | #7F7F7F | 来源行、页码、追踪器、轴标签、注释 |
-| Divider | #B7B7B7 | 标题下横线、表格表头线 |
-| Grid | #E3E3E3 | 图表网格线、表格隔行线 |
-| Surface | #F7F7F7 | 图表底板、结论框(仅作面,无边框) |
-| Negative | #B3261E | 下滑/风险的唯一警示色(美国销量下滑、风险触发) |
+| Background | #FFFFFF | Page base color |
+| Secondary background | #F2F2F2 | Alternating row fill in appendices and tables, light section fills on chapter pages |
+| Primary | #051C2C | Titles, main series (China/global), cover and chapter-page full-bleed |
+| Accent | #2251FF | The page's single emphasis: the number, series or table row under discussion |
+| Secondary accent | #8FB8FF | Secondary series (Europe/PHEV etc.) and the light tint of the accent |
+| Body text | #333333 | Body copy, table body text |
+| Secondary text | #7F7F7F | Source lines, page numbers, tracker, axis labels, annotations |
+| Divider | #B7B7B7 | Rule under the title, table header rules |
+| Grid | #E3E3E3 | Chart gridlines, table row rules |
+| Surface | #F7F7F7 | Chart backplates, conclusion boxes (surface only, no border) |
+| Negative | #B3261E | The sole warning color for decline/risk (US sales decline, risk triggers) |
 
 ## IV. Typography System
 
@@ -71,14 +71,14 @@
 
 | Role | Character (Reference) | Primary | English if non-English | Fallback tail |
 | --- | --- | --- | --- | --- |
-| Title | 无衬线 / 粗体,行动标题的权威感 | Microsoft YaHei | Arial | sans-serif |
-| Body | 无衬线 / 常规,紧凑可读 | Microsoft YaHei | Arial | sans-serif |
-| Data | 无衬线 / 等高数字,右对齐对位 | Arial | Arial | sans-serif |
+| Title | Sans-serif / bold, for the authority of action titles | Microsoft YaHei | Arial | sans-serif |
+| Body | Sans-serif / regular, compact and readable | Microsoft YaHei | Arial | sans-serif |
+| Data | Sans-serif / tabular figures, aligned for right-justified columns | Arial | Arial | sans-serif |
 
 - **Title stack**: Microsoft YaHei
 - **Body stack**: Microsoft YaHei
 - **Data stack**: Arial
-- **Role rationale**: `data` 用于图表数值、轴标签、表格数字列和英雄数字,Arial 的等高数字在右对齐列里对位整齐;中文标签仍用 Body。
+- **Role rationale**: `data` is used for chart values, axis labels, table figure columns and hero numbers, since Arial's tabular figures align neatly in right-justified columns; Chinese labels still use Body.
 
 ### Font Size Hierarchy
 
@@ -96,11 +96,11 @@
 
 ### Deck-wide Direction
 
-- **Hierarchy direction**: 先读行动标题,再读被电蓝标出的那个数字或系列,最后读图表其余部分与来源行
-- **Composition tendency**: 标题区固定在页首;正文区一到三个证据区块沿 12 列网格横向排布,图表占大区块、结论要点占窄栏;结论与建议页用编号列表占满宽度
-- **Cross-page continuity**: 追踪器、标题下横线、来源行、页码四件固定;图表编号连续;区域配色固定(中国藏青、欧洲次蓝、美国灰、新兴市场电蓝);Morph 承接:P03 的全球柱承接到 P04 的分区堆叠柱,P07 的新兴市场柱承接到 P10 的优先级表首行
-- **Spacing posture**: 证据页 dense,结论与建议页 breathing,封面/章节/附录 anchor
-- **Spacing anchors**: 页边距 48;区块间距 20;栏间距 24;圆角 0;正文行距 20
+- **Hierarchy direction**: Read the action title first, then the number or series marked in electric blue, and only then the rest of the chart and the source line
+- **Composition tendency**: The title zone is fixed at the top of the page; the body area lays out one to three evidence blocks across the 12-column grid, with charts in large blocks and key-message bullets in a narrow column; conclusion and recommendation pages use numbered lists spanning the full width
+- **Cross-page continuity**: The tracker, the rule under the title, the source line and the page number are the four fixed elements; chart numbering is continuous; region colors are fixed (China navy, Europe light blue, US gray, emerging markets electric blue); Morph hand-offs: the global bars on P03 carry into the regional stacked bars on P04, and the emerging-market bars on P07 carry into the first row of the priority table on P10
+- **Spacing posture**: Evidence pages dense, conclusion and recommendation pages breathing, cover/chapter/appendix anchor
+- **Spacing anchors**: page margin 48; block gap 20; column gutter 24; corner radius 0; body leading 20
 
 ## VI. Icon Usage Specification
 
@@ -113,16 +113,16 @@
 
 | Page | Family | Template | Usage |
 | --- | --- | --- | --- |
-| P03 | chart | dual_axis_line_chart | 2015–2025 全球电动车销量(柱,左轴)与渗透率(线,右轴) |
-| P04 | chart | stacked_bar_chart | 2020–2025 全球销量按中国/欧洲/美国/其他堆叠 |
-| P05 | chart | line_chart | 2019–2025 美国、日本、欧洲渗透率走势 |
-| P06 | chart | horizontal_bar_chart | 2025 年欧洲主要国家渗透率及两年变化 |
-| P07 | chart | grouped_bar_chart | 新兴市场 2023 vs 2025 渗透率对比 |
-| P08 | chart | stacked_area_chart | 2019–2025 全球 BEV 与 PHEV 销量堆叠 |
-| P09 | chart | waterfall_chart | 2025→2035 STEPS 情景增量按地区分解 |
-| P10 | table | comparison_matrix | 市场三级优先级:各市场 2025 销量、渗透率、2035 情景、进入方式 |
-| P12 | table | record_table | 风险登记:风险、触发指标、影响、应对 |
-| P14 | table | metric_table | 附录:各地区 2020–2025 销量与渗透率 |
+| P03 | chart | dual_axis_line_chart | Global EV sales 2015–2025 (bars, left axis) and penetration rate (line, right axis) |
+| P04 | chart | stacked_bar_chart | Global sales 2020–2025 stacked by China/Europe/US/rest |
+| P05 | chart | line_chart | Penetration trends in the US, Japan and Europe, 2019–2025 |
+| P06 | chart | horizontal_bar_chart | 2025 penetration in major European countries and the two-year change |
+| P07 | chart | grouped_bar_chart | Emerging-market penetration, 2023 vs 2025 |
+| P08 | chart | stacked_area_chart | Global BEV and PHEV sales stacked, 2019–2025 |
+| P09 | chart | waterfall_chart | STEPS-scenario increment from 2025→2035 broken down by region |
+| P10 | table | comparison_matrix | Three-tier market priorities: each market's 2025 sales, penetration, 2035 scenario and entry mode |
+| P12 | table | record_table | Risk register: risk, trigger indicator, impact, response |
+| P14 | table | metric_table | Appendix: regional sales and penetration, 2020–2025 |
 
 ## VIII. Image Resource List
 
@@ -133,7 +133,7 @@
 
 - **Generation**: enabled
 - **Filename**: match each SVG filename under `notes/`
-- **Content**: 每页备注写三段:这页要读者记住的一句话;页面上每个计算值的公式与源表位置(sheet/行/列);讲解时的过渡语。事实只引用工作簿,不补充外部信息
-- **Total duration**: 20 分钟(14 页,证据页各 1.5 分钟,结论与建议页各 2 分钟)
+- **Content**: Write three parts in each page's notes: the one sentence the reader should remember; the formula and source-table position (sheet/row/column) for every computed value on the page; and the transition line to use when presenting. Cite only facts from the workbook and add no outside information
+- **Total duration**: 20 minutes (14 pages; 1.5 minutes each for evidence pages, 2 minutes each for conclusion and recommendation pages)
 - **Notes style**: formal
-- **Presentation purpose**: 先给出判断再逐条证明,最后请管理层对 2026–2028 的市场优先级与产品组合节奏做出决定
+- **Presentation purpose**: Give the judgment first and then prove it point by point, and finally ask management to decide on market priorities and product-portfolio rhythm for 2026–2028

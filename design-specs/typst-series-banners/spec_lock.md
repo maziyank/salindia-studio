@@ -7,19 +7,19 @@
 
 ## communication
 - primary_language: zh-CN
-- audience: 公众号"Typst 入门"连载的中文读者，尚未系统学过 Typst
-- objective: 让读者一眼认出同一系列并说出本篇主题，用一段逐字取自教程的代码引起兴趣，文末促成关注
-- core_message: Typst 让你少配置也能排版精良（整理）
+- audience: Chinese readers of the WeChat series "Typst Primer" who have not yet systematically studied Typst
+- objective: Enable readers to recognize the series at a glance and state this post's topic, spark interest with a snippet taken verbatim from the tutorial, and drive follows at the end of the post
+- core_message: Typst lets you typeset beautifully with less configuration (compiled)
 - consumption_mode: presentation
 
 ## mode
 - mode: custom
-- mode_behavior: 系列识别卡组：头图立系列名与一句主张；章节横幅 = 章节序号 + 本篇主题 + 一段逐字源码（左源码、右效果或要点）；文末把四篇路线收束为一个关注动作；标题用名词短语或短主张。
+- mode_behavior: Series identity card set: the header image establishes the series name and a single claim; each section banner = section number + this post's topic + a verbatim source snippet (source on the left, result or key points on the right); the ending distills the four-part roadmap into a single follow action; titles use noun phrases or short claims.
 
 ## visual_style
 - visual_style: custom
 - visual_style_references: swiss-minimal
-- visual_style_behavior: 校样台：严格模块网格、左对齐与大留白，加排版校样语言——四角裁切线、极细基线网格、校对红插入光标块与下划校记；代码放墨黑排字条用等宽字，标题宋体大字；平面、无阴影、无渐变，装饰只来自排版工具记号。
+- visual_style_behavior: Proofing desk: strict modular grid, left alignment, and generous white space, enriched with typesetting proof language - crop marks at the four corners, an ultra-thin baseline grid, proofreader's red insertion-caret blocks and underline corrections; code sits in ink-black typesetting strips in monospace, titles in large serif; flat, with no shadows and no gradients, and decoration drawn only from typesetting-tool marks.
 
 ## colors
 - background: #F3EEE3
@@ -63,4 +63,4 @@
 ## forbidden
 - `mask`, `<style>`, `class`, external CSS, `<foreignObject>`, `textPath`, `@font-face`, `<animate*>`, `<set>`, `<script>` / event attributes, `<iframe>`
 - HTML named entities in text; write typography as raw Unicode and escape XML reserved characters
-- 别做成通用科技蓝 (user)
+- Don't make it generic tech blue (user)

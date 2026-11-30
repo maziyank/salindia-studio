@@ -6,35 +6,35 @@
 | Item | Value |
 | --- | --- |
 | Project Name | first_aid_kit_zh_xhs_20260917 |
-| Canvas Format | 小红书 (RED) 1242×1660,3:4 竖版 |
+| Canvas Format | Xiaohongshu (RED) 1242×1660, 3:4 portrait |
 | Page Count | 9 |
 | Primary Language | zh-CN |
-| Target Audience | 中国大陆普通家庭的小红书读者(非医护),多为家里有孩子或老人、想把急救包一次性配齐的人 |
-| Communication Intent | 先让读者认清"四类齐全"这个骨架并照着配齐,再让他清掉家里不该留的旧药,最后教会两条最常用的现场处置流程;科普与动员并重,动员优先 |
-| Desired Audience Outcome | 读者能照着清单把急救包配齐、把红药水紫药水和过期药清出去、给急救包定一个固定位置和 3 个月的检查节点,并在割伤或烫伤发生时按流程处置而不是凭土办法 |
-| Core Message / Ask / Action | 急救包不是囤药,是"止血包扎 + 消毒 + 常用药 + 工具"四类齐全、位置固定、每 3 个月一查;今天就把红药水紫药水和过期药清出去 |
-| Delivery Context | 主要为小红书图文轮播的手机端自读,无讲者,任何一张被单独转发也要读得懂;次要为社区急救科普小课的投屏讲解 |
-| Artifact Afterlife | 读者长按保存的清单总表;社区讲课可复用的素材 |
+| Target Audience | Ordinary mainland-China households reading Xiaohongshu (non-medical), often families with children or elderly members who want to equip a first-aid kit in one go |
+| Communication Intent | First let readers grasp the "four complete categories" skeleton and equip accordingly, then have them clear out old medicines they should not keep, and finally teach the two most common on-site procedures; education and mobilization carry equal weight, with mobilization first |
+| Desired Audience Outcome | Readers can equip a kit from the list, clear out red/purple mercurochrome-type antiseptics and expired medicines, give the kit a fixed location and a 3-month check point, and handle cuts or burns by procedure rather than folk remedies |
+| Core Message / Ask / Action | A first-aid kit is not stockpiling medicine: it is "bleeding control and dressing + disinfection + common medicines + tools" all four complete, kept in a fixed place, and checked every 3 months; clear out red/purple antiseptics and expired medicines today |
+| Delivery Context | Primarily self-reading on mobile through a Xiaohongshu image carousel, with no speaker, so each card must make sense even when shared on its own; secondarily a projected talk for a community first-aid class |
+| Artifact Afterlife | The master checklist that readers long-press to save; reusable material for community classes |
 | Reading Mode | text |
-| Content Strategy | 自由重组研究材料成轮播叙事,页面顺序与标题由沟通目标决定;但医学类说法一律带出处与年份,国内外口径冲突时取国内官方口径并在页面上写明存在争议的条目 |
-| Design Style | 手帐急救课(custom mode + custom visual style,暖米纸手绘手帐) |
+| Content Strategy | Freely reorganize the research material into a carousel narrative, with page order and titles determined by the communication goal; but all medical statements carry a source and year, and when domestic and international positions conflict, take the domestic official position and note the disputed items on the page |
+| Design Style | Handbook First-Aid Class (custom mode + custom visual style, warm rice-paper hand-drawn notebook) |
 | AI Image Acquisition Path | auto |
 | Generation Mode | continuous |
 | Spec Refinement | disabled |
-| Speaker Notes | enabled — 用户原话"我也会拿 PPT 去社区讲",委托确认下按最新显式用户意图启用 |
-| Custom Animations | enabled — 用户原话"要有动画",委托确认下按最新显式用户意图启用,范围为逐页对象动画加相邻页 Morph 转场 |
-| Narration Audio | disabled — 用户未提旁白,委托确认下取工作流默认值 |
+| Speaker Notes | enabled — user's exact words: "I'll also use the PPT for community talks"; enabled per the latest explicit user intent upon delegated confirmation |
+| Custom Animations | enabled — user's exact words: "there should be animations"; enabled per the latest explicit user intent upon delegated confirmation, covering per-page object animations plus Morph transitions between adjacent pages |
+| Narration Audio | disabled — the user did not mention narration; workflow default adopted upon delegated confirmation |
 | Created Date | 2026-09-17 |
 
 ## II. Canvas Specification
 
 | Property | Value |
 | --- | --- |
-| Format | 小红书 |
+| Format | Xiaohongshu |
 | Dimensions | 1242 × 1660 |
 | viewBox | `0 0 1242 1660` |
-| Margins | 上下左右各 88px;底部另留 104px 出处条带 |
-| Content Area | x 88–1154(宽 1066),y 88–1468(高 1380),出处条带占 y 1468–1572 |
+| Margins | 88 px on all four sides; an additional 104-px source strip at the bottom |
+| Content Area | x 88–1154 (width 1066), y 88–1468 (height 1380); the source strip occupies y 1468–1572 |
 
 ## III. Visual Theme
 
@@ -42,35 +42,35 @@
 
 - **Mode**: custom
 - **Mode References**: instructional
-- **Mode Behavior**: 按"先给骨架、再逐类展开、再纠错、再落地、最后给两条现场流程和一张总表"的学习顺序推进;页标题写这一页教什么,不写论断;同级的四个类别用同一形状、同一深度并列展开,便于读者在脑子里映射;每一条处置步骤都先给动作、再给参数、再给"别做什么"的注记,注记永远挂在它解释的那一步旁边而不是独立成段。
+- **Mode Behavior**: Advance in the learning order of "skeleton first, then each category, then error correction, then application, and finally two on-site procedures plus one master table"; page titles say what the page teaches rather than stating a thesis; the four categories at the same level unfold side by side in the same shape and at the same depth so readers can map them mentally; every handling step gives the action first, then the parameters, then a "what not to do" note, and the note always hangs beside the step it explains rather than becoming its own paragraph.
 - **Visual style**: custom
 - **Visual Style References**: sketch-notes, editorial
-- **Visual Style Behavior**: 由 sketch-notes 提供主体质地——暖米纸底、带轻微手抖的黑墨轮廓、略微溢出边线的柔和色块、稀疏的手绘小装饰与波浪箭头、全平面无投影;由 editorial 提供竖版所需的纵向层级——眉题(kicker)、发丝分隔线、一条贯穿页面的纵向标尺挂载内容、超大序号或数字作为页面锚点、非均分的不对称分栏。两者的分工是:形状与质地归手绘,秩序与层级归编辑排版,避免手帐感变成散乱的涂鸦板。
-- **Theme**: 一本摊开的家庭急救手帐——每一页都像手写在暖米纸上的一页笔记,靠一条贯穿左侧的纵向标尺和统一的手绘圆角卡片维持九页的同一性;跨页母题是"急救箱开合":封面是合着的箱子,P02 打开成四格,P07/P08 变成同一条手绘步骤链,P09 收拢成一张可保存的总表。
-- **Tone**: 可靠、克制、不吓人;像社区里一位耐心的护士在纸上一条条写给你
+- **Visual Style Behavior**: sketch-notes supplies the main texture—warm rice-paper ground, black-ink outlines with a slight hand tremor, soft color blocks slightly overflowing their edges, sparse hand-drawn ornaments and wavy arrows, fully flat with no shadows; editorial supplies the vertical hierarchy a portrait format needs—a kicker, hairline dividers, a vertical rule running down the page that content hangs on, oversized numerals or numbers as page anchors, and uneven asymmetric columns. The division of labor: shapes and texture belong to hand drawing, order and hierarchy belong to editorial layout, so the notebook feel never degrades into a messy doodle board.
+- **Theme**: An open family first-aid notebook—each page like a handwritten note on warm rice paper, held together across nine pages by a vertical rule running down the left and a consistent set of hand-drawn rounded cards; the cross-page motif is the "first-aid box opening and closing": the cover is a closed box, P02 opens into four cells, P07/P08 become the same hand-drawn step chain, and P09 gathers into one savable master table.
+- **Tone**: Reliable, restrained, not frightening; like a patient community nurse writing it out for you line by line on paper
 
 ### Color Scheme
 
 | Role | HEX | Purpose |
 | --- | --- | --- |
-| Background | #FBF6EC | 暖米纸主底,九页统一 |
-| Secondary background | #F2E8D5 | 分区色块、表格隔行、次级卡片底 |
-| Primary | #1F6F5C | 墨绿,页标题、纵向标尺、主要图标与正向结构色 |
-| Accent | #D94F3D | 急救红,仅用于超大标题字、十字/警示图形与重点标记,不作正文色 |
-| Secondary accent | #E8A33D | 暖橙,提醒类注记、检查周期、时间参数 |
-| Body text | #2B2A26 | 墨黑正文与手绘轮廓线 |
-| Secondary text | #6B6558 | 说明、出处、页码指示 |
-| Divider | #D9CDB8 | 发丝线、表格线、卡片边 |
+| Background | #FBF6EC | Main warm rice-paper ground, consistent across all nine pages |
+| Secondary background | #F2E8D5 | Zone color blocks, alternating table rows, secondary card grounds |
+| Primary | #1F6F5C | Ink green: page titles, vertical rule, main icons, and positive structural color |
+| Accent | #D94F3D | First-aid red, used only for oversized heading type, cross/warning graphics, and highlight marks—never as body color |
+| Secondary accent | #E8A33D | Warm orange: reminder notes, check intervals, time parameters |
+| Body text | #2B2A26 | Ink black body copy and hand-drawn outline strokes |
+| Secondary text | #6B6558 | Captions, sources, page-number indicators |
+| Divider | #D9CDB8 | Hairlines, table rules, card edges |
 
-补充锁定的语义中性层与极性角色:`surface` #FFFDF7(卡片纸面)、`block-shade` #EFE3CC(手绘色块的低饱和铺底)、`positive` #3F8F5B(该留/正确做法)、`warning` #E8A33D(注意事项)、`negative` #C0392B(该清出去/禁止做法)。Accent 与 negative 对纸底对比度约 3.8:1,因此只用于 56px 以上的大字与图形,正文与注记一律使用 body text 或 secondary text。
+Additionally locked semantic-neutral layers and polarity roles: `surface` #FFFDF7 (card paper), `block-shade` #EFE3CC (low-saturation ground for hand-drawn color blocks), `positive` #3F8F5B (keep / correct practice), `warning` #E8A33D (precautions), `negative` #C0392B (clear out / prohibited practice). Accent and negative contrast against the paper ground at roughly 3.8:1, so they are used only for type and graphics at 56 px and above; body copy and notes always use body text or secondary text.
 
 ### AI Image Strategy
 
 - **Image Rendering**: custom
 - **Image Rendering References**: sketch-notes
-- **Visual**: 暖米纸底上的黑墨手绘线稿,线条带轻微手抖、粗细均匀;色块是从墨绿/暖橙/急救红派生出的低饱和柔和平涂,并略微溢出轮廓线,呈手绘上色的错位感;物体简化到可辨识即可,不追求解剖级细节;画面留白充裕,无投影、无渐变、无高光。
-- **Mood**: 温和、可靠、像社区诊室墙上贴的手绘科普图,或一位老师在教学笔记本上画给你看的示意图
-- **Image Rendering Behavior**: 手绘教学笔记风格——黑墨轮廓带轻微手抖,色块从 deck 的墨绿、暖橙、急救红三个角色派生为低饱和柔和平涂并略微溢出轮廓,纸面带 8–12% 的纸纹;深度完全平面,不加投影与渐变;偶有极少量手绘小装饰(短线、圆点)增加温度。九张图共用同一线宽与同一上色错位量,以此保证一致性。
+- **Visual**: Black-ink hand-drawn line art on warm rice paper, with lines bearing a slight hand tremor and even weight; color blocks are low-saturation soft flat fills derived from ink green, warm orange, and first-aid red, slightly overflowing their outlines for the offset look of hand coloring; objects are simplified to just recognizable, no anatomical-level detail; ample white space, with no shadows, gradients, or highlights.
+- **Mood**: Gentle and reliable, like a hand-drawn explainer poster on a community clinic wall, or a diagram a teacher sketched for you in a teaching notebook
+- **Image Rendering Behavior**: Hand-drawn teaching-notebook style—black-ink outlines with a slight hand tremor, color blocks derived from the deck's three roles of ink green, warm orange, and first-aid red as low-saturation soft flat fills slightly overflowing their outlines, and 8–12% paper grain on the surface; depth is entirely flat, with no shadows or gradients; occasional very small hand-drawn ornaments (short strokes, dots) add warmth. All nine images share the same stroke width and the same coloring offset, which guarantees consistency.
 
 ## IV. Typography System
 
@@ -78,12 +78,12 @@
 
 | Role | Character (Reference) | Primary | English if non-English | Fallback tail |
 | --- | --- | --- | --- | --- |
-| Title | 无衬线/厚重,像马克笔写在纸上的板书标题 | SimHei | Arial Black | sans-serif |
-| Body | 无衬线/人文清晰,长时间手机阅读不累 | Microsoft YaHei | Arial | sans-serif |
-| Display | 无衬线/超粗,用于封面主标 | SimHei | Arial Black | sans-serif |
-| Hero number | 无衬线/超粗,用于页面英雄数字(3 个月、20 分钟) | SimHei | Arial Black | sans-serif |
-| Annotation | 无衬线/清晰小字,与正文同族以免手帐页面出现第三种字味 | Microsoft YaHei | Arial | sans-serif |
-| Footnote | 无衬线/清晰小字,承载出处条与页序指示 | Microsoft YaHei | Arial | sans-serif |
+| Title | Sans-serif / heavy, like a whiteboard title written in marker on paper | SimHei | Arial Black | sans-serif |
+| Body | Sans-serif / humanist and clear, comfortable for long mobile reading | Microsoft YaHei | Arial | sans-serif |
+| Display | Sans-serif / ultra-bold, for the cover title | SimHei | Arial Black | sans-serif |
+| Hero number | Sans-serif / ultra-bold, for page hero numbers (3 months, 20 minutes) | SimHei | Arial Black | sans-serif |
+| Annotation | Sans-serif / clear small type, same family as body to keep a third font flavor off the notebook pages | Microsoft YaHei | Arial | sans-serif |
+| Footnote | Sans-serif / clear small type, carrying the source strip and page-order indicators | Microsoft YaHei | Arial | sans-serif |
 
 - **Title stack**: SimHei, Arial Black, sans-serif
 - **Body stack**: Microsoft YaHei, Arial, sans-serif
@@ -91,7 +91,7 @@
 - **Hero number stack**: SimHei, Arial Black, sans-serif
 - **Annotation stack**: Microsoft YaHei, Arial, sans-serif
 - **Footnote stack**: Microsoft YaHei, Arial, sans-serif
-- **Role rationale**: Display 与 Title 同族但独立成锚,因为封面主标 128px 与英雄数字 96px 在九页里反复出现,不能依赖 Executor 的 ±2px 带;Annotation / Footnote 与 Body 同族,只是尺寸角色,单独声明是为了让出处条、注记、页序指示在九页之间保持同一字号。
+- **Role rationale**: Display shares a family with Title but stands alone as an anchor, since the 128-px cover title and 96-px hero numbers recur across nine pages and cannot rely on the Executor's ±2-px band; Annotation / Footnote share the Body family and differ only by size role, declared separately so the source strip, notes, and page-order indicators keep the same size across nine pages.
 
 ### Font Size Hierarchy
 
@@ -113,10 +113,10 @@
 
 ### Deck-wide Direction
 
-- **Hierarchy direction**: 竖版从上往下读——眉题 → 页标题 → 一句核心判断 → 分块内容 → 底部出处条;每页只给一个视觉主角(一张插画、一个英雄数字、一条步骤链或一张表),其余元素退为支撑。
-- **Composition tendency**: 纵向堆叠优先,横向最多二等分;左侧一条贯穿全页的纵向标尺(墨绿细线加节点)承担"这是同一本手帐"的连续性;分类内容用非均分的上下带状分区而不是均匀卡片网格;每页至少有一处让内容越出分区边界(插画压线、序号出框)以打破网格感。
-- **Cross-page continuity**: 纵向标尺、眉题位置、底部出处条、页序指示九页不变;插画风格、线宽、上色错位量不变;卡片圆角与色块用法不变。变化的是分区节奏、主角类型与色块的主色。
-- **Spacing posture**: variable by page rhythm——anchor 页(P01/P02/P09)大留白,dense 页(P03–P08)压缩块间距但保持行距不变
+- **Hierarchy direction**: Portrait reading top to bottom—kicker → page title → one core judgment → block content → bottom source strip; each page gets only one visual protagonist (an illustration, a hero number, a step chain, or a table), with everything else receding into support.
+- **Composition tendency**: Vertical stacking first, horizontal splits at most in halves; a vertical rule (ink-green hairline with nodes) running down the full left side carries the continuity of "this is the same notebook"; category content uses uneven top/bottom band zones rather than a uniform card grid; every page has at least one place where content breaks its zone boundary (an illustration crossing a line, a numeral escaping its box) to break the grid feel.
+- **Cross-page continuity**: The vertical rule, kicker position, bottom source strip, and page-order indicators stay the same across nine pages; illustration style, stroke width, and coloring offset stay the same; card rounding and color-block usage stay the same. What varies is the zoning rhythm, the protagonist type, and the dominant block color.
+- **Spacing posture**: variable by page rhythm—generous whitespace on anchor pages (P01/P02/P09), tighter block gaps on dense pages (P03–P08) while line spacing stays unchanged
 - **Spacing anchors**: page margin 88px · block gap 48px · column gutter 40px · corner radius 28px · body leading 72px
 
 ## VI. Icon Usage Specification
@@ -126,65 +126,65 @@
 
 | Icon Path | Suitable Scenarios |
 | --- | --- |
-| tabler-outline/first-aid-kit | 急救包本体、总览、封面与总表的身份标记 |
-| tabler-outline/bandage | 止血包扎类目、创可贴与敷料相关条目 |
-| tabler-outline/vaccine-bottle | 消毒类目、碘伏与生理盐水等瓶装物 |
-| tabler-outline/pills | 常用药类目、按用途分类的药品条目 |
-| tabler-outline/thermometer | 工具类目中的体温计、体征测量 |
-| tabler-outline/scissors | 工具类目中的圆头剪刀、剪开粘连衣物 |
-| tabler-outline/droplet | 冲洗、生理盐水、流动水相关动作 |
-| tabler-outline/flame | 烫伤主题标记 |
-| tabler-outline/alert-triangle | 注意事项、争议条目、必须就医的判断 |
-| tabler-outline/trash | 清理出去、过期药处置 |
-| tabler-outline/calendar-repeat | 每 3 个月自查、每年彻底复核 |
-| tabler-outline/clock-hour-3 | 时间参数(冲洗时长、浸泡时长、止血带时限) |
-| tabler-outline/phone-call | 拨打 120、紧急联系电话 |
-| tabler-outline/ban | 禁止做法(红药水紫药水、冰敷、挑破水疱) |
-| tabler-outline/hand-stop | 直接压迫止血、用手掌按压的动作 |
-| tabler-outline/mask | 医用外科口罩、施救前防护 |
-| tabler-outline/shield-check | 防护到位、正确做法确认 |
-| tabler-outline/cut | 割伤主题标记 |
-| tabler-outline/tools | 工具类目总标记 |
-| tabler-outline/bottle | 液体类物品(酒精、碘酊、双氧水)与该清出去的旧药瓶 |
-| tabler-outline/stethoscope | 就医、专业处置 |
-| tabler-outline/medical-cross | 急救身份标记、总表页页眉 |
-| tabler-outline/snowflake | 不要冰敷、低温相关禁忌 |
-| tabler-outline/bath | 别放卫生间的存放禁忌 |
-| tabler-outline/clipboard-list | 检查五步、清单与记录 |
-| tabler-outline/home | 存放位置、家庭场景 |
-| tabler-outline/bulb | 手电筒、提示与小知识 |
-| tabler-outline/emergency-bed | 送医、必须就医的判断 |
-| tabler-outline/circle-number-1 | 流程步骤序号 |
-| tabler-outline/circle-number-2 | 流程步骤序号 |
-| tabler-outline/circle-number-3 | 流程步骤序号 |
-| tabler-outline/circle-number-4 | 流程步骤序号 |
-| tabler-outline/circle-number-5 | 流程步骤序号 |
-| tabler-outline/arrow-narrow-right | 步骤之间的推进指向 |
+| tabler-outline/first-aid-kit | First-aid kit itself; identity mark for the overview, cover, and master table |
+| tabler-outline/bandage | Bleeding-control and dressing category; band-aid and dressing items |
+| tabler-outline/vaccine-bottle | Disinfection category; bottled items such as iodophor and saline |
+| tabler-outline/pills | Common-medicines category; medicine items grouped by purpose |
+| tabler-outline/thermometer | Thermometer in the tools category; vital-sign measurement |
+| tabler-outline/scissors | Round-tipped scissors in the tools category; cutting clothing stuck to skin |
+| tabler-outline/droplet | Rinsing, saline, and running-water actions |
+| tabler-outline/flame | Burn theme marker |
+| tabler-outline/alert-triangle | Precautions, disputed items, judgments that require medical care |
+| tabler-outline/trash | Clearing out; expired-medicine disposal |
+| tabler-outline/calendar-repeat | Self-check every 3 months; annual full review |
+| tabler-outline/clock-hour-3 | Time parameters (rinse duration, soak duration, tourniquet time limit) |
+| tabler-outline/phone-call | Dialing 120; emergency contact numbers |
+| tabler-outline/ban | Prohibited practices (red/purple antiseptics, ice packs, popping blisters) |
+| tabler-outline/hand-stop | Direct-pressure bleeding control; the pressing-with-palm action |
+| tabler-outline/mask | Surgical masks; protection before assisting |
+| tabler-outline/shield-check | Protection in place; confirmation of correct practice |
+| tabler-outline/cut | Cut theme marker |
+| tabler-outline/tools | Master marker for the tools category |
+| tabler-outline/bottle | Liquid items (alcohol, iodine tincture, hydrogen peroxide) and old medicine bottles to clear out |
+| tabler-outline/stethoscope | Medical care; professional treatment |
+| tabler-outline/medical-cross | First-aid identity mark; master-table page header |
+| tabler-outline/snowflake | Do not use ice packs; cold-temperature contraindications |
+| tabler-outline/bath | Storage contraindication: not in the bathroom |
+| tabler-outline/clipboard-list | Five check steps; checklists and records |
+| tabler-outline/home | Storage location; household settings |
+| tabler-outline/bulb | Flashlight; tips and fun facts |
+| tabler-outline/emergency-bed | Transport to hospital; judgments that require medical care |
+| tabler-outline/circle-number-1 | Procedure step number |
+| tabler-outline/circle-number-2 | Procedure step number |
+| tabler-outline/circle-number-3 | Procedure step number |
+| tabler-outline/circle-number-4 | Procedure step number |
+| tabler-outline/circle-number-5 | Procedure step number |
+| tabler-outline/arrow-narrow-right | Direction of advance between steps |
 
 ## VII. Visualization Reference List
 
 | Page | Family | Template | Usage |
 | --- | --- | --- | --- |
-| P09 | table | record_table | 把四类必备物品与两条"该清出去"逐条列成可长按保存的总表,每行一件物品,列为分类 / 物品 / 要点 |
+| P09 | table | record_table | List the four required categories and the two "clear out" rules item by item as a long-press-savable master table: one item per row, with columns for category / item / key points |
 
 ## VIII. Image Resource List
 
 | Filename | Dimensions | Ratio | Purpose | Type | Image pattern | Crop Policy | Acquire Via | Status | Reference | text_policy | page_role |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| cover_kit.jpg | 1792×2400 | 3:4 | 封面主视觉:一只摊开的家用急救包 | Illustration | 满幅竖版底图,上三分之一留白让主标与钩子句落在纸面上,物件集中在下三分之二 | adaptive | ai | Generated | 俯视一只打开的布质家用急救包,内容物向外摊开:纱布卷、绷带、创可贴盒、碘伏小瓶、棉签、圆头剪刀、镊子、体温计、一次性手套。构图为竖版,画面上三分之一为空白暖米纸,物件在下三分之二呈散开的放射状,视线落点在正中的急救包本体 | none | hero_page |
-| kit_bandage.jpg | 715×688 | 1.04:1 | 止血包扎类目图 | Illustrated icon | 类目标题左侧的图示,与同页另外三格同尺寸并列 | no-crop | slice | Generated | Derived from illus_sheet_a.png; cell=1 | none | local |
-| kit_antiseptic.jpg | 685×682 | 1.00:1 | 消毒类目图 | Illustrated icon | 类目标题左侧的图示,与同页另外三格同尺寸并列 | no-crop | slice | Generated | Derived from illus_sheet_a.png; cell=2 | none | local |
-| kit_medicine.jpg | 757×656 | 1.15:1 | 常用药类目图 | Illustrated icon | 类目标题左侧的图示,与同页另外三格同尺寸并列 | no-crop | slice | Generated | Derived from illus_sheet_a.png; cell=3 | none | local |
-| kit_tools.jpg | 819×726 | 1.13:1 | 工具类目图 | Illustrated icon | 类目标题左侧的图示,与同页另外三格同尺寸并列 | no-crop | slice | Generated | Derived from illus_sheet_a.png; cell=4 | none | local |
-| no_old_drugs.jpg | 804×772 | 1.04:1 | "该清出去"的旧药瓶与拆开的旧药板 | Illustrated icon | 放在禁止区块内,与手绘禁止符号叠合 | no-crop | slice | Generated | Derived from illus_sheet_b.png; cell=1 | none | local |
-| kit_storage.jpg | 870×817 | 1.06:1 | 存放位置示意:抽屉柜里的急救包 | Illustrated icon | 存放区块右侧的图示,与左侧的位置条目并排 | no-crop | slice | Generated | Derived from illus_sheet_b.png; cell=2 | none | local |
-| cut_press.jpg | 860×837 | 1.03:1 | 直接压迫止血动作示意 | Illustrated icon | 压在"压"这一步的步骤节点旁,与序号同高 | no-crop | slice | Generated | Derived from illus_sheet_b.png; cell=3 | none | local |
-| burn_water.jpg | 857×805 | 1.06:1 | 流动自来水冲洗烫伤动作示意 | Illustrated icon | 压在"冲"这一步的步骤节点旁,与序号同高 | no-crop | slice | Generated | Derived from illus_sheet_b.png; cell=4 | none | local |
+| cover_kit.jpg | 1792×2400 | 3:4 | Cover key visual: an open household first-aid kit | Illustration | Full-bleed portrait background; the top third is left blank so the title and hook line sit on the paper, with objects concentrated in the lower two-thirds | adaptive | ai | Generated | Overhead view of an open fabric household first-aid kit with contents spread outward: gauze rolls, bandages, a band-aid box, a small iodophor bottle, cotton swabs, round-tipped scissors, tweezers, a thermometer, and disposable gloves. Portrait composition; the top third is blank warm rice paper, objects spread in a radial fan across the lower two-thirds, with the visual focus on the kit itself in the center | none | hero_page |
+| kit_bandage.jpg | 715×688 | 1.04:1 | Bleeding-control and dressing category image | Illustrated icon | Icon to the left of the category heading, lined up with the other three cells on the same page at the same size | no-crop | slice | Generated | Derived from illus_sheet_a.png; cell=1 | none | local |
+| kit_antiseptic.jpg | 685×682 | 1.00:1 | Disinfection category image | Illustrated icon | Icon to the left of the category heading, lined up with the other three cells on the same page at the same size | no-crop | slice | Generated | Derived from illus_sheet_a.png; cell=2 | none | local |
+| kit_medicine.jpg | 757×656 | 1.15:1 | Common-medicines category image | Illustrated icon | Icon to the left of the category heading, lined up with the other three cells on the same page at the same size | no-crop | slice | Generated | Derived from illus_sheet_a.png; cell=3 | none | local |
+| kit_tools.jpg | 819×726 | 1.13:1 | Tools category image | Illustrated icon | Icon to the left of the category heading, lined up with the other three cells on the same page at the same size | no-crop | slice | Generated | Derived from illus_sheet_a.png; cell=4 | none | local |
+| no_old_drugs.jpg | 804×772 | 1.04:1 | Old medicine bottles and a broken blister pack that should be "cleared out" | Illustrated icon | Placed inside the prohibited block, overlapping the hand-drawn prohibition symbol | no-crop | slice | Generated | Derived from illus_sheet_b.png; cell=1 | none | local |
+| kit_storage.jpg | 870×817 | 1.06:1 | Storage illustration: a first-aid kit in a drawer cabinet | Illustrated icon | Icon to the right of the storage block, side by side with the location items on the left | no-crop | slice | Generated | Derived from illus_sheet_b.png; cell=2 | none | local |
+| cut_press.jpg | 860×837 | 1.03:1 | Illustration of direct-pressure bleeding control | Illustrated icon | Placed beside the step node of the "press" step, level with its number | no-crop | slice | Generated | Derived from illus_sheet_b.png; cell=3 | none | local |
+| burn_water.jpg | 857×805 | 1.06:1 | Illustration of rinsing a burn under running tap water | Illustrated icon | Placed beside the step node of the "flush" step, level with its number | no-crop | slice | Generated | Derived from illus_sheet_b.png; cell=4 | none | local |
 
 ## X. Speaker Notes Requirements
 
 - **Generation**: enabled
-- **Content**: 每页备注按该页最终 SVG 的可见分组逐块讲解,面向社区急救科普小课的现场讲者;用 instructional 的耐心讲解口吻,先说这一页要解决什么问题,再按页面上的语义顺序讲每一块,并补充页面上放不下的出处细节(发布机构与年份)与口径差异(如国内 3 个月 vs 美国红十字会 1 年、国内 15~30 分钟 vs NHS/ANZCOR 20 分钟);只引用 `sources/first_aid_kit_zh_research.facts.json` 里已有的 fact,不新增外部说法,不给任何剂量建议
-- **Total duration**: 约 12–15 分钟(9 页,每页 80–110 秒)
-- **Notes style**: conversational(耐心讲解型,面向非医护听众)
-- **Presentation purpose**: 先让读者认清"四类齐全"的骨架并照着配齐,再让他清掉不该留的旧药,最后教会割伤与烫伤两条现场处置流程
+- **Content**: Each page's notes walk through the final SVG's visible groups block by block, aimed at an on-site speaker for a community first-aid class; use the patient instructional tone, first stating what problem the page solves, then covering each block in the page's semantic order, and adding source details that would not fit on the page (publishing body and year) and differences in official guidance (e.g. 3 months in China vs 1 year for the American Red Cross; 15~30 minutes in China vs 20 minutes for NHS/ANZCOR); cite only facts already in `sources/first_aid_kit_zh_research.facts.json`, introduce no new external claims, and give no dosage advice
+- **Total duration**: about 12–15 minutes (9 pages, 80–110 seconds each)
+- **Notes style**: conversational (patient explanation, aimed at a non-medical audience)
+- **Presentation purpose**: First let readers grasp the "four complete categories" skeleton and equip accordingly, then have them clear out old medicines they should not keep, and finally teach the two on-site procedures for cuts and burns

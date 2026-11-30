@@ -7,20 +7,20 @@
 
 ## communication
 - primary_language: zh-Hant-TW
-- audience: 參加公開講座的一般民眾，對人口老化有生活感受但不熟悉人口推估與扶養比等統計用語
-- objective: 說清楚超高齡社會的定義與臺灣跨過三道門檻的時間差，用國發會推估解釋出生、壽命與年齡結構的機制，再連到勞動、照顧與已公布的政策方向，讓聽眾能說出 2025 年底跨過 20%、14% 到 20% 只花 7 年，並理解之後的結構變化
-- core_message: 20% 不是終點：臺灣老化得比多數國家快，接下來改變的是出生、工作與照顧的整體結構
+- audience: General public attending a public lecture, who have lived experience of population aging but are unfamiliar with statistical terms such as population projections and dependency ratios
+- objective: Clearly explain the definition of a super-aged society and the time gap by which Taiwan crosses three thresholds, use the NDC projections to explain the mechanisms of births, life expectancy, and age structure, then connect to labor, caregiving, and published policy directions, so that listeners can state that Taiwan crosses 20% by the end of 2025 and that going from 14% to 20% takes only 7 years, and understand the structural changes that follow
+- core_message: 20% is not the endpoint: Taiwan is aging faster than most countries, and what changes next is the entire structure of birth, work, and caregiving
 - consumption_mode: balanced
 
 ## mode
 - mode: custom
 - mode_references: pyramid, instructional
-- mode_behavior: 每頁標題就是該頁唯一的主導判斷句，副標一句給出關鍵數字與比較；全卷按「門檻 → 原因 → 結構 → 影響 → 已公布對策」的學習順序推進，先定義再使用術語，並列概念保持同形同深；每個資料頁都寫出來源與推估情境。
+- mode_behavior: Each page title is the page's single leading judgment sentence, and the subtitle gives the key number and comparison in one line; the whole deck advances in the learning order of "threshold -> cause -> structure -> impact -> published responses," defining terms before using them, keeping parallel concepts identical in form and depth; every data page states its source and projection scenario.
 
 ## visual_style
 - visual_style: custom
 - visual_style_references: data-journalism, editorial
-- visual_style_behavior: 暖白紙面上的資料新聞版式：圖表是頁面的脊柱，文字繞著圖表排而不是裝進卡片；以細髮絲線、欄線與一條橫貫的時間刻度尺分區，重點數字用欄寬級的大字，來源列固定在頁尾。磚紅只標門檻、老年人口與關鍵年份，深藍承擔主體與工作年齡，鼠尾草綠承擔出生與幼年；幾乎不用陰影，深度只來自圖片的色調處理與裁切形狀。
+- visual_style_behavior: A data-journalism layout on warm white paper: charts are the spine of the page, and text wraps around the charts rather than being boxed into cards; division is made with hairline rules, column rules, and a horizontal scale ruler running across, key numbers are set in column-width-scale large type, and the source line is fixed at the page bottom. Brick red marks only thresholds, the elderly population, and key years; deep blue carries the main body and working age; sage green carries births and the young; shadows are almost never used, and depth comes only from the image's tonal treatment and cutout shapes.
 
 ## colors
 - background: #F6F3EC
@@ -35,7 +35,7 @@
 - surface: #FFFFFF
 - image_rendering: custom
 - image_rendering_references: screen-print
-- image_rendering_behavior: 以 2–4 個平塗色塊構成畫面，形體是乾淨的鏤空剪影、邊緣略帶手工感，無漸層；過渡區用疏密變化的半調網點，整體覆蓋約 12% 的紙張顆粒與輕微套色偏移。題材是臺灣日常街景與人物（長者、孩子、照顧者），以大面積留白與幾何框構圖。圖中不出現任何文字、數字、招牌字樣或標誌。
+- image_rendering_behavior: The image is composed of 2-4 flat color blocks, with forms as clean cutout silhouettes whose edges carry a slight handmade feel, with no gradients; transition areas use halftone dots of varying density, and the whole is covered with roughly 12% paper grain and slight misregistration. The subject is Taiwanese everyday street scenes and people (the elderly, children, caregivers), composed with large areas of whitespace and geometric framing. No text, numbers, signage lettering, or logos appear in the image.
 
 ## typography
 - font_family: 'Segoe UI', 'Microsoft JhengHei', sans-serif

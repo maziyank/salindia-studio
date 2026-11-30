@@ -7,20 +7,20 @@
 
 ## communication
 - primary_language: zh-CN
-- audience: 一半中国同事(产业研究、销售与战略)、一半海外合作伙伴(经销商与合资方),双方熟悉行业但对中国统计口径与政策细节掌握不同
-- objective: 用口径明确的公开数据讲清 2025 年出海规模与结构,解释关税与本地化的因果,使中外双方能用同一套数字描述格局并对 2026 年增量重心转向海外生产形成共识
-- core_message: 2025 年中国新能源汽车出口翻倍至 261.5 万辆(中汽协口径),增长方式已从卖整车转向在当地造车与建网络,2026 年增量要靠海外产能与价格承诺机制
+- audience: Half Chinese colleagues (industry research, sales, and strategy) and half overseas partners (dealers and joint-venture parties); both sides are familiar with the industry but differ in their grasp of Chinese statistical bases and policy details
+- objective: Use clearly defined public data to explain the scale and structure of 2025 overseas expansion and the causality of tariffs and localization, so that both Chinese and foreign parties can describe the landscape with the same set of numbers and reach consensus that the 2026 growth focus shifts to overseas production
+- core_message: In 2025 China's new energy vehicle exports doubled to 2.615 million units (CAAM basis), with the growth model shifting from selling whole vehicles to making vehicles locally and building networks; the 2026 increment depends on overseas capacity and the price-commitment mechanism
 - consumption_mode: balanced
 
 ## mode
 - mode: custom
 - mode_references: briefing, pyramid
-- mode_behavior: 每个部分的首页先给一句可引用的判断句,部分内各页按等权可扫读方式铺事实与口径,标题写判断不写话题词,结尾把四个部分的判断收束为双方可共同使用的议题。
+- mode_behavior: The first page of each section gives a quotable judgment sentence first, pages within the section lay out facts and bases in an equal-weight, skimmable manner, titles state judgments rather than topic words, and the close distills the judgments of the four sections into topics both sides can use together.
 
 ## visual_style
 - visual_style: custom
 - visual_style_references: data-journalism, swiss-minimal, editorial
-- visual_style_behavior: 12 栏硬栅格与大留白承载同页双语,中文主行在上、英文副行在下并以更小字号、次级文字色与细线左缘标记为副层;多栏证据密度、微型图注与常驻来源条来自数据新闻版面,中文衬线标题与拉丁衬线副标题构成层级互文,圆角为零、装饰近零,分层只靠栅格与细规则线。
+- visual_style_behavior: A hard 12-column grid and large whitespace carry same-page bilingual text, with the Chinese main line on top and the English sub-line below, marked as a secondary layer by smaller type, secondary text color, and a thin line on the left edge; multi-column evidence density, micro-captions, and a persistent source bar come from data-journalism layouts, while Chinese serif titles and Latin serif subtitles form a hierarchical intertext, corners are square, decoration is near zero, and layering relies only on the grid and thin rule lines.
 
 ## colors
 - background: #FFFFFF
@@ -38,7 +38,7 @@
 - warning: #F57C00
 - image_rendering: custom
 - image_rendering_references: editorial, minimalist-swiss
-- image_rendering_behavior: 扁平矢量编辑插画,等宽 1.5px 深蓝轮廓与纯平色块,深度靠体块重叠而非渐变,哑光纸面质感,情绪安静可引用,不含任何品牌标识与文字。
+- image_rendering_behavior: Flat vector editorial illustration, 1.5px equal-width deep-blue outlines and pure flat color blocks, depth from overlapping masses rather than gradients, matte paper texture, a quiet and quotable mood, containing no brand logos and no text.
 
 ## typography
 - font_family: Microsoft YaHei
@@ -96,4 +96,4 @@
 ## forbidden
 - `mask`, `<style>`, `class`, external CSS, `<foreignObject>`, `textPath`, `@font-face`, `<animate*>`, `<set>`, `<script>` / event attributes, `<iframe>`
 - HTML named entities in text; write typography as raw Unicode and escape XML reserved characters
-- 不要用真实品牌 logo (user)
+- Do not use real brand logos (user)

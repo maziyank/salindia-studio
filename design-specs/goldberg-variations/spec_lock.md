@@ -7,20 +7,20 @@
 
 ## communication
 - primary_language: zh-CN
-- audience: 公司古典音乐爱好者小组,多数没学过乐理
-- objective: 让零乐理听众看懂哥德堡变奏曲的结构(咏叹调首尾、30 变奏、每三首一卡农、卡农音程递升、共用低音线)并说出古尔德 1955 与 1981 两版的差别,能带着结构地图去听
-- core_message: 《哥德堡变奏曲》是一座以低音线为地基、以卡农为梁柱的对称建筑;看懂结构图就能听出它的秩序与自由
+- audience: The company's classical music enthusiasts group, most of whom have never studied music theory
+- objective: Help listeners with zero music theory understand the structure of the Goldberg Variations (aria at the head and tail, 30 variations, a canon every third piece, canons ascending in interval, a shared bass line) and articulate the differences between Gould's 1955 and 1981 versions, so they can listen with a structural map
+- core_message: The Goldberg Variations is a symmetrical building with the bass line as its foundation and the canons as its beams; once you understand the structural diagram, you can hear its order and its freedom
 - consumption_mode: balanced
 
 ## mode
 - mode: custom
 - mode_references: instructional, narrative
-- mode_behavior: 以 instructional 为主轴,先总图再逐层拆解,每页只教一件事、标题直说这页教什么;古尔德两版与收束两页借 narrative 的对照与回环收尾。
+- mode_behavior: Instructional is the main axis: first the overview diagram, then layer-by-layer breakdown, with each page teaching only one thing and titles stating directly what this page teaches; the two Gould-version pages and the closing pages borrow narrative's contrast and circular close.
 
 ## visual_style
 - visual_style: custom
 - visual_style_references: editorial, ink-notes
-- visual_style_behavior: 奶油纸面上的墨色线条系统——editorial 负责衬线标题/无衬线正文对位、细规则线、页边批注与出处小字;ink-notes 负责以墨线而非卡片承载结构:五根平行谱线为贯穿母题,拱形、阶梯、括号、连线用墨线勾勒,节点用小圆点或音符头;暗红只标卡农与当页唯一重点,灰蓝只标小调;几乎不用阴影与卡片网格。
+- visual_style_behavior: An ink-line system on cream paper - editorial handles the serif-title/sans-body counterpoint, thin rule lines, margin annotations, and small source notes; ink-notes handles carrying structure with ink lines rather than cards: five parallel staff lines as the recurring motif, arches, staircases, brackets, and connectors outlined in ink, nodes as small dots or noteheads; dark red marks only the canons and the single emphasis on the page, gray-blue marks only minor keys; almost no shadows or card grids.
 
 ## colors
 - background: #F4EFE4
@@ -83,4 +83,4 @@
 ## forbidden
 - `mask`, `<style>`, `class`, external CSS, `<foreignObject>`, `textPath`, `@font-face`, `<animate*>`, `<set>`, `<script>` / event attributes, `<iframe>`
 - HTML named entities in text; write typography as raw Unicode and escape XML reserved characters
-- 别做成普通的商务模板 (user)
+- Don't make it an ordinary business template (user)

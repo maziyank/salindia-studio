@@ -7,9 +7,9 @@
 
 ## communication
 - primary_language: zh-CN
-- audience: 天天喝茶但没系统学过茶的普通读者，知道名茶的名字却说不清它们凭什么分类
-- objective: 教会读者"茶类由加工工艺决定"这一条判据并逐类讲清，直到读者能指认任意一类的关键工序与代表茶，并按页上的水温与时间泡对一杯
-- core_message: 六大茶类不是按颜色分的，是按工艺（尤其氧化/发酵程度）分的
+- audience: Ordinary readers who drink tea every day but have never systematically studied it, who know the names of famous teas but cannot explain what they are classified by
+- objective: Teach readers the criterion "tea class is determined by processing" and explain each class until readers can identify the key process and representative tea of any class, and brew a correct cup according to the water temperature and timing on the page
+- core_message: The six tea classes are not divided by color but by process (especially degree of oxidation/fermentation)
 - consumption_mode: text
 
 ## mode
@@ -89,5 +89,5 @@
 ## forbidden
 - `mask`, `<style>`, `class`, external CSS, `<foreignObject>`, `textPath`, `@font-face`, `<animate*>`, `<set>`, `<script>` / event attributes, `<iframe>`
 - HTML named entities in text; write typography as raw Unicode and escape XML reserved characters
-- 无纸纹、无投影、无渐变 (user)
-- font-family 写单一具体名不要逗号栈 (user)
+- No paper grain, no drop shadows, no gradients (user)
+- Write font-family as a single specific name, not a comma stack (user)

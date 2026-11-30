@@ -7,9 +7,9 @@
 
 ## communication
 - primary_language: zh-CN
-- audience: 能源、电力与产业投资的决策者及其幕僚，熟悉 LCOE 但价格认知停在 2018–2020 年
-- objective: 先纠正过时的价格认知并解释成本下降的机制，再主动暴露成本曲线转向与电网侧约束，使决策者能自述学习率机制、成本中心转移与 2021 年拐点，并在下一次投资排序中把并网位置与可调度性排在组件价格之前
-- core_message: 光伏已经是多数市场最便宜的新增电源，但它不会自动继续变便宜；决定项目价值的已经不是组件价格，而是并网位置与可调度性
+- audience: Decision-makers in energy, power, and industrial investment and their staff, familiar with LCOE but whose sense of prices is stuck at 2018-2020
+- objective: First correct outdated price perceptions and explain the mechanisms behind cost declines, then proactively surface the turning of the cost curve and grid-side constraints, so decision-makers can articulate the learning-rate mechanism, the shift of the cost center, and the 2021 inflection point, and in the next investment ranking place grid-connection location and dispatchability ahead of module prices
+- core_message: Solar PV is already the cheapest new power source in most markets, but it will not automatically keep getting cheaper; what determines project value is no longer module price but grid-connection location and dispatchability
 - consumption_mode: balanced
 
 ## mode
@@ -84,7 +84,7 @@
 ## forbidden
 - `mask`, `<style>`, `class`, external CSS, `<foreignObject>`, `textPath`, `@font-face`, `<animate*>`, `<set>`, `<script>` / event attributes, `<iframe>`
 - HTML named entities in text; write typography as raw Unicode and escape XML reserved characters
-- 不做柔影、不做渐变 (user)
-- 不要自己平均 (user)
-- 拿不到的数据写 NO DATA，不估算 (user)
-- 不为原生降级 (user)
+- No soft shadows, no gradients (user)
+- Do not compute your own averages (user)
+- Write NO DATA for unavailable data; do not estimate (user)
+- Do not degrade for native (user)

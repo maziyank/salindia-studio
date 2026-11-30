@@ -7,19 +7,19 @@
 
 ## communication
 - primary_language: zh-CN
-- audience: 全省市、县级自然资源主管部门及勘查、设计、施工、监理等参建单位的项目管理人员
-- objective: 逐页解读《吉林省地质灾害治理工程项目管理办法》的背景、依据、框架、规范内容与特点，使听众理解入库、实施、验收、管护的流程与时限并找到本单位职责
-- core_message: 《办法》把地质灾害治理工程项目管理规范为从入库、实施、验收到运行管护、全过程监督的一整套运行规程
+- audience: Project management personnel from natural resources authorities at the provincial, municipal, and county levels, and from participating units such as survey, design, construction, and supervision organizations
+- objective: Interpret page by page the background, basis, framework, regulatory content, and features of the "Administrative Measures for Geological Hazard Treatment Engineering Projects of Jilin Province," so that listeners understand the procedures and time limits of registry entry, implementation, acceptance, and maintenance, and can find their own unit's responsibilities
+- core_message: The "Measures" standardize geological hazard treatment engineering project management into a complete set of operating procedures from registry entry, implementation, and acceptance to operational maintenance and whole-process supervision
 - consumption_mode: balanced
 
 ## mode
 - mode: custom
 - mode_references: briefing
-- mode_behavior: 以 briefing 为唯一基底：逐页中立、完整、可查找；源稿20页一一对应、顺序与文字逐字不变，页标题沿用源稿章节式主题标题，同级条款同形同权，只在源稿已标注的关键词、时限与禁止事项上加强强调，不制造结论句。
+- mode_behavior: Briefing is the sole foundation: neutral, complete, and searchable page by page; the 20 pages of the source draft correspond one to one, with order and text unchanged verbatim, page titles follow the source draft's chapter-style topical titles, peer articles share the same form and weight, and emphasis is strengthened only on the keywords, time limits, and prohibitions already marked in the source draft, without creating conclusion sentences.
 
 ## visual_style
 - visual_style: custom
-- visual_style_behavior: 政务条文手册：白色纸面；页眉为左侧深色主题标题、蓝色章节标签、右上角圆形厅徽，页眉下细分隔线的左段为蓝色山形折线母题；条款抬头用满宽蓝色条带（白字、黄色高亮关键词）；并列条款用同尺寸浅蓝底面板或编号行，编号为大号蓝色数字或圆形编号牌；流程与时限用带连接线的编号轨道；6px小圆角，仅截图卡片有轻微投影；强调两级：蓝色加粗标关键词，红色加粗标时限、禁止与关键结论；截图以白边卡片呈现，剪贴画保留原貌加细框。
+- visual_style_behavior: A government-regulation manual: white paper; the header has a dark topical title on the left, a blue chapter tag, and a circular department emblem at the top right, and the left segment of the thin divider below the header carries a blue mountain-ridge motif; article headings use a full-width blue band (white text, yellow-highlighted keywords); parallel articles use same-size light-blue panels or numbered rows, with numbers rendered as large blue numerals or circular number plates; processes and time limits use numbered tracks with connector lines; 6px small corner radius, with a slight drop shadow only on screenshot cards; two levels of emphasis: bold blue for keywords, bold red for time limits, prohibitions, and key conclusions; screenshots are presented as white-bordered cards, and clip art keeps its original look with a thin frame added.
 
 ## colors
 - background: #FFFFFF
@@ -90,4 +90,4 @@
 ## forbidden
 - `mask`, `<style>`, `class`, external CSS, `<foreignObject>`, `textPath`, `@font-face`, `<animate*>`, `<set>`, `<script>` / event attributes, `<iframe>`
 - HTML named entities in text; write typography as raw Unicode and escape XML reserved characters
-- 内容一个字都不要动，页数页序也不变 (user)
+- Do not change a single word of the content, and do not change the number of pages or page order (user)

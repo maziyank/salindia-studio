@@ -1,7 +1,7 @@
 {
   "version": 1,
   "slides": {
-    "01_封面": {
+    "01_Cover": {
       "groups": {
         "cover-title": {
           "effect": "entrance_fade",
@@ -10,7 +10,7 @@
         }
       }
     },
-    "02_目录": {
+    "02_Table_of_Contents": {
       "groups": {
         "toc-item-1": {
           "effect": "entrance_wipe",
@@ -54,7 +54,7 @@
         }
       }
     },
-    "03_出台背景": {
+    "03_Background": {
       "groups": {
         "context-2023-07": {
           "effect": "entrance_fade",
@@ -73,7 +73,7 @@
         }
       }
     },
-    "04_政策依据": {
+    "04_Policy_Basis": {
       "groups": {
         "basis-list": {
           "effect": "entrance_fade",
@@ -97,7 +97,7 @@
         }
       }
     },
-    "05_主体框架": {
+    "05_Main_Framework": {
       "groups": {
         "chapter-1": {
           "effect": "entrance_wipe",
@@ -157,7 +157,7 @@
         }
       }
     },
-    "06_第六条_项目入库流程": {
+    "06_Article_6_Project_Entry_Process": {
       "groups": {
         "step-1-preliminary": {
           "effect": "entrance_wipe",
@@ -200,7 +200,7 @@
         "duration": 0.8
       },
       "morph": {
-        "from": "05_主体框架",
+        "from": "05_Main_Framework",
         "pairs": {
           "chapter-tag": {
             "from": "chapter-3",
@@ -209,7 +209,7 @@
         }
       }
     },
-    "07_第七八条_职责与原则": {
+    "07_Articles_7-8_Duties_and_Principles": {
       "groups": {
         "article-7-duties": {
           "effect": "entrance_fade",
@@ -223,7 +223,7 @@
         }
       }
     },
-    "08_第九条_勘查单位职责": {
+    "08_Article_9_Survey_Unit_Duties": {
       "groups": {
         "survey-duty-1": {
           "effect": "entrance_fade",
@@ -247,7 +247,7 @@
         }
       }
     },
-    "09_第十条_设计单位职责": {
+    "09_Article_10_Design_Unit_Duties": {
       "groups": {
         "design-duty-1": {
           "effect": "entrance_fade",
@@ -276,7 +276,7 @@
         }
       }
     },
-    "10_第十一至十三条_设计要求": {
+    "10_Articles_11-13_Design_Requirements": {
       "groups": {
         "article-11": {
           "effect": "entrance_fade",
@@ -295,7 +295,7 @@
         }
       }
     },
-    "11_第十四条_施工单位职责": {
+    "11_Article_14_Construction_Unit_Duties": {
       "groups": {
         "build-duty-1": {
           "effect": "entrance_fade",
@@ -329,7 +329,7 @@
         }
       }
     },
-    "12_第十五十六条_施工其它要求": {
+    "12_Articles_15-16_Other_Construction_Requirements": {
       "groups": {
         "article-15": {
           "effect": "entrance_fade",
@@ -348,7 +348,7 @@
         }
       }
     },
-    "13_第十七条_监理单位职责": {
+    "13_Article_17_Supervision_Unit_Duties": {
       "groups": {
         "supervise-plan": {
           "effect": "entrance_fade",
@@ -372,7 +372,7 @@
         }
       }
     },
-    "14_第十八至二十条": {
+    "14_Articles_18-20": {
       "groups": {
         "article-18": {
           "effect": "entrance_fade",
@@ -391,7 +391,7 @@
         }
       }
     },
-    "15_第二十一条_验收四阶段": {
+    "15_Article_21_Four_Acceptance_Stages": {
       "groups": {
         "stage-1-self-check": {
           "effect": "entrance_wipe",
@@ -434,7 +434,7 @@
         "duration": 0.8
       },
       "morph": {
-        "from": "14_第十八至二十条",
+        "from": "14_Articles_18-20",
         "pairs": {
           "chapter-tag": {
             "from": "chapter-tag",
@@ -443,7 +443,7 @@
         }
       }
     },
-    "16_验收资料清单": {
+    "16_Acceptance_Document_Checklist": {
       "groups": {
         "checklist-left": {
           "effect": "entrance_fade",
@@ -457,7 +457,7 @@
         }
       }
     },
-    "17_第二十二条_运行管护": {
+    "17_Article_22_Operation_and_Maintenance": {
       "groups": {
         "warranty": {
           "effect": "entrance_fade",
@@ -488,7 +488,7 @@
         "duration": 0.8
       },
       "morph": {
-        "from": "16_验收资料清单",
+        "from": "16_Acceptance_Document_Checklist",
         "pairs": {
           "chapter-tag": {
             "from": "chapter-tag",
@@ -497,7 +497,7 @@
         }
       }
     },
-    "18_第七章_附则": {
+    "18_Chapter_7_Supplementary_Provisions": {
       "groups": {
         "article-27": {
           "effect": "entrance_fade",
@@ -518,7 +518,7 @@
         "duration": 0.8
       },
       "morph": {
-        "from": "17_第二十二条_运行管护",
+        "from": "17_Article_22_Operation_and_Maintenance",
         "pairs": {
           "chapter-tag": {
             "from": "chapter-tag",
@@ -527,7 +527,7 @@
         }
       }
     },
-    "19_主要特点": {
+    "19_Key_Features": {
       "groups": {
         "feature-precise": {
           "effect": "entrance_fade",

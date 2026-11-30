@@ -6,9 +6,9 @@
 
 ## communication
 - primary_language: zh-CN
-- audience: 科技/金融行业研究者、AI 从业者、风险投资圈、媒体编辑
-- objective: 用十八张数据图按全景、三巨头、中国阵营、二线梯队、基础设施闭环、泡沫六个部分铺开 2026 年的 AI 资本格局，最后交出六条判断
-- core_message: 2026 年全球 AI 资本以前所未有的集中度涌入少数公司，而资本开支与商业收入的剪刀差已超过 2001 年电信泡沫
+- audience: Tech/finance industry researchers, AI practitioners, the venture capital community, and media editors
+- objective: Use eighteen data charts across six parts - the full picture, the Big Three, the China camp, the second tier, the infrastructure loop, and the bubble - to lay out the 2026 AI capital landscape, and finish with six conclusions
+- core_message: In 2026, global AI capital is pouring into a handful of companies with unprecedented concentration, and the scissors gap between capex and commercial revenue has already exceeded that of the 2001 telecom bubble
 - consumption_mode: presentation
 
 ## colors

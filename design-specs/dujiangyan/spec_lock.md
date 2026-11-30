@@ -7,20 +7,20 @@
 
 ## communication
 - primary_language: zh-CN
-- audience: 对都江堰只有课本印象的一般成年读者与通识听众
-- objective: 先讲清三大主体工程如何分水、排沙、引水，再用口诀、岁修与今天的灌区数据说明它为何仍在运行，使听众能自行复述三者分工并举出一个今天仍在运行的具体数字
-- core_message: 都江堰不是古迹而是仍在运行的系统，靠顺应水势的三级分工与写进制度的岁修把公元前 256 年的方案用到今天
+- audience: General adult readers and liberal-arts listeners who know Dujiangyan only from textbooks
+- objective: First clearly explain how the three main works split the water, discharge sediment, and divert water, then use the mnemonic, the annual repairs, and today's irrigation-district data to show why it is still running, so that listeners can retell the division of labor among the three and give one concrete number showing that it still runs today
+- core_message: Dujiangyan is not a relic but a system still in operation, using a three-tier division of labor that follows the water's force and annual repairs written into the system to carry a plan from 256 BCE to today
 - consumption_mode: balanced
 
 ## mode
 - mode: custom
 - mode_references: instructional, narrative
-- mode_behavior: 按问题—机制拆解—机制合拢—制度—今天五段推进：以成都平原涝旱并存的矛盾开场，用三页并列拆解鱼嘴／飞沙堰／宝瓶口，再把三件放回同一张总图讲一次洪水中的动作顺序，最后由治水口诀与岁修制度过渡到今天的灌区数字收束开篇矛盾；每页标题写成一句可复述的机制判断。
+- mode_behavior: Advances through five passages of problem - mechanism decomposition - mechanism reassembly - institution - today: opening with the contradiction of simultaneous floods and droughts on the Chengdu Plain, using three parallel pages to decompose the Fish Mouth / Flying Sand Weir / Bottle-Neck Channel, then returning all three to the same master diagram to explain the sequence of actions during a flood, and finally transitioning from the water-control mnemonic and annual repair system to today's irrigation-district numbers to resolve the opening contradiction; each page title is written as a retellable mechanism judgment.
 
 ## visual_style
 - visual_style: custom
 - visual_style_references: blueprint, data-journalism
-- visual_style_behavior: 版面即图纸——深底上以单一线色的细线框、引线、尺寸括号与极淡底纹网格构成全部结构，几乎不用实心色块与圆角；原理页让示意图充当版式骨架、文字挂在引线端点，角落保留图纸标题栏；数据页改用多栏栅格、发丝分隔线、等宽数字、超大英雄数字与页脚来源行，图表横跨主栏充当版面脊柱；全卷只有一个暖色重点色用来标注当前正在讲的那一件。
+- visual_style_behavior: The layout is the drawing - thin single-color frames, leader lines, dimension brackets, and a very faint texture grid on the dark ground make up the entire structure, with almost no solid color blocks or rounded corners; principle pages let the schematic serve as the layout skeleton, with text attached at leader-line endpoints and a drawing title block kept in the corner; data pages switch to a multi-column grid, hairline dividers, monospace numbers, oversized hero numbers, and a footer source line, with charts spanning the main column as the page's spine; the whole deck has only one warm accent color, used to mark the one item currently being discussed.
 
 ## colors
 - background: #0B1B2E

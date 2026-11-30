@@ -7,20 +7,20 @@
 
 ## communication
 - primary_language: zh-CN
-- audience: 三星堆博物馆展厅入口的现场观众，以散客、亲子家庭与初次到访者为主，站在触摸屏前自助点选，单次停留约 1–3 分钟
-- objective: 让观众自己点到想看的展区，带走至少一件文物的一个确切数字与一个看点，并知道当日开放信息去官网查
-- core_message: 三星堆是商代晚期一处古蜀都城的祭祀现场，每件重器都能落到确切的坑号、年代与尺寸上
+- audience: On-site visitors at the entrance of the Sanxingdui Museum exhibition hall, mainly individual visitors, parent-child families, and first-time visitors, who stand in front of the touchscreen and select on their own, with a single dwell time of about 1-3 minutes
+- objective: Let visitors navigate to the exhibition area they want to see, take away at least one definite number and one highlight of one artifact, and know to check the official website for today's opening information
+- core_message: Sanxingdui is a sacrificial site of an ancient Shu capital in the late Shang dynasty, and every major artifact can be pinned down to a definite pit number, date, and dimension
 - consumption_mode: balanced
 
 ## mode
 - mode: custom
 - mode_references: instructional
-- mode_behavior: 以 instructional 的拆解后排序为唯一骨架，改造成触摸屏的菜单式讲解——首页拆出四条可点路径并标明长度，每个展区先用章节页交代看什么再逐步展开，七件重点文物页固定同序同深度的年代、坑号、尺寸、看点四件事以便横向比较；页标题写这一页教什么；每页自足，观众可从任意入口进入或退出。
+- mode_behavior: Uses instructional's decompose-then-sequence as the sole skeleton, reworked into a touchscreen menu-style walkthrough - the home page splits out four tappable paths with their lengths marked, each exhibition area first uses a chapter page to explain what to see before unfolding step by step, and the seven key-artifact pages follow a fixed order and depth of the four items date, pit number, dimensions, and highlight for horizontal comparison; page titles state what the page teaches; each page is self-contained, and visitors can enter or exit from any entry point.
 
 ## visual_style
 - visual_style: custom
 - visual_style_references: dark-tech
-- visual_style_behavior: 取 dark-tech 的暗场、发光、几何精准三件事换成青铜与黄金语汇——近黑墨绿满铺作深度，细金线与低透明度巨大编号浮在内容层之后，卡片用 1px 金色描边而非填充块，边角近直角；注意力由局部高对比的金色承担，其余压低；纵深靠外发光与层叠而非投影；文物照片由暗场直接承托、加极轻暗角，不套框；等宽体只用于尺寸与坑号这类需要精确读数的标签。
+- visual_style_behavior: Takes dark-tech's three features of dark ground, glow, and geometric precision and exchanges them for a bronze-and-gold vocabulary - near-black ink green laid full-bleed for depth, thin gold lines and giant low-opacity numerals floating behind the content layer, cards outlined with a 1px gold stroke rather than filled blocks, and near-square corners; attention is carried by local high-contrast gold while the rest is subdued; depth comes from outer glow and layering rather than drop shadows; artifact photographs are supported directly by the dark ground with a very light vignette and no frame; monospace is used only for labels requiring precise readings, such as dimensions and pit numbers.
 
 ## colors
 - background: #0E1512

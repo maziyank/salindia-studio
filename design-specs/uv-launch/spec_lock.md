@@ -7,20 +7,20 @@
 
 ## communication
 - primary_language: zh-CN
-- audience: 中文 Python 开发者与技术负责人,日常靠 pip + venv + requirements.txt 干活,关心迁移成本与能否立即上手
-- objective: 讲清 uv 替掉了哪些日常摩擦并用官方与 Astral 公布的口径建立可信度,使听众能复述 uv 的四条项目命令、分清已发布与 preview 能力,并愿意在自己的一个项目上跑通第一条命令
-- core_message: uv 是一个 Rust 写的单二进制,把 pip / pip-tools / pipx / pyenv / virtualenv / twine 那一摊收进一套命令并给出跨平台 lockfile;所有性能倍数均为 Astral 在 macOS 上的测量
+- audience: Chinese Python developers and tech leads, who work daily with pip + venv + requirements.txt and care about migration cost and whether they can get started immediately
+- objective: Clearly explain which daily frictions uv replaces and establish credibility using the figures published officially and by Astral, so that listeners can retell uv's four project commands, distinguish shipped features from preview capabilities, and are willing to run the first command on one of their own projects
+- core_message: uv is a single Rust binary that folds the whole pip / pip-tools / pipx / pyenv / virtualenv / twine mess into one command set and provides a cross-platform lockfile; all performance multiples are Astral's measurements on macOS
 - consumption_mode: balanced
 
 ## mode
 - mode: custom
 - mode_references: showcase
-- mode_behavior: 按发布会节奏推进,每页只放一个能力、一个收益或一个时刻,先让终端跑出来的东西占住画面再用标题给它命名;张力页只讲听众每天在经历的麻烦,定位页把主张单独给整页,能力页让终端窗口与命令序列主导而说明退到从属,证据页只留一个主数字。绝不把两个 reveal 塞进一页,也不用图标阵列冒充能力清单。
+- mode_behavior: Advanced at launch-event pace, each page holding only one capability, one benefit, or one moment, first letting what the terminal produces claim the frame and then naming it with the title; tension pages cover only the troubles listeners face every day, positioning pages give the claim a whole page to itself, capability pages let the terminal window and command sequence lead while explanations recede to a subordinate role, and evidence pages keep only one key number. Never pack two reveals into one page, and never use an icon array to pass for a capability list.
 
 ## visual_style
 - visual_style: custom
 - visual_style_references: dark-tech
-- visual_style_behavior: 深色画布上做几何精确的分区,页面由近黑蓝底加若干抬起一档的面板构成,面板用 1px 细线勾边而非投影堆叠。终端块是主角载体:等宽字、左侧提示符列、深一档窗口底、顶部一条极细窗口条,窗口边缘用主色一层很淡的辉光标记正在运行。强调色只用在 reveal 的那一件事、改善的那一侧、结尾的那一个动作。数字用等宽字放到很大,靠字号而非装饰建立层级。装饰只有细线、细网格与 4px 微圆角面板。
+- visual_style_behavior: Geometrically precise zoning on a dark canvas, with each page built from a near-black blue ground plus several panels raised one level, and panels outlined by 1px thin lines rather than stacked shadows. The terminal block is the principal carrier: monospace type, a left-side prompt column, a window background one level darker, a very thin window bar at the top, and a faint primary-color glow at the window edge marking what is running. The accent color is used only for the one reveal item, the improved side, and the one closing action. Numbers are set in monospace at a very large size, establishing hierarchy through size rather than decoration. Decoration consists only of thin lines, thin grids, and 4px slightly rounded panels.
 
 ## colors
 - background: #0B1220
@@ -90,6 +90,6 @@
 ## forbidden
 - `mask`, `<style>`, `class`, external CSS, `<foreignObject>`, `textPath`, `@font-face`, `<animate*>`, `<set>`, `<script>` / event attributes, `<iframe>`
 - HTML named entities in text; write typography as raw Unicode and escape XML reserved characters
-- 不做 AI 生图、不搜网图 (user)
-- 不配音效、不做路径动画 (user)
-- 不为"原生可编辑"降级视觉 (user)
+- No AI image generation and no web image search (user)
+- No sound effects and no path animation (user)
+- Do not downgrade visuals for the sake of "native editability" (user)

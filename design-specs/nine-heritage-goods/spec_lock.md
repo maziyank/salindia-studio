@@ -7,9 +7,9 @@
 
 ## communication
 - primary_language: zh-CN
-- audience: 微信朋友圈里刷到九宫格的普通中文读者，对老物件与上海制造有兴趣但不了解具体年份与厂家
-- objective: 让每一张单独成立地讲清一件老国货的年份、产地与当年风靡的理由，并把怀旧收束到今天还能怎么遇见它，读者看完能说出其中几件的诞生年份与产地、知道哪几件今天仍买得到或看得到
-- core_message: 这九件 1935–1972 年的中国国货大多还在生产、还在货架上、还在博物馆里，今天仍然遇得到
+- audience: Ordinary Chinese readers who scroll past a nine-grid post on WeChat Moments, interested in old objects and Shanghai manufacturing but unfamiliar with specific years and manufacturers
+- objective: Have each image stand on its own to explain one heritage Chinese good's year, place of origin, and the reason it became popular at the time, and distill the nostalgia into how it can still be encountered today; after viewing, readers can state the birth year and place of origin of several of them and know which are still available to buy or see today
+- core_message: Most of these nine Chinese goods from 1935-1972 are still in production, still on shelves, and still in museums, and can still be encountered today
 - consumption_mode: balanced
 
 ## mode
@@ -90,6 +90,6 @@
 ## forbidden
 - `mask`, `<style>`, `class`, external CSS, `<foreignObject>`, `textPath`, `@font-face`, `<animate*>`, `<set>`, `<script>` / event attributes, `<iframe>`
 - HTML named entities in text; write typography as raw Unicode and escape XML reserved characters
-- 大块平涂有限色、圆角几何、略微离轴、半调网点或纸纹用原生 pattern，无渐变无投影 (user)
-- font-family 写单一具体名不要逗号栈 (user)
-- 查不到写 NO DATA 不编造 (user)
+- Large flat fills in a limited palette, rounded geometry, slightly off-axis placement, and halftone dots or paper grain via native patterns; no gradients and no drop shadows (user)
+- Write font-family as a single specific name, not a comma stack (user)
+- If it cannot be found, write NO DATA; do not fabricate (user)

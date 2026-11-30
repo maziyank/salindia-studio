@@ -9,20 +9,20 @@
 | Canvas Format | ppt169 (1280×720) |
 | Page Count | 20 |
 | Primary Language | zh-CN |
-| Target Audience | 全省市、县级自然资源主管部门及勘查、设计、施工、监理等参建单位的项目管理人员 |
-| Communication Intent | 解读《吉林省地质灾害治理工程项目管理办法》：先交代出台背景与政策依据，再讲清七章框架与各环节规范要求，最后归纳主要特点，帮助各方明确流程、职责与时限 |
-| Desired Audience Outcome | 听众知道《办法》的来由与依据，理解项目入库、实施、验收、运行管护的流程与时限，并能对照找到本单位职责 |
-| Core Message / Ask / Action | 《办法》把地质灾害治理工程项目管理规范为从入库、实施、验收到运行管护、全过程监督的一整套运行规程 |
-| Delivery Context | 主要为政策宣讲会上有主讲人的逐页解读；次要为政府网站公开附件供会后自主阅读 |
-| Artifact Afterlife | 公开发布、存档，并作为各级主管部门与参建单位的培训参考 |
+| Target Audience | Project management personnel at natural resources authorities at the provincial, city, and county levels, and at participating units such as survey, design, construction, and supervision firms |
+| Communication Intent | Interpret the "Measures for the Administration of Geological Hazard Remediation Projects in Jilin Province": first explain the background and policy basis, then set out the seven-chapter framework and the regulatory requirements for each stage, and finally summarize the main features, helping all parties clarify the procedures, responsibilities, and time limits |
+| Desired Audience Outcome | Listeners know the origins and basis of the "Measures," understand the procedures and time limits for project inclusion, implementation, acceptance, and operation and maintenance, and can find their own unit's responsibilities by comparison |
+| Core Message / Ask / Action | The "Measures" regulate the management of geological hazard remediation projects into a complete set of operating procedures covering everything from project inclusion, implementation, and acceptance to operation and maintenance and whole-process supervision |
+| Delivery Context | Mainly page-by-page interpretation with a presenter at policy briefing sessions; secondarily as a public attachment on the government website for self-directed reading after the meeting |
+| Artifact Afterlife | Publicly released, archived, and used as training reference for competent authorities at all levels and participating units |
 | Reading Mode | balanced |
-| Content Strategy | keep source wording and page structure verbatim（Beautify 1:1 锁定：每页文字逐字不变，页数页序不变，只重做版式、层级、留白与视觉处理） |
-| Design Style | 政务条文手册（源稿复刻方向）：白底、源稿政务蓝为主色、红色标注关键时限与禁止事项，以山形折线为跨页母题 |
+| Content Strategy | keep source wording and page structure verbatim (Beautify 1:1 locked: every page's text stays word-for-word unchanged, page count and page order stay unchanged, and only the layout, hierarchy, whitespace, and visual treatment are redone) |
+| Design Style | Government provisions handbook (source-replication direction): white background, the source's government blue as the primary color, red marking key time limits and prohibited matters, with a mountain-shaped polyline as the cross-page motif |
 | AI Image Acquisition Path | not applicable |
 | Generation Mode | continuous |
 | Spec Refinement | disabled |
-| Speaker Notes | disabled — final Stage-2 proactive policy (delegated): Beautify 逐字冻结，源稿备注页只有页码占位、无讲稿，不新增讲稿内容 |
-| Custom Animations | enabled — explicit user instruction (2026-09-11，经协调者转达："示例 deck 必须有自定义动画"；对象级：主角进场、框架与配角不动，含 Morph 配对)；取代先前 Stage-2 委托值 disabled |
+| Speaker Notes | disabled — final Stage-2 proactive policy (delegated): Beautify freezes text verbatim, and the source's notes pages contain only page-number placeholders with no script, so no script content is added |
+| Custom Animations | enabled — explicit user instruction (2026-09-11, relayed by the coordinator: "the sample deck must have custom animations"; object level: the protagonist enters, the frame and supporting elements stay still, including Morph pairing); supersedes the earlier Stage-2 delegated value of disabled |
 | Narration Audio | disabled — workflow default |
 | Created Date | 2026-09-11 |
 
@@ -33,8 +33,8 @@
 | Format | PPT 16:9 |
 | Dimensions | 1280 × 720 |
 | viewBox | `0 0 1280 720` |
-| Margins | 左右 56px；上 24px（页眉区）；下 32px |
-| Content Area | x 56–1224，y 112–688（页眉以下正文区） |
+| Margins | left/right 56px; top 24px (header area); bottom 32px |
+| Content Area | x 56–1224, y 112–688 (body area below the header) |
 
 ## III. Visual Theme
 
@@ -42,29 +42,29 @@
 
 - **Mode**: custom
 - **Mode References**: briefing
-- **Mode Behavior**: 以 briefing 为唯一基底：逐页中立、完整、可查找；源稿 20 页一一对应、顺序与文字逐字不变，页标题沿用源稿的章节式主题标题（"一、出台背景""四、规范内容"），同级条款同形同权，只在源稿已标注的关键词、时限与禁止事项上加强强调，不制造结论句。
+- **Mode Behavior**: briefing serves as the sole basis: each page is neutral, complete, and searchable; the source's 20 pages correspond one to one, with order and text unchanged word for word, and page titles follow the source's chapter-style subject titles ("I. Background", "IV. Regulatory Content"); provisions at the same level have the same form and weight, with emphasis strengthened only on the keywords, time limits, and prohibited matters already marked in the source, and no concluding sentences are manufactured.
 - **Visual style**: custom
-- **Visual Style Behavior**: 政务条文手册：白色纸面，页眉用左侧深色主题标题 + 蓝色章节标签 + 右上角圆形厅徽，页眉下一条细分隔线，其左段由一段蓝色山形折线（取自厅徽的山形）替代直线，作为全篇母题；条款抬头用满宽蓝色条带（白字、黄色高亮关键词），并列条款用同尺寸浅蓝底面板或编号行，编号用大号蓝色数字或圆形编号牌，流程用竖向或横向编号轨道并以连接线表达先后；小圆角（6px）、无投影或仅截图卡片有轻微投影；强调只用两级色：蓝色加粗标关键词，红色加粗标时限、禁止与关键结论；截图以白边卡片呈现，剪贴画保留原貌并加细框。
-- **Theme**: 吉林省自然资源厅政务蓝身份延续——源稿蓝色页眉、红色强调、厅徽；把源稿零散的色块与艺术字统一为一套条文手册版式
-- **Tone**: 庄重、清楚、便于查找
+- **Visual Style Behavior**: government provisions handbook: white paper surface; the header uses a dark subject title on the left + a blue chapter label + a circular department emblem in the top-right corner, with a thin divider line beneath the header whose left segment is replaced by a blue mountain-shaped polyline (taken from the emblem's mountain shape) as the running motif; provision headings use a full-width blue band (white text, yellow-highlighted keywords); parallel provisions use same-sized light-blue base panels or numbered rows, with numbering in large blue numerals or circular number badges; processes use vertical or horizontal numbered tracks with connector lines to express sequence; small corner radius (6px), no shadow, or only a slight shadow on screenshot cards; emphasis uses only two color tiers: blue bold for keywords, red bold for time limits, prohibitions, and key conclusions; screenshots are presented as white-bordered cards, and clipart keeps its original appearance with a thin frame.
+- **Theme**: continuation of the government blue identity of the Jilin Provincial Department of Natural Resources — the source's blue headers, red emphasis, and department emblem; the source's scattered color blocks and art lettering are unified into one set of provisions-handbook layouts
+- **Tone**: solemn, clear, easy to look up
 
 ### Color Scheme
 
 | Role | HEX | Purpose |
 | --- | --- | --- |
-| Background | #FFFFFF | 页面底色 |
-| Secondary background | #EEF4FB | 并列条款面板、目录与流程底面 |
-| Primary | #0070C0 | 源稿页眉蓝：条款条带、编号、连接线、蓝色关键词强调 |
-| Accent | #D7141A | 源稿红色强调：时限、禁止事项、关键结论（加粗） |
-| Secondary accent | #E07A1F | 源稿橙色：主要特点交替标题、第五章保修期内外对照中的"期内"一侧 |
-| Body text | #1F2328 | 正文 |
-| Secondary text | #5A6472 | 注释、英文机构名、次级说明 |
-| Divider | #C9D6E5 | 细分隔线、面板描边 |
-| Title text | #0B2A5B | 页标题、封面机构名（源稿深藏青 #002060 的延续） |
-| Highlight | #FFC000 | 蓝色条带内的黄色关键词高亮（源稿同色） |
-| Panel edge | #5B9BD5 | 面板左侧色条、次级编号（源稿主题 accent1） |
+| Background | #FFFFFF | Page base color |
+| Secondary background | #EEF4FB | Parallel provision panels, contents and process bases |
+| Primary | #0070C0 | Source header blue: provision bands, numbering, connector lines, blue keyword emphasis |
+| Accent | #D7141A | Source red emphasis: time limits, prohibited matters, key conclusions (bold) |
+| Secondary accent | #E07A1F | Source orange: alternating main-feature titles, the "within the term" side in the in/out-of-warranty comparison in Chapter V |
+| Body text | #1F2328 | Body text |
+| Secondary text | #5A6472 | Annotations, English institution names, secondary explanations |
+| Divider | #C9D6E5 | Thin dividers, panel strokes |
+| Title text | #0B2A5B | Page titles, cover institution name (continuation of the source's deep navy #002060) |
+| Highlight | #FFC000 | Yellow keyword highlight inside blue bands (same color as the source) |
+| Panel edge | #5B9BD5 | Left color bar of panels, secondary numbering (the source theme's accent1) |
 
-**Inline emphasis mapping (source → deck)**: 源稿蓝字 #0000FF → Primary 加粗；源稿红字 #FF0000 / #C00000 → Accent 加粗；源稿绿字 #00B050（第17页"保修期限内/施工单位"与蓝字"超出保修期限/管护单位"对照）→ Secondary accent 加粗；蓝色条带内黄字 #FFC000 → Highlight。只改颜色角色，不增删、不移动被强调的字；源稿逐行切碎的同色片段合并为一个强调片段；以红/蓝为底色、内部夹黑字的"反相"段落改为"引导词着色 + 其余正文色"。
+**Inline emphasis mapping (source → deck)**: source blue text #0000FF → Primary bold; source red text #FF0000 / #C00000 → Accent bold; source green text #00B050 (the contrast between "within the warranty period/construction unit" and the blue "beyond the warranty period/maintenance unit" on page 17) → Secondary accent bold; yellow text #FFC000 inside blue bands → Highlight. Only color roles are changed; emphasized words are never added, removed, or moved; same-color fragments cut line by line in the source are merged into one emphasis fragment; "inverted" paragraphs with red/blue backgrounds and black text inside are changed to "lead-in word colored + rest in body color."
 
 ## IV. Typography System
 
@@ -72,14 +72,14 @@
 
 | Role | Character (Reference) | Primary | English if non-English | Fallback tail |
 | --- | --- | --- | --- | --- |
-| Title | 端正无衬线黑体，加粗 | Microsoft YaHei | Arial | sans-serif |
-| Body | 中性无衬线 | Microsoft YaHei | Arial | sans-serif |
-| Numeral | 几何无衬线数字，加粗 | Arial | Arial | sans-serif |
+| Title | Proper sans-serif hei, bold | Microsoft YaHei | Arial | sans-serif |
+| Body | Neutral sans-serif | Microsoft YaHei | Arial | sans-serif |
+| Numeral | Geometric sans-serif figures, bold | Arial | Arial | sans-serif |
 
 - **Title stack**: "Microsoft YaHei", Arial, sans-serif
 - **Body stack**: "Microsoft YaHei", Arial, sans-serif
 - **Numeral stack**: Arial, "Microsoft YaHei", sans-serif
-- **Role rationale**: numeral 为反复出现的步骤编号、目录编号与条款序号（01–06、1–5），用 Arial 粗体与中文正文形成对比。
+- **Role rationale**: numeral is for the recurring step numbers, contents numbering, and provision ordinals (01–06, 1–5), using Arial bold to contrast with the Chinese body text.
 
 ### Font Size Hierarchy
 
@@ -94,17 +94,17 @@
 | Numeral | 32 |
 | Footnote | 14 |
 
-Body 取自 `observed.sizes_pt` 首位 18pt（承载 3190 字）× 4/3 = 24px，源画布 1280px 与 ppt169 同宽，缩放系数 1；与各页正文实际渲染字号（18pt 为主）一致。满页（第6、13、15、17页）在 ±2px 带内用 22px。
+Body is derived from the first entry of `observed.sizes_pt`, 18pt (carrying 3190 characters) × 4/3 = 24px; the source canvas of 1280px has the same width as ppt169, with a scale factor of 1; this matches the actual rendered size of the body text on each page (mostly 18pt). Full pages (pages 6, 13, 15, 17) use 22px within a ±2px band.
 
 ## V. Layout Principles
 
 ### Deck-wide Direction
 
-- **Hierarchy direction**: 页眉主题标题 → 条款条带/小标题 → 编号条目或段落；读者先定位"在讲哪一章哪一条"，再逐条读
-- **Composition tendency**: 条款页用"蓝色条款条带 + 编号网格/编号轨道"；流程与时限页用带连接线的编号轨道；带图页用图文分栏，截图以卡片呈现；封面与封底用满宽蓝色带承载标题
-- **Cross-page continuity**: 页眉（主题标题 + 章节标签 + 厅徽 + 山形折线分隔线）在第3–19页恒定；第8、9、11、13页的"第X条：X单位在项目实施过程中职责"条带同形；编号牌样式全篇一致
-- **Spacing posture**: 以 dense 为主，按 page_rhythm 在第12、18页放开留白
-- **Spacing anchors**: page margin 56px · block gap 24px · column gutter 32px · corner radius 6px · body leading 1.45×（24px 正文行距约 35px）
+- **Hierarchy direction**: header subject title → provision band/subheading → numbered items or paragraphs; readers first locate "which chapter and which article is being discussed," then read item by item
+- **Composition tendency**: provision pages use "blue provision band + numbered grid/numbered track"; process and time-limit pages use numbered tracks with connector lines; pages with images use image-text columns, with screenshots presented as cards; the cover and back cover use full-width blue bands to carry the title
+- **Cross-page continuity**: the header (subject title + chapter label + department emblem + mountain-shaped polyline divider) stays constant on pages 3–19; the "Article X: responsibilities of X unit during project implementation" bands on pages 8, 9, 11, and 13 have the same form; the number badge style is consistent throughout
+- **Spacing posture**: mainly dense, with whitespace opened up on pages 12 and 18 according to page_rhythm
+- **Spacing anchors**: page margin 56px · block gap 24px · column gutter 32px · corner radius 6px · body leading 1.45× (24px body line spacing about 35px)
 
 ## VI. Icon Usage Specification
 
@@ -112,40 +112,40 @@ Body 取自 `observed.sizes_pt` 首位 18pt（承载 3190 字）× 4/3 = 24px，
 
 | Icon Path | Suitable Scenarios |
 | --- | --- |
-| icons/tabler-filled/book.svg | 总则、法规文件 |
-| icons/tabler-filled/database.svg | 项目库、入库 |
-| icons/tabler-filled/building-bridge-2.svg | 工程实施 |
-| icons/tabler-filled/clipboard-check.svg | 验收 |
-| icons/tabler-filled/shield-check.svg | 运行管护、安全 |
-| icons/tabler-filled/eye.svg | 监督检查、监理 |
-| icons/tabler-filled/file-text.svg | 附则、设计文件 |
-| icons/tabler-filled/scale.svg | 管理原则、法规依据 |
-| icons/tabler-filled/zoom-check.svg | 核查、审核 |
-| icons/tabler-filled/calendar.svg | 期限 |
-| icons/tabler-filled/clock.svg | 时限 |
-| icons/tabler-filled/archive.svg | 资料归档 |
-| icons/tabler-filled/list-check.svg | 资料清单 |
-| icons/tabler-filled/writing-sign.svg | 签订协议、明确责任 |
-| icons/tabler-filled/map-pin.svg | 设置标牌、项目现场 |
-| icons/tabler-filled/circle-check.svg | 核销、完成 |
-| icons/tabler-filled/mountain.svg | 地质灾害、山体 |
-| icons/tabler-filled/rosette.svg | 主要特点 |
-| icons/tabler-filled/flag.svg | 目标、要点 |
-| icons/tabler-filled/alert-triangle.svg | 禁止、风险 |
-| icons/tabler-filled/briefcase.svg | 单位职责 |
+| icons/tabler-filled/book.svg | General provisions, regulatory documents |
+| icons/tabler-filled/database.svg | Project library, project inclusion |
+| icons/tabler-filled/building-bridge-2.svg | Project implementation |
+| icons/tabler-filled/clipboard-check.svg | Acceptance |
+| icons/tabler-filled/shield-check.svg | Operation and maintenance, safety |
+| icons/tabler-filled/eye.svg | Supervision and inspection, supervision |
+| icons/tabler-filled/file-text.svg | Supplementary provisions, design documents |
+| icons/tabler-filled/scale.svg | Management principles, regulatory basis |
+| icons/tabler-filled/zoom-check.svg | Verification, review |
+| icons/tabler-filled/calendar.svg | Deadlines |
+| icons/tabler-filled/clock.svg | Time limits |
+| icons/tabler-filled/archive.svg | Document archiving |
+| icons/tabler-filled/list-check.svg | Document checklist |
+| icons/tabler-filled/writing-sign.svg | Signing agreements, clarifying responsibilities |
+| icons/tabler-filled/map-pin.svg | Setting up signs, project site |
+| icons/tabler-filled/circle-check.svg | Reconciliation and write-off, completion |
+| icons/tabler-filled/mountain.svg | Geological hazards, mountains |
+| icons/tabler-filled/rosette.svg | Main features |
+| icons/tabler-filled/flag.svg | Objectives, key points |
+| icons/tabler-filled/alert-triangle.svg | Prohibitions, risks |
+| icons/tabler-filled/briefcase.svg | Unit responsibilities |
 
 ## VIII. Image Resource List
 
 | Filename | Dimensions | Ratio | Purpose | Type | Image pattern | Crop Policy | Acquire Via | Status | Reference | text_policy | page_role |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1.jpeg | 550×550 | 1.00 | 吉林省自然资源厅厅徽（封面、目录、封底及内容页页眉的机构标识） | Logo | 圆形裁切的厅徽，封面/封底放大，内容页页眉右上角小尺寸 | adaptive | user | Existing | 源稿第1、2、20页与版式页眉使用；源稿即以圆形裁切显示，圆形裁切只去掉青色方底角 | none | local |
-| 2.png | 886×763 | 1.16 | 第3页证据：2023年《通知》的网站公开页面截图 | Screenshot | 白边截图卡片，与背景段落并排，作为"原通知"证据 | no-crop | user | Existing | 源稿第3页右侧 | none | local |
-| 3.png | 774×874 | 0.89 | 第4页证据：中国政府网《地质灾害防治条例》页面截图 | Screenshot | 截图卡片，取上部含网站头与条例标题的区域，与另两张截图叠放成证据栏 | adaptive | user | Existing | 源稿第4页已裁切为上部横条（显示比 3.56）；焦点为顶部网站头与"地质灾害防治条例"标题 | none | local |
-| 4.png | 1206×435 | 2.77 | 第4页证据：自然资源部规章《地质灾害防治单位资质管理办法》页面截图 | Screenshot | 证据栏中的截图卡片，完整显示 | no-crop | user | Existing | 源稿第4页 | none | local |
-| 5.png | 795×255 | 3.12 | 第4页证据：国家法律法规数据库《吉林省地质灾害防治条例》页面截图 | Screenshot | 证据栏中的截图卡片，完整显示 | no-crop | user | Existing | 源稿第4页 | none | local |
-| 6.jpeg | 500×375 | 1.33 | 第7页配图："政府采购 公开·公正·公平"剪贴画，对应第八条"政府采购" | Clipart | 与第八条段落同栏的上方配图，细框完整显示 | no-crop | user | Existing | 源稿第7页下方（源稿裁成 1.14），图内含文字，完整显示 | none | local |
-| 7.jpeg | 375×279 | 1.34 | 第7页配图："质量终身责任"卡通（勘察、设计、施工、监理），对应第七条主管部门职责 | Clipart | 与第七条段落同栏的上方配图，细框完整显示 | no-crop | user | Existing | 源稿第7页上方 | none | local |
-| 8.jpeg | 430×242 | 1.78 | 第12页配图：转包、分包、挂靠剪影图，对应第十五条禁止转包/违法分包 | Clipart | 右侧配图卡片，与左侧条款并排 | no-crop | user | Existing | 源稿第12页（源稿裁成 1.12），图内含"转包/分包/挂靠"字样，完整显示 | none | local |
+| 1.jpeg | 550×550 | 1.00 | Jilin Provincial Department of Natural Resources emblem (institutional logo on the cover, contents, back cover, and content-page headers) | Logo | Circularly cropped emblem, enlarged on the cover/back cover, small in the top-right corner of content-page headers | adaptive | user | Existing | Used on source pages 1, 2, 20 and in layout headers; the source already displays it circularly cropped, and the circular crop only removes the corners of the cyan square base | none | local |
+| 2.png | 886×763 | 1.16 | Page 3 evidence: screenshot of the public web page of the 2023 "Notice" | Screenshot | White-bordered screenshot card, placed beside the background paragraph as evidence of the "original notice" | no-crop | user | Existing | Right side of source page 3 | none | local |
+| 3.png | 774×874 | 0.89 | Page 4 evidence: screenshot of the "Regulations on the Prevention and Control of Geological Hazards" page on the Chinese government website | Screenshot | Screenshot card, taking the upper area containing the website header and regulation title, stacked with the other two screenshots to form an evidence column | adaptive | user | Existing | Source page 4 is already cropped to an upper horizontal strip (display ratio 3.56); the focus is the top website header and the "Regulations on the Prevention and Control of Geological Hazards" title | none | local |
+| 4.png | 1206×435 | 2.77 | Page 4 evidence: screenshot of the Ministry of Natural Resources regulations page "Measures for the Administration of Qualifications of Geological Hazard Prevention and Control Units" | Screenshot | Screenshot card in the evidence column, fully displayed | no-crop | user | Existing | Source page 4 | none | local |
+| 5.png | 795×255 | 3.12 | Page 4 evidence: screenshot of the "Regulations of Jilin Province on the Prevention and Control of Geological Hazards" page on the National Database of Laws and Regulations | Screenshot | Screenshot card in the evidence column, fully displayed | no-crop | user | Existing | Source page 4 | none | local |
+| 6.jpeg | 500×375 | 1.33 | Page 7 image: "Government Procurement - Open · Fair · Just" clipart, corresponding to Article 8 "government procurement" | Clipart | Image above the article 8 paragraph in the same column, fully displayed with a thin frame | no-crop | user | Existing | Bottom of source page 7 (the source cropped it to 1.14); the image contains text and is fully displayed | none | local |
+| 7.jpeg | 375×279 | 1.34 | Page 7 image: "Lifetime Quality Responsibility" cartoon (survey, design, construction, supervision), corresponding to the responsibilities of the competent authority under Article 7 | Clipart | Image above the article 7 paragraph in the same column, fully displayed with a thin frame | no-crop | user | Existing | Top of source page 7 | none | local |
+| 8.jpeg | 430×242 | 1.78 | Page 12 image: silhouette illustration of subcontracting, illegal subcontracting, and affiliation, corresponding to Article 15's prohibition on subcontracting/illegal subcontracting | Clipart | Image card on the right, placed beside the provision on the left | no-crop | user | Existing | Source page 12 (the source cropped it to 1.12); the image contains the words "subcontracting/illegal subcontracting/affiliation" and is fully displayed | none | local |
 
 ## X. Speaker Notes Requirements
 

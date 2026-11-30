@@ -3,24 +3,24 @@
 
 ## canvas
 - viewBox: 0 0 1242 1660
-- format: 小红书
+- format: Xiaohongshu
 
 ## communication
 - primary_language: zh-CN
-- audience: 中国大陆普通家庭的小红书读者(非医护),多为家里有孩子或老人、想把急救包一次性配齐的人
-- objective: 让读者照着四类骨架把急救包配齐、把红药水紫药水与过期药清出去、定下固定位置与 3 个月检查节点,并在割伤或烫伤时按流程处置
-- core_message: 急救包不是囤药,是"止血包扎 + 消毒 + 常用药 + 工具"四类齐全、位置固定、每 3 个月一查
+- audience: Xiaohongshu readers in ordinary mainland Chinese households (non-medical), mostly people with children or elderly at home who want to stock a first-aid kit in one go
+- objective: Enable readers to stock a first-aid kit following the four-category skeleton, clear out red mercurochrome, purple gentian violet, and expired medicines, settle on a fixed location and a 3-month check point, and follow the procedure when dealing with a cut or a burn
+- core_message: A first-aid kit is not a stockpile of medicine, but "bleeding control and bandaging + disinfection + common medicines + tools" all four complete, in a fixed location, checked every 3 months
 - consumption_mode: text
 
 ## mode
 - mode: custom
 - mode_references: instructional
-- mode_behavior: 按"先给骨架、再逐类展开、再纠错、再落地、最后两条现场流程与一张总表"的学习顺序推进;页标题写这一页教什么而不写论断;四个同级类别用同一形状与同一深度并列展开;每条处置先给动作、再给参数、再给禁忌注记,注记始终挂在它解释的那一步旁边。
+- mode_behavior: Advances in the learning order of "skeleton first, then expand category by category, then correct errors, then implement, and finally two on-the-spot procedures plus a summary table"; page titles state what that page teaches rather than making claims; the four peer categories are expanded in parallel with the same shape and the same depth; each procedure gives the action first, then the parameters, then the contraindication note, and the note always sits beside the step it explains.
 
 ## visual_style
 - visual_style: custom
 - visual_style_references: sketch-notes, editorial
-- visual_style_behavior: sketch-notes 提供质地——暖米纸底、带轻微手抖的黑墨轮廓、略微溢出边线的柔和色块、稀疏手绘装饰与波浪箭头、全平面无投影;editorial 提供竖版层级——眉题、发丝分隔线、贯穿全页的纵向标尺、超大序号或数字作为锚点、非均分的不对称分区。形状与质地归手绘,秩序与层级归编辑排版。
+- visual_style_behavior: sketch-notes provides the texture - warm cream paper ground, black ink outlines with a slight hand tremor, soft color blocks that slightly overflow the outlines, sparse hand-drawn decorations and wavy arrows, entirely flat with no drop shadows; editorial provides the vertical hierarchy - kicker, hairline dividers, a vertical scale running the full page, oversized sequence numbers or figures as anchors, uneven asymmetric zones. Shapes and texture belong to the hand-drawn, order and hierarchy to editorial typesetting.
 
 ## colors
 - background: #FBF6EC
@@ -38,7 +38,7 @@
 - negative: #C0392B
 - image_rendering: custom
 - image_rendering_references: sketch-notes
-- image_rendering_behavior: 手绘教学笔记风格——黑墨轮廓带轻微手抖,色块从墨绿、暖橙、急救红三个角色派生为低饱和柔和平涂并略微溢出轮廓,纸面带 8–12% 纸纹;完全平面,不加投影与渐变;极少量手绘小装饰。九张图共用同一线宽与同一上色错位量。
+- image_rendering_behavior: Hand-drawn instructional note style - black ink outlines with a slight hand tremor, color blocks derived from the three roles of ink green, warm orange, and first-aid red into low-saturation soft flat fills that slightly overflow the outlines, and paper surfaces with 8-12% paper texture; completely flat, with no drop shadows and no gradients; a very small amount of hand-drawn small decoration. All nine images share the same line weight and the same color misregistration amount.
 
 ## typography
 - font_family: Microsoft YaHei, Arial, sans-serif
@@ -96,4 +96,4 @@
 ## forbidden
 - `mask`, `<style>`, `class`, external CSS, `<foreignObject>`, `textPath`, `@font-face`, `<animate*>`, `<set>`, `<script>` / event attributes, `<iframe>`
 - HTML named entities in text; write typography as raw Unicode and escape XML reserved characters
-- 插图要手绘感的 AI 插画,别用实拍照片 (user)
+- Illustrations should be hand-drawn-feel AI illustrations, not photographed images (user)

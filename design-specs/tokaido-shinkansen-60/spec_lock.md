@@ -7,20 +7,20 @@
 
 ## communication
 - primary_language: ja-JP
-- audience: 一般の聴講者(新幹線の利用経験はあるが技術・統計の詳細は知らない市民)
-- objective: 60年の歩みを検証できる数字で振り返り、速さ・本数・定時性・安全の積み上げの仕組みを示して、聴衆が主要な数字を仕組みと結びつけて説明し、中央新幹線の公表済み計画と未確定点を区別できるようにする
-- core_message: 東海道新幹線の60年は速さ・本数・定時性・安全を同時に積み上げた60年であり、次の60年はその大動脈を二重にする段階に入っている
+- audience: General audience members (citizens who have ridden the Shinkansen but do not know the technical or statistical details)
+- objective: Look back on 60 years with verifiable figures, show the mechanisms by which speed, frequency, punctuality, and safety were stacked up, enable the audience to explain key figures in connection with those mechanisms, and distinguish the announced plans for the Chuo Shinkansen from the points still undetermined
+- core_message: The 60 years of the Tokaido Shinkansen are 60 years of simultaneously building up speed, frequency, punctuality, and safety, and the next 60 years mark the stage of doubling that main artery
 - consumption_mode: presentation
 
 ## mode
 - mode: custom
 - mode_references: narrative
-- mode_behavior: 1964年の出発の瞬間から始め、速さ→本数→安全の三章で各章の山場に一つの決定的な数字を見せてから仕組みを説明し、最後に次の60年の未確定点を正直に示して二重化の問いで結ぶ。タイトルは物語を一歩進める判断文にする。
+- mode_behavior: Begin with the moment of departure in 1964; in the three chapters of speed, then frequency, then safety, show one decisive figure at each chapter's climax before explaining the mechanism; finally, honestly present the undetermined points of the next 60 years and close with the question of doubling. Titles are judgment statements that advance the story by one step.
 
 ## visual_style
 - visual_style: custom
 - visual_style_references: vintage-poster
-- visual_style_behavior: 昭和の記念ポスター。クリーム色の紙の地に藍の大きな平面ブロック・朱の太陽円盤・黄土の帯を少数重ね、角の丸い幾何形とやや斜めの帯でレトロな緊張を出す。数字はポスター級で一点に置き、細い二重罫と丸いバッジで出典や年代を添える。網点と紙の粒子を低い不透明度で重ね、影やグラデーションではなく重なりで奥行きを出す。見出しは明朝、本文はゴシック、巨大数字は極太サンセリフ。
+- visual_style_behavior: A Showa-era commemorative poster. On a cream paper ground, layer a few large flat indigo blocks, vermilion sun discs, and ochre bands, creating retro tension with rounded-corner geometric shapes and slightly slanted bands. Place numerals at poster scale at a single focal point, adding sources and years with thin double rules and round badges. Overlay halftone dots and paper grain at low opacity, creating depth through overlapping rather than shadows or gradients. Headlines in Mincho, body in Gothic, giant numerals in ultra-bold sans-serif.
 
 ## colors
 - background: #F3ECDD
@@ -33,7 +33,7 @@
 - divider: #C7B99D
 - image_rendering: custom
 - image_rendering_references: vintage-poster
-- image_rendering_behavior: 1960年代の旅行ポスターのような簡略化した平面ブロックで描き、輪郭は太く手の気配を残し角は丸い。藍・朱・黄土・クリームの限られた平面色に網点を10〜15%重ね、わずかな版ずれと紙の粒子で印刷の古さを出す。山・太陽・高架橋・列車を記号的な形に還元し、影ではなく重なりで奥行きを作る。文字・数字・企業ロゴ・社章は描かない。
+- image_rendering_behavior: Draw with simplified flat blocks like a 1960s travel poster, with thick outlines that retain a handmade feel and rounded corners. Overlay halftone at 10-15% on the limited flat colors of indigo, vermilion, ochre, and cream, using slight misregistration and paper grain to convey the age of the print. Reduce mountains, sun, viaducts, and trains to symbolic shapes, creating depth through overlapping rather than shadows. Do not draw text, numerals, corporate logos, or emblems.
 
 ## typography
 - font_family: 'Segoe UI', 'Yu Gothic', sans-serif

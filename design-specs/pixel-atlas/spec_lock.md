@@ -7,20 +7,20 @@
 
 ## communication
 - primary_language: zh-CN
-- audience: 对饮食文化感兴趣的普通观众，没有餐饮或地方志背景
-- objective: 以并列等重的图鉴条目陈列 11 种地方早餐的地域、主料、年代、口味与吃法，让观众能逐条辨认并说出关键特征，同时分清哪些数字有出处、哪些显示 NO DATA
-- core_message: 中国早餐是 11 张各自成立的地方名片，共性在碳水主料、一碗热汤与现做现吃
+- audience: General viewers interested in food culture, with no background in catering or local gazetteers
+- objective: Present 11 regional breakfasts as equal-weight illustrated-atlas entries, covering region, main ingredients, era, flavor, and how to eat, so that viewers can identify each entry and state its key features, while distinguishing which numbers have sources and which show NO DATA
+- core_message: Chinese breakfasts are 11 region-specific calling cards that each stand on their own, sharing a common thread of a carbohydrate staple, a bowl of hot soup, and made-to-order eating
 - consumption_mode: balanced
 
 ## mode
 - mode: custom
 - mode_references: briefing
-- mode_behavior: 用 briefing 的中性完整骨架做一本图鉴——页标题是条目名而非论断，11 张条目页形状与权重完全一致，每页只说陈列了什么，不设结论页。
+- mode_behavior: Uses briefing's neutral, complete skeleton to make an illustrated atlas - page titles are entry names rather than claims, the 11 entry pages are fully identical in shape and weight, each page only states what is on display, and there is no conclusion page.
 
 ## visual_style
 - visual_style: custom
 - visual_style_references: pixel-art
-- visual_style_behavior: 严格像素网格、无抗锯齿、块状轮廓、直角零圆角；深色夜蓝底加底部瓷砖地带，条目页用 HUD 角括号框内容区、阶梯像素分隔线切栏、底部 11 格图鉴进度条高亮当前条目；大 sprite 压左侧并留白，深浅只靠亮顶暗底的调色板分层。
+- visual_style_behavior: Strict pixel grid, no anti-aliasing, blocky outlines, square corners with zero radius; a dark night-blue ground plus a tiled zone at the bottom, entry pages frame the content area with HUD corner brackets, divide columns with stepped pixel dividers, and highlight the current entry on an 11-cell atlas progress bar at the bottom; large sprites press on the left with whitespace left open, and light and dark are layered only through a palette of bright tops and dark bottoms.
 
 ## colors
 - background: #1A1C2C
@@ -39,7 +39,7 @@
 - negative: #E4453A
 - image_rendering: custom
 - image_rendering_references: pixel-art
-- image_rendering_behavior: 严格 8-bit 像素网格、零抗锯齿、像素尺寸一致；14 色以内复古色板，块状剪影加 1 像素深色描边；深度只靠亮顶暗底分层，无渐变无模糊无投影；正交或轻微俯视，无透视灭点。
+- image_rendering_behavior: Strict 8-bit pixel grid, zero anti-aliasing, consistent pixel size; a retro palette of no more than 14 colors, blocky silhouettes with 1-pixel dark outlines; depth only through bright-top/dark-bottom layering, with no gradients, no blur, and no drop shadows; orthogonal or slightly top-down views, with no perspective vanishing point.
 
 ## typography
 - font_family: Microsoft YaHei
@@ -134,8 +134,8 @@
 ## forbidden
 - `mask`, `<style>`, `class`, external CSS, `<foreignObject>`, `textPath`, `@font-face`, `<animate*>`, `<set>`, `<script>` / event attributes, `<iframe>`
 - HTML named entities in text; write typography as raw Unicode and escape XML reserved characters
-- 不要画中国地图轮廓（任何形式的地图边界都不要出现） (user)
-- 不用渐变、不用滤镜 (user)
-- font-family 只写单一具体字体名，不要逗号 fallback 栈 (user)
-- 不要网图 (user)
-- 不要堆满 (user)
+- Do not draw the outline of the map of China (do not show map boundaries in any form) (user)
+- No gradients, no filters (user)
+- Write only a single specific font name in font-family, no comma fallback stack (user)
+- No web images (user)
+- Do not overcrowd (user)

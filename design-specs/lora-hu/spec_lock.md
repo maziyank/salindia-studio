@@ -1,9 +1,9 @@
 # Execution Lock
 
 ## communication
-- audience: 了解 Transformer 基础、关心大模型微调成本的工程师与研究者
-- objective: 讲清 LoRA 为什么可行、怎么实现、效果如何,让听众能在自己的模型上选择并配置低秩适配
-- core_message: 冻结预训练权重、只训练低秩旁路 BA,就能以万分之一的可训练参数持平全量微调,且推理零延迟
+- audience: Engineers and researchers who understand Transformer fundamentals and care about the cost of fine-tuning large models
+- objective: Explain clearly why LoRA works, how it is implemented, and how well it performs, so the audience can choose and configure low-rank adaptation on their own models
+- core_message: By freezing the pretrained weights and training only the low-rank bypass BA, you can match full fine-tuning with one ten-thousandth of the trainable parameters, with zero inference latency
 
 ## canvas
 - viewBox: 0 0 1280 720

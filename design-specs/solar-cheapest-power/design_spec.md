@@ -1,29 +1,29 @@
 <!-- ppt-master-schema: design-spec/v1 -->
-# 光伏为什么成了最便宜的电 - Design Spec
+# Why Solar Became the Cheapest Electricity - Design Spec
 
 ## I. Project Information
 
 | Item | Value |
 | --- | --- |
-| Project Name | 光伏为什么成了最便宜的电 |
+| Project Name | Why Solar Became the Cheapest Electricity |
 | Canvas Format | PPT 16:9 (1280×720) |
 | Page Count | 15 |
 | Primary Language | zh-CN |
-| Target Audience | 能源、电力与产业投资的决策者及其幕僚：熟悉 LCOE 这个词，但价格认知大多停在 2018–2020 年，需要在项目立项、采购与并网排序上做判断 |
-| Communication Intent | 先用一句结论纠正过时的价格认知，再用结构化证据解释便宜从哪来；随后主动暴露两个反面事实——成本曲线已在 2021 年触底回升、真正的约束在电网侧；最后推动决策者把注意力和预算从"买便宜组件"转向"买可调度性与并网位置"。说服与决策在先，信息完整性在后 |
-| Desired Audience Outcome | 决策者能说出成本下降的因果机制（学习率），能指出成本中心已从组件转移，能解释为什么 2021 年后 LCOE 反而上升，并接受"约束是并网与消纳而非价格"的判断，进而在下一次投资排序中把并网位置与可调度性排在组件价格之前 |
-| Core Message / Ask / Action | 光伏已经是多数市场最便宜的新增电源，但它不会自动继续变便宜；决定项目价值的已经不是组件价格，而是并网位置与可调度性 |
-| Delivery Context | 主要为有主讲人的 25 分钟决策会现场演示；次要为会后独立阅读的判断备忘 |
-| Artifact Afterlife | 作为投资与采购排序讨论的判断依据留存，其数据口径可被直接引用与复核 |
+| Target Audience | Decision-makers in energy, power, and industrial investment and their staff: familiar with the term LCOE, but most hold pricing views frozen at 2018–2020, and need to make judgments on project initiation, procurement, and grid-connection sequencing |
+| Communication Intent | Correct outdated price perceptions with one conclusion first, then explain with structured evidence where the cheapness comes from; then proactively expose two counter-facts — the cost curve bottomed out and turned up in 2021, and the real constraint lies on the grid side; finally push decision-makers to shift attention and budget from "buying cheap modules" to "buying dispatchability and grid-connection location". Persuasion and decision first, information completeness second |
+| Desired Audience Outcome | Decision-makers can state the causal mechanism of the cost decline (learning rate), can point out that the cost center has shifted away from modules, can explain why LCOE actually rose after 2021, and accept the judgment that "the constraint is grid connection and consumption, not price", and thus rank grid-connection location and dispatchability ahead of module price in their next investment prioritization |
+| Core Message / Ask / Action | Solar is already the cheapest new power source in most markets, but it will not automatically keep getting cheaper; what now determines project value is no longer module price, but grid-connection location and dispatchability |
+| Delivery Context | Primarily a live 25-minute decision-meeting presentation with a speaker; secondarily a judgment memo for independent reading after the meeting |
+| Artifact Afterlife | Retained as the judgment basis for investment and procurement prioritization discussions; its data conventions can be directly cited and reviewed |
 | Reading Mode | balanced |
-| Content Strategy | 无用户素材，全部事实来自导入的研究对；口径冲突并列写出，不做平均、不做跨口径换算，缺失数据写 NO DATA |
-| Design Style | pyramid × swiss-minimal：结论先行的咨询式论证，配严格瑞士网格、单一强调色与大而准的排版 |
+| Content Strategy | No user materials; all facts come from the imported research pair; conflicting conventions are written side by side, with no averaging and no cross-convention conversion; missing data is written as NO DATA |
+| Design Style | pyramid × swiss-minimal: conclusion-first consulting-style argument, paired with a strict Swiss grid, a single accent color, and large, precise typography |
 | AI Image Acquisition Path | not applicable |
 | Generation Mode | continuous |
 | Spec Refinement | disabled |
-| Speaker Notes | enabled — 工作流默认（final Stage-2 proactive value `true`，无更晚的显式指令） |
-| Custom Animations | enabled — 用户在任务书中显式要求（"自定义动画必须做：Morph ≥ 2 组且有承接物；入场按阅读路径；框架整卷一致"） |
-| Narration Audio | disabled — 工作流默认（final Stage-2 proactive value `false`，用户未要求配音） |
+| Speaker Notes | enabled — workflow default (final Stage-2 proactive value `true`, no later explicit instruction) |
+| Custom Animations | enabled — explicitly required by the user in the brief ("custom animations must be done: at least 2 groups of Morph with hand-off objects; entrances follow the reading path; framework consistent across the whole deck") |
+| Narration Audio | disabled — workflow default (final Stage-2 proactive value `false`, user did not request voiceover) |
 | Created Date | 2026-09-04 |
 
 ## II. Canvas Specification
@@ -33,8 +33,8 @@
 | Format | PPT 16:9 |
 | Dimensions | 1280 × 720 |
 | viewBox | `0 0 1280 720` |
-| Margins | 上下左右 72px（栅格外边距） |
-| Content Area | x 72–1208，y 72–648（1136 × 576） |
+| Margins | 72px on all sides (grid outer margin) |
+| Content Area | x 72–1208, y 72–648 (1136 × 576) |
 
 ## III. Visual Theme
 
@@ -42,22 +42,22 @@
 
 - **Mode**: pyramid
 - **Visual style**: swiss-minimal
-- **Theme**: 一张十二列栅格上的成本论证。整卷用同一套模数（12 列 × 84px 列宽 + 24px 沟槽）作为构图骨架，其中两页把栅格线本身画出来当可见结构；每页一个大而准的几何面或一个建筑尺度的数字承担视觉重量，红色只做标点。
-- **Tone**: 克制、精确、不留装饰余地；语气是顾问在董事会上给判断，不是科普。
+- **Theme**: A cost argument built on a twelve-column grid. The whole deck uses the same module (12 columns × 84px column width + 24px gutter) as its compositional skeleton, with two pages drawing the grid lines themselves as visible structure; each page carries its visual weight with one large, precise geometric plane or one architectural-scale number, and red serves only as punctuation.
+- **Tone**: Restrained, precise, with no room for decoration; the voice is a consultant delivering a judgment in a boardroom, not a popular-science explainer.
 
 ### Color Scheme
 
 | Role | HEX | Purpose |
 | --- | --- | --- |
-| Background | #FFFFFF | 主画面场，整卷近全白，负空间承担与内容同等的重量 |
-| Secondary background | #F2F2F2 | 栅格区块底色，同时充当图表与表格的面板底（本卷不另设 surface 角色，避免两个几乎同值的灰） |
-| Primary | #111111 | 近黑：标题、大几何面、主数据系列——瑞士卷里真正的"主色" |
-| Accent | #C8102E | 唯一强调色：关键数字、拐点、一条 4px 规则线；用作标点而非装饰 |
-| Secondary accent | #6E6E6E | 中灰：对照系列、次级数据、被比较的一方 |
-| Body text | #1A1A1A | 正文与标签 |
-| Secondary text | #6E6E6E | 注释、来源行、页脚、图注 |
-| Divider | #D4D4D4 | 分隔规则线与表格横线 |
-| Grid | #E8E8E8 | 图表网格与可见栅格模数线，比 divider 更轻 |
+| Background | #FFFFFF | Main field, nearly all white across the deck; negative space carries the same weight as content |
+| Secondary background | #F2F2F2 | Grid-block fill, also serving as the panel background for charts and tables (this deck defines no separate surface role, to avoid two grays of nearly equal value) |
+| Primary | #111111 | Near-black: titles, large geometric planes, primary data series — the true "primary color" in a Swiss deck |
+| Accent | #C8102E | The sole accent color: key numbers, inflection points, a single 4px rule line; used as punctuation, not decoration |
+| Secondary accent | #6E6E6E | Mid-gray: comparison series, secondary data, the side being compared |
+| Body text | #1A1A1A | Body text and labels |
+| Secondary text | #6E6E6E | Annotations, source lines, footers, captions |
+| Divider | #D4D4D4 | Separating rule lines and table rules |
+| Grid | #E8E8E8 | Chart gridlines and visible grid module lines, lighter than divider |
 
 ## IV. Typography System
 
@@ -65,18 +65,18 @@
 
 | Role | Character (Reference) | Primary | English if non-English | Fallback tail |
 | --- | --- | --- | --- | --- |
-| Title | 新怪诞体（neo-grotesque）：中性、精确、无衬线，靠字重与尺度拉开层级 | Microsoft YaHei | Arial | sans-serif |
-| Body | 同一族的常规字重，小而准 | Microsoft YaHei | Arial | sans-serif |
-| Display | 建筑尺度的重量级怪诞体，只承担数字与章节序号 | Arial Black | Arial Black | sans-serif |
-| Numeral | 同 Display，用于章节巨大序号 | Arial Black | Arial Black | sans-serif |
-| Data | 等高线性数字，保证图表刻度与表格数值可读 | Arial | Arial | sans-serif |
+| Title | Neo-grotesque: neutral, precise, sans-serif, with hierarchy opened up through weight and scale | Microsoft YaHei | Arial | sans-serif |
+| Body | Regular weight of the same family, small and precise | Microsoft YaHei | Arial | sans-serif |
+| Display | Heavy grotesque at architectural scale, reserved for numbers and section ordinals | Arial Black | Arial Black | sans-serif |
+| Numeral | Same as Display, used for large section ordinals | Arial Black | Arial Black | sans-serif |
+| Data | Tabular lining figures, keeping chart scales and table values legible | Arial | Arial | sans-serif |
 
 - **Title stack**: `"Microsoft YaHei", Arial, sans-serif`
 - **Body stack**: `"Microsoft YaHei", Arial, sans-serif`
 - **Display stack**: `"Arial Black", "Microsoft YaHei", sans-serif`
 - **Numeral stack**: `"Arial Black", "Microsoft YaHei", sans-serif`
 - **Data stack**: `Arial, "Microsoft YaHei", sans-serif`
-- **Role rationale**: Display / Numeral 用 Arial Black，因为 swiss-minimal 的"建筑尺度巨大数字"是本卷反复出现的构图骨架（封面对照数、三个章节序号、五处 hero 数字），中性正文族撑不起这个角色；Data 用 Arial 领先，是因为八个原生图表与一张原生表格的刻度、数值与年份全部是拉丁数字，需要等高线性数字而不是 CJK 族的数字形。
+- **Role rationale**: Display / Numeral use Arial Black, because the swiss-minimal "architectural-scale huge number" is a recurring compositional skeleton in this deck (cover comparison numbers, three section ordinals, five hero numbers), a role the neutral body family cannot carry; Data leads with Arial because the scales, values, and years of eight native charts and one native table are all Latin numerals, requiring tabular lining figures rather than the digit forms of a CJK family.
 
 ### Font Size Hierarchy
 
@@ -96,43 +96,43 @@
 
 ### Deck-wide Direction
 
-- **Hierarchy direction**: 每页从左上角的断言标题起读，向下或向右交给一个占版面主导的几何面（图表、表格、巨大数字）；红色标点标出这一页唯一要被记住的数值。
-- **Composition tendency**: 非对称分割，内容齐同一条轴；每页恰好一个建筑尺度的元素（大几何面 / 巨大数字 / 满宽图表）；有意留出 40–60% 负空间的页与信息密集页交替。
-- **Cross-page continuity**: 标题永远左上齐 x=72；一条 4px 强调色规则线在标题下方复现并按页角色变长度；章节序号用同一 Numeral 角色；页脚来源行永远在 y≈672 左齐。
-- **Spacing posture**: 变化：anchor 与 breathing 页大留白，dense 页在栅格内紧凑但不越过沟槽。
-- **Spacing anchors**: page margin 72px；block gap 32px；column gutter 24px；corner radius 0px（瑞士方角，圆角为 0 是本卷的身份）；body leading 36px。
+- **Hierarchy direction**: Each page is read from the assertion title in the top-left, then handed down or right to a geometry-led plane that dominates the layout (chart, table, huge number); red punctuation marks the single value on that page meant to be remembered.
+- **Composition tendency**: Asymmetric division with content aligned to the same axis; exactly one architectural-scale element per page (large geometric plane / huge number / full-width chart); pages intentionally leaving 40–60% negative space alternate with information-dense pages.
+- **Cross-page continuity**: Titles are always top-left aligned at x=72; a 4px accent rule line recurs beneath the title and varies in length by page role; section ordinals use the same Numeral role; the footer source line is always left-aligned at y≈672.
+- **Spacing posture**: Varied: anchor and breathing pages have generous white space, while dense pages are compact within the grid but never cross the gutters.
+- **Spacing anchors**: page margin 72px; block gap 32px; column gutter 24px; corner radius 0px (Swiss square corners — a radius of 0 is this deck's identity); body leading 36px.
 
 ## VI. Icon Usage Specification
 
 - **Primary bundled library**: tabler-outline
 - **Stroke Width**: 1.5
-- **Brand-logo library**: 无（内容中不出现需要真实品牌标识的公司、产品或服务）
+- **Brand-logo library**: none (no companies, products, or services requiring real brand marks appear in the content)
 
 | Icon Path | Suitable Scenarios |
 | --- | --- |
-| icons/tabler-outline/solar-panel.svg | 光伏本体、发电侧主题标记 |
-| icons/tabler-outline/building-factory-2.svg | 制造、产能、供应链 |
-| icons/tabler-outline/battery-3.svg | 储能、电池成本 |
-| icons/tabler-outline/plug-connected.svg | 并网、接入、电网连接 |
-| icons/tabler-outline/clock.svg | 等待时长、排队、时间成本 |
-| icons/tabler-outline/trending-down.svg | 成本下降、价格下行 |
-| icons/tabler-outline/trending-up.svg | 成本回升、反向趋势 |
-| icons/tabler-outline/alert-triangle.svg | 边界条件、指标免责、反面事实 |
-| icons/tabler-outline/link.svg | 来源链接 |
-| icons/tabler-outline/arrow-narrow-right.svg | 判断到建议的指向 |
+| icons/tabler-outline/solar-panel.svg | Solar panel itself, generation-side theme marker |
+| icons/tabler-outline/building-factory-2.svg | Manufacturing, capacity, supply chain |
+| icons/tabler-outline/battery-3.svg | Storage, battery costs |
+| icons/tabler-outline/plug-connected.svg | Grid connection, hookup, grid interconnection |
+| icons/tabler-outline/clock.svg | Wait time, queueing, time cost |
+| icons/tabler-outline/trending-down.svg | Falling costs, price decline |
+| icons/tabler-outline/trending-up.svg | Cost rebound, reverse trend |
+| icons/tabler-outline/alert-triangle.svg | Boundary conditions, metric caveats, counter-facts |
+| icons/tabler-outline/link.svg | Source links |
+| icons/tabler-outline/arrow-narrow-right.svg | Pointer from judgment to recommendation |
 
 ## VII. Visualization Reference List
 
 | Page | Family | Template | Usage |
 | --- | --- | --- | --- |
-| P02 | chart | line_chart | 呈现光伏 LCOE 十七年逐年变化与 2021 年拐点 |
-| P03 | chart | horizontal_bar_chart | 在同一口径下比较十种新增电源的成本区间 |
-| P06 | chart | area_chart | 呈现组件价格随年份塌缩的量级 |
-| P09 | chart | stacked_bar_chart | 对比 2010 与 2024 年系统成本的五个分项构成 |
-| P10 | chart | line_chart | 呈现储能度电成本 2020–2026 的区间走向 |
-| P12 | chart | column_chart | 比较三个年份的并网中位等待时长 |
-| P13 | chart | grouped_bar_chart | 比较四个欧洲市场同月负电价小时数的同比变化 |
-| P14 | table | comparison_matrix | 对照四家机构 LCOE 口径的地域、补贴、单位与最新值 |
+| P02 | chart | line_chart | Show seventeen years of year-by-year change in solar LCOE and the 2021 inflection point |
+| P03 | chart | horizontal_bar_chart | Compare the cost ranges of ten new power sources under the same convention |
+| P06 | chart | area_chart | Show the magnitude of module price collapse by year |
+| P09 | chart | stacked_bar_chart | Compare the five line-item components of system cost in 2010 and 2024 |
+| P10 | chart | line_chart | Show the range trajectory of storage levelized cost of energy, 2020–2026 |
+| P12 | chart | column_chart | Compare median grid-connection wait times across three years |
+| P13 | chart | grouped_bar_chart | Compare year-over-year change in same-month negative-price hours across four European markets |
+| P14 | table | comparison_matrix | Side-by-side comparison of four institutions' LCOE conventions by region, subsidy, unit, and latest value |
 
 ## VIII. Image Resource List
 
@@ -143,7 +143,7 @@
 
 - **Generation**: enabled
 - **Filename**: match each SVG filename under `notes/`
-- **Content**: 每页以该页的判断句开场，再用连贯散文补上支撑事实；数字口径（哪一家、哪个地域、含不含补贴、哪一年的美元）在口头讲清楚，页面上未写下的限定条件由讲述补齐；不引入源文以外的事实；百分数与货币按中文口语读法展开
-- **Total duration**: 约 25 分钟，15 页平均每页 90–110 秒；anchor 与 breathing 页更短，数据页更长
-- **Notes style**: 结论驱动、克制、有权威感——顾问在决策会上给判断的语气
-- **Presentation purpose**: 先纠正过时的价格认知并解释成本下降的机制，再主动暴露成本曲线转向与电网侧约束，最后推动决策者把预算从组件价格转向并网位置与可调度性
+- **Content**: Open each page with that page's judgment sentence, then add supporting facts in flowing prose; state the data conventions (which institution, which region, whether subsidies are included, which year's dollars) clearly in speech, and fill in the qualifications not written on the page through the narration; introduce no facts beyond the source texts; read percentages and currency expansively in spoken Chinese style
+- **Total duration**: About 25 minutes, 15 pages averaging 90–110 seconds each; anchor and breathing pages shorter, data pages longer
+- **Notes style**: Conclusion-driven, restrained, with authority — the tone of a consultant delivering a judgment at a decision meeting
+- **Presentation purpose**: First correct outdated price perceptions and explain the mechanism of the cost decline, then proactively expose the cost-curve turn and grid-side constraints, and finally push decision-makers to shift budget from module price toward grid-connection location and dispatchability

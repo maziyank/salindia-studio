@@ -6,9 +6,9 @@
 
 ## communication
 - primary_language: zh-CN
-- audience: AI 产品经理 / 工程负责人 / 技术决策者
-- objective: 从九成 Agent 止步 Demo 的事实出发，依次讲清三道门槛、四层骨架、三种模式、工具编排六步、上下文工程、四张表盘与失败象限，最后交出 12 周落地路线
-- core_message: Agent 工程化不是给系统加一个 LLM，而是把 LLM 装进有架构、有上下文、有评估、有可观测的工程系统
+- audience: AI product managers / engineering leads / technical decision-makers
+- objective: Starting from the fact that nine out of ten Agents stop at the demo stage, explain in turn the three thresholds, the four-layer skeleton, the three modes, the six steps of tool orchestration, context engineering, the four gauges, and the failure quadrant, and finally deliver a 12-week implementation roadmap
+- core_message: Engineering an Agent is not about adding an LLM to a system but about installing the LLM into an engineered system that has architecture, context, evaluation, and observability
 - consumption_mode: balanced
 
 ## colors

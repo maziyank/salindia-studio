@@ -387,16 +387,44 @@
 
   .tpl-dialog {
     width: min(1080px, calc(100vw - 32px));
-    max-height: calc(100vh - 64px);
+    height: min(840px, calc(100vh - 64px));
     margin: auto; padding: 26px;
     background: var(--card); color: var(--ink);
     border: 2px solid var(--rule); border-radius: 4px;
-    box-shadow: var(--shadow); overflow-y: auto;
+    box-shadow: var(--shadow); overflow: hidden;
   }
   .tpl-dialog::backdrop { background: rgba(20,17,13,.45); backdrop-filter: blur(2px); }
-  .tpl-dialog[open] { animation: pop .22s ease-out; }
+  /* display lives on [open] only, otherwise it would override the closed dialog's display:none */
+  .tpl-dialog[open] { display: flex; flex-direction: column; animation: pop .22s ease-out; }
+  .tpl-dialog > .dialog-head,
+  .tpl-dialog > .tpl-lede { flex: none; }
+  .tpl-body {
+    flex: 1 1 auto; min-height: 0;
+    overflow-y: auto; overscroll-behavior: contain;
+    padding-right: 6px;
+  }
   .tpl-lede { max-width: 82ch; color: #4a4235; font-size: .9rem; margin: -4px 0 20px; }
+  .tpl-nav {
+    position: sticky; top: 0; z-index: 2;
+    display: flex; flex-wrap: wrap; gap: 6px;
+    margin: -8px 0 18px; padding: 10px 0 12px;
+    background: var(--card);
+    border-bottom: 1.5px solid var(--rule);
+  }
+  .tpl-nav-chip {
+    font-family: "JetBrains Mono", monospace;
+    font-size: .64rem; letter-spacing: .02em;
+    padding: 5px 10px; cursor: pointer;
+    color: var(--ink); background: var(--paper);
+    border: 1.5px solid #cdbfa3; border-radius: 999px;
+    transition: border-color .15s, background .15s;
+  }
+  .tpl-nav-chip:hover { border-color: var(--clay); background: #fffaf0; }
+  .tpl-nav-chip[aria-pressed="true"] { background: var(--clay); border-color: var(--clay); color: #fffaf0; }
+  .tpl-nav-chip[aria-pressed="true"]:hover { background: var(--clay); }
+  .tpl-nav-chip:focus-visible { outline: none; border-color: var(--clay); box-shadow: 0 0 0 3px rgba(196,87,46,.18); }
   .tpl-group { margin-bottom: 22px; }
+  .tpl-group[hidden] { display: none; }
   .tpl-group:last-child { margin-bottom: 0; }
   .tpl-group-title {
     font-size: .66rem; font-weight: 700; letter-spacing: .14em;
@@ -1268,51 +1296,61 @@
                 <option value="中国电建">中国电建 — POWERCHINA blue</option>
                 <option value="中汽研">中汽研 — deep-blue engineering</option>
               </optgroup>
-              <optgroup label="Design styles · 16:9">
+              <optgroup label="Design styles · 16:9 — Editorial & photography">
                 <option value="apollo-photo-essay">Apollo Photo Essay — near-black / pale amber / orange</option>
-                <option value="apple-fy2025-review">Apple FY2025 经营复盘 — white / deep navy / blue</option>
                 <option value="brutalist-press">Brutalism Field Guide — white / near-black / red</option>
-                <option value="cloudflare-outage-postmortem">Cloudflare Outage Postmortem — white / deep navy / red</option>
                 <option value="container-editorial">Container Shipping Editorial — deep navy / cyan / orange</option>
-                <option value="dujiangyan">Dujiangyan — deep navy / cyan / orange</option>
-                <option value="every-day-counts-proposal">Every Day Counts — white / deep navy / orange</option>
-                <option value="glassmorphism">Glassmorphism Demo — deep navy / blue / violet</option>
-                <option value="global-ai-capital">Global AI Capital 2026 — near-black / off-white / red</option>
-                <option value="goldberg-variations">Goldberg Variations — pale amber / deep navy / red</option>
-                <option value="heatline-seed-pitch">Heatline Seed Pitch — white / deep navy / orange</option>
-                <option value="how-color-works-workshop">How Color Works — white / charcoal / red</option>
                 <option value="indie-bookstore-zine-guide">Indie Bookstore Zine Guide — pale amber / blue / rose</option>
+                <option value="swiss-grid">Swiss Grid Systems — white / charcoal / red</option>
+              </optgroup>
+              <optgroup label="Design styles · 16:9 — Data & reports">
+                <option value="apple-fy2025-review">Apple FY2025 经营复盘 — white / deep navy / blue</option>
+                <option value="china-economy-2025-briefing">NBS 2025 Communique Briefing — white / deep navy / red</option>
+                <option value="china-rail">中国铁路 2024:数据与现场 — white / deep navy / red</option>
+                <option value="cloudflare-outage-postmortem">Cloudflare Outage Postmortem — white / deep navy / red</option>
+                <option value="dujiangyan">Dujiangyan — deep navy / cyan / orange</option>
+                <option value="ev-market-priorities">电动车增长的下一站 — white / deep navy / blue</option>
+                <option value="every-day-counts-proposal">Every Day Counts — white / deep navy / orange</option>
+                <option value="global-ai-capital">Global AI Capital 2026 — near-black / off-white / red</option>
+                <option value="heatline-seed-pitch">Heatline Seed Pitch — white / deep navy / orange</option>
+                <option value="nev-export">NEV Export — white / deep navy / orange</option>
+                <option value="russia-demography">Russia Demography — white / deep navy / red</option>
+                <option value="solar-cheapest-power">光伏为什么成了最便宜的电 — white / near-black / red</option>
+                <option value="taiwan-super-aged-society">Taiwan Super Aged Society — white / deep navy / red</option>
+              </optgroup>
+              <optgroup label="Design styles · 16:9 — Culture & heritage">
+                <option value="arabic-coffee">القهوة العربية — pale orange / deep orange / orange</option>
+                <option value="bauhaus-archive">包豪斯 1919–1933 — off-white / near-black / red</option>
+                <option value="chalkboard">粉笔写下的节日 · 教师节黑板报 — charcoal / white / amber</option>
+                <option value="goldberg-variations">Goldberg Variations — pale amber / deep navy / red</option>
+                <option value="ink-scroll">千里江山图·十八岁的青绿 — pale amber / cyan / red</option>
+                <option value="jeju-haenyeo">제주 해녀 — white / deep navy / orange</option>
+                <option value="mid-autumn-papercut">Mid Autumn Papercut — deep navy / orange / red</option>
+                <option value="night-shelf">The Night Shelf — near-black / amber / teal</option>
+                <option value="pritzker">Pritzker 2026 — white / charcoal / orange</option>
+                <option value="sanxingdui-kiosk">Sanxingdui Kiosk — near-black / amber / teal</option>
+                <option value="solar-terms-year">二十四节气·全年手账 — white / orange / magenta</option>
+                <option value="thai-jasmine-rice">Thai Jasmine Rice — white / green / amber</option>
+                <option value="tokaido-shinkansen-60">Tokaido Shinkansen 60 — pale amber / blue / red</option>
+              </optgroup>
+              <optgroup label="Design styles · 16:9 — Tech & product">
+                <option value="beidou-navigation">北斗卫星导航系统:从一颗星到全球组网 — deep navy / cyan / orange</option>
+                <option value="glassmorphism">Glassmorphism Demo — deep navy / blue / violet</option>
+                <option value="lora-hu">LoRA: Low-Rank Adaptation of Large Language M… — white / deep navy / orange</option>
+                <option value="researchstudio-reel-paper">ResearchStudio-Reel paper reading — white / deep navy / blue</option>
+                <option value="sqlite-everywhere">SQLite Everywhere — deep navy / cyan / orange</option>
+                <option value="uv-launch">UV Launch — deep navy / cyan / orange</option>
+              </optgroup>
+              <optgroup label="Design styles · 16:9 — Playful & teaching">
+                <option value="how-color-works-workshop">How Color Works — white / charcoal / red</option>
+                <option value="memphis-pop">Sugar Rush Memphis — pale orange / rose / cyan</option>
+                <option value="pixel-atlas">Pixel Breakfast Atlas — deep navy / orange / amber</option>
+                <option value="what-is-ppt">什么是 PPT — white / deep navy / red</option>
+              </optgroup>
+              <optgroup label="Design styles · 16:9 — Safety & rules">
+                <option value="fire-control-room-duty-manual">消防控制室值班手册 — deep navy / cyan / lime</option>
                 <option value="infosec-training">Infosec Training — white / deep navy / red</option>
                 <option value="jilin-geohazard-rules">Jilin Geohazard Rules — white / cyan / red</option>
-                <option value="lora-hu">LoRA: Low-Rank Adaptation of Large Language M… — white / deep navy / orange</option>
-                <option value="mid-autumn-papercut">Mid Autumn Papercut — deep navy / orange / red</option>
-                <option value="china-economy-2025-briefing">NBS 2025 Communique Briefing — white / deep navy / red</option>
-                <option value="nev-export">NEV Export — white / deep navy / orange</option>
-                <option value="pixel-atlas">Pixel Breakfast Atlas — deep navy / orange / amber</option>
-                <option value="pritzker">Pritzker 2026 — white / charcoal / orange</option>
-                <option value="researchstudio-reel-paper">ResearchStudio-Reel paper reading — white / deep navy / blue</option>
-                <option value="russia-demography">Russia Demography — white / deep navy / red</option>
-                <option value="sanxingdui-kiosk">Sanxingdui Kiosk — near-black / amber / teal</option>
-                <option value="sqlite-everywhere">SQLite Everywhere — deep navy / cyan / orange</option>
-                <option value="memphis-pop">Sugar Rush Memphis — pale orange / rose / cyan</option>
-                <option value="swiss-grid">Swiss Grid Systems — white / charcoal / red</option>
-                <option value="taiwan-super-aged-society">Taiwan Super Aged Society — white / deep navy / red</option>
-                <option value="thai-jasmine-rice">Thai Jasmine Rice — white / green / amber</option>
-                <option value="night-shelf">The Night Shelf — near-black / amber / teal</option>
-                <option value="tokaido-shinkansen-60">Tokaido Shinkansen 60 — pale amber / blue / red</option>
-                <option value="uv-launch">UV Launch — deep navy / cyan / orange</option>
-                <option value="arabic-coffee">القهوة العربية — pale orange / deep orange / orange</option>
-                <option value="china-rail">中国铁路 2024:数据与现场 — white / deep navy / red</option>
-                <option value="solar-terms-year">二十四节气·全年手账 — white / orange / magenta</option>
-                <option value="what-is-ppt">什么是 PPT — white / deep navy / red</option>
-                <option value="solar-cheapest-power">光伏为什么成了最便宜的电 — white / near-black / red</option>
-                <option value="bauhaus-archive">包豪斯 1919–1933 — off-white / near-black / red</option>
-                <option value="beidou-navigation">北斗卫星导航系统:从一颗星到全球组网 — deep navy / cyan / orange</option>
-                <option value="ink-scroll">千里江山图·十八岁的青绿 — pale amber / cyan / red</option>
-                <option value="fire-control-room-duty-manual">消防控制室值班手册 — deep navy / cyan / lime</option>
-                <option value="ev-market-priorities">电动车增长的下一站 — white / deep navy / blue</option>
-                <option value="chalkboard">粉笔写下的节日 · 教师节黑板报 — charcoal / white / amber</option>
-                <option value="jeju-haenyeo">제주 해녀 — white / deep navy / orange</option>
               </optgroup>
               <optgroup label="Design styles · 4:3">
                 <option value="fourier-transform-formulas">Fourier Transform Formulas — white / deep navy / red</option>
@@ -2899,9 +2937,10 @@
     return t;
   }
 
-  function templateGroup(title, cards) {
+  function templateGroup(title, cards, id) {
     const g = document.createElement("div");
     g.className = "tpl-group";
+    if (id) g.id = id;
     if (title) {
       const h = document.createElement("div");
       h.className = "tpl-group-title";
@@ -2943,16 +2982,61 @@
     return card;
   }
 
+  // Long labels such as "Design styles · 16:9 — Data & reports" are shortened
+  // for the filter chips: the category after the dash, or the canvas size.
+  function templateNavLabel(label) {
+    if (label.includes("—")) return label.split("—").pop().trim();
+    return label.replace(/^Design styles · /, "");
+  }
+
   function buildTemplateDialog() {
     const body = $("templateBody");
     if (body.childElementCount) return;
+    const groups = [];
     [...$("template").children].forEach((node) => {
       if (node.tagName === "OPTGROUP") {
-        body.appendChild(templateGroup(node.label, [...node.children].map(templateCard)));
+        groups.push({ title: node.label, cards: [...node.children].map(templateCard) });
       } else if (node.tagName === "OPTION") {
-        body.appendChild(templateGroup("", [templateCard(node)]));
+        groups.push({ title: "", cards: [templateCard(node)] });
       }
     });
+
+    const groupEls = groups.map((group, i) =>
+      templateGroup(group.title, group.cards, "tpl-group-" + i));
+
+    // Chips filter the list: pick one group to show, or "All" to reset.
+    const nav = document.createElement("nav");
+    nav.className = "tpl-nav";
+    nav.setAttribute("aria-label", "Filter templates by group");
+    const chips = [];
+
+    function applyFilter(index) {
+      groupEls.forEach((el, i) => { el.hidden = index !== -1 && i !== index; });
+      chips.forEach((chip) => {
+        chip.setAttribute("aria-pressed", Number(chip.dataset.group) === index ? "true" : "false");
+      });
+    }
+
+    function addChip(label, index) {
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "tpl-nav-chip";
+      chip.dataset.group = String(index);
+      chip.textContent = label;
+      chip.setAttribute("aria-pressed", index === -1 ? "true" : "false");
+      chip.addEventListener("click", () => {
+        // Re-clicking the active chip clears the filter.
+        const next = chip.getAttribute("aria-pressed") === "true" ? -1 : index;
+        applyFilter(next);
+      });
+      chips.push(chip);
+      nav.appendChild(chip);
+    }
+
+    addChip("All", -1);
+    groups.forEach((group, i) => { if (group.title) addChip(templateNavLabel(group.title), i); });
+
+    body.append(nav, ...groupEls);
   }
 
   function syncTemplateTrigger() {

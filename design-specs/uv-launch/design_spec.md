@@ -9,24 +9,24 @@
 | Canvas Format | ppt169 (1280×720) |
 | Page Count | 14 |
 | Primary Language | zh-CN |
-| Target Audience | 中文 Python 开发者与技术负责人:日常靠 pip + venv + requirements.txt 干活,听说过 uv 但没系统了解,关心迁移成本与"能不能今天就用" |
-| Communication Intent | 先讲清 uv 到底替掉了哪些日常摩擦(说明,最高优先级),再用官方文档与 Astral 自己公布的基准说法建立可信度(说服),最后给一条今天就能执行的第一步(动员);顺序即优先级 |
-| Desired Audience Outcome | 听完能说出 uv 收编了哪几件工具、能复述项目工作流的四条命令、知道哪些能力还挂着 preview 标记、并且愿意在自己的一个项目上跑通第一条命令 |
-| Core Message / Ask / Action | uv 是一个 Rust 写的单二进制,把 pip / pip-tools / pipx / pyenv / virtualenv / twine 那一摊收进一套命令,并给出跨平台 lockfile;所有性能倍数都来自 Astral 在 macOS 上的测量,不是听众自己机器上的结果 |
-| Delivery Context | 主用途:presenter-led 的团队内部技术分享,约 25–30 分钟;次要用途:会后当作迁移参考文档自读 |
-| Artifact Afterlife | 供团队传阅与复用,作为是否迁移到 uv 的决策参考材料 |
+| Target Audience | Chinese Python developers and tech leads: they work day to day with pip + venv + requirements.txt, have heard of uv but do not know it systematically, and care about migration cost and "can I use it today" |
+| Communication Intent | First explain clearly what everyday friction uv actually replaces (explain, highest priority), then establish credibility with official docs and the benchmarks Astral itself published (persuade), and finally give one first step executable today (mobilize); the order is the priority |
+| Desired Audience Outcome | After listening, they can say which tools uv has folded in, can restate the project workflow's four commands, know which capabilities still carry a preview label, and are willing to run the first command on one of their own projects |
+| Core Message / Ask / Action | uv is a single binary written in Rust that folds pip / pip-tools / pipx / pyenv / virtualenv / twine into one command set and provides a cross-platform lockfile; all performance multipliers come from Astral's measurements on macOS, not from results on the listeners' own machines |
+| Delivery Context | Primary use: a presenter-led internal team tech talk, about 25–30 minutes; secondary use: read after the meeting as a migration reference |
+| Artifact Afterlife | Circulated and reused within the team, as reference material for deciding whether to migrate to uv |
 | Reading Mode | balanced |
-| Content Strategy | 贴近源:命令、终端输出、版本号、发布日期一律照官方文档与 CHANGELOG 原样引用,不改写、不取整、不合并;中文只用于解释与串联 |
-| Design Style | Direction 2「终端里的深色发布会」:showcase 叙事 + dark-tech 视觉,深底之上让终端块与倍数数字自己发光 |
-| AI Image Acquisition Path | not applicable(本 deck 不使用 AI 图像) |
+| Content Strategy | Close to the source: commands, terminal output, version numbers and release dates are all quoted verbatim from the official docs and CHANGELOG, not rewritten, rounded or merged; Chinese is used only for explanation and connection |
+| Design Style | Direction 2 "A Dark Launch Event in the Terminal": showcase narrative + dark-tech visuals, with terminal blocks and multiplier numbers glowing on a dark ground |
+| AI Image Acquisition Path | not applicable (this deck uses no AI images) |
 | Generation Mode | continuous |
 | Spec Refinement | disabled |
-| Speaker Notes | enabled — 工作流默认值(Stage 2 主动建议 true,用户未反对) |
-| Custom Animations | enabled — 用户在任务书中显式要求写 animations.json 并给出 Morph 与入场要求 |
-| Narration Audio | disabled — 工作流默认值 |
+| Speaker Notes | enabled — workflow default (Stage 2 proactively suggested true, user did not object) |
+| Custom Animations | enabled — user explicitly requested in the brief to write animations.json with Morph and entrance requirements |
+| Narration Audio | disabled — workflow default |
 | Created Date | 2026-09-05 |
 
-- **Template Application**: 采用 library Style `product-launch` 的沟通方法与评估口径,不引入任何原型或结构:§II 的"先演示再命名""标题写用户得到什么""已发布/preview/计划中必须一眼分开""每个性能数字带测量口径与日期"整段照用;§III 的九个页面角色作为骨架来源,按实际内容决定各角色占几页;§IV 的证据纪律照用(图表只在数字本身是重点时使用,轴不裁、基线不省,数字紧邻其出处)。§V 的 `photo-editorial` 与 §VI 的 `corporate-photo` 不采纳——本 deck 没有任何照片或产品界面截图可用,照片主导的构图语言在这里会落空;改用 dark-tech,把 §V "让画面保持中性或深色,让主角占住视线"和"只留一个强调色"的意图用终端块+发光强调色实现。页面为 flat 自由设计。
+- **Template Application**: Adopt the communication approach and evaluation criteria of the library Style `product-launch`, without introducing any prototype or structure: §II's "demonstrate before naming", "titles say what the user gets", "released / preview / planned must be separated at a glance", "every performance number carries its measurement convention and date" are used in full; §III's nine page roles serve as the source of the skeleton, with actual content deciding how many pages each role takes; §IV's evidence discipline is used as is (charts only when the number itself is the point, axes never cropped, baselines never omitted, numbers adjacent to their sources). §V's `photo-editorial` and §VI's `corporate-photo` are not adopted — this deck has no photos or product-UI screenshots available, so a photo-led compositional language would fall flat here; instead dark-tech is used, realizing §V's intent of "keep the frame neutral or dark and let the hero hold the eye" and "keep only one accent color" through terminal blocks + a glowing accent color. Pages are flat free design.
 
 ## II. Canvas Specification
 
@@ -35,8 +35,8 @@
 | Format | ppt169 |
 | Dimensions | 1280 × 720 |
 | viewBox | `0 0 1280 720` |
-| Margins | 上下 56px,左右 72px |
-| Content Area | x 72–1208,y 56–664(可用 1136 × 608) |
+| Margins | Top and bottom 56px, left and right 72px |
+| Content Area | x 72–1208, y 56–664 (usable 1136 × 608) |
 
 ## III. Visual Theme
 
@@ -44,25 +44,25 @@
 
 - **Mode**: custom
 - **Mode References**: showcase
-- **Mode Behavior**: 按发布会节奏推进:每页只放一个能力、一个收益或一个时刻,并且先让终端跑出来的东西占住画面,再用标题给它命名。张力页只讲听众自己每天在经历的那件麻烦事,定位页把主张单独给整页,能力页让"制品"(终端窗口、命令序列、文件树)主导而说明退到从属位置,证据页只留一个主数字。整卷不把两个 reveal 塞进一页,也不用图标阵列冒充能力清单。
+- **Mode Behavior**: Advance at a launch-event pace: each page holds only one capability, one benefit or one moment, and first lets what the terminal runs take over the frame, then names it with the title. Tension pages cover only the nuisance the audience experiences every day, positioning pages give the claim the entire page, capability pages let the "artifact" (terminal window, command sequence, file tree) lead while explanation recedes to a subordinate position, and evidence pages keep only one hero number. The whole deck never crams two reveals onto one page, and never uses an icon array to pass off as a capability list.
 - **Visual style**: custom
 - **Visual Style References**: dark-tech
-- **Visual Style Behavior**: 深色画布上做几何精确的分区:整页由一个近黑蓝底 + 若干抬起一档的面板构成,面板用 1px 细线勾边而不是投影堆叠。终端块是本卷的主角载体——等宽字、左侧命令提示符列、深一档的窗口底、顶部一条极细的窗口条,窗口边缘用主色发一层很淡的辉光标记"这是正在跑的东西"。强调色只用在三处:reveal 的那一件事、改善的那一侧、结尾的那一个动作。数字用等宽字放到很大,靠字号而不是装饰建立层级。装饰只有细线、细网格和方角/微圆角(4px)的面板,不用渐变网格、不用漂浮粒子、不用多层阴影。
-- **Theme**: 一个二进制把一摊工具收干净——整卷的连续物是"终端窗口":它在张力页是六个各自为政的小窗,在定位页合成一个,在能力页放大成主角,在结尾缩回一条可以照抄的命令。
-- **Tone**: 克制、工程口吻、有把握但不吹;所有倍数与版本号都紧挨着出处和日期出现。
+- **Visual Style Behavior**: Geometrically precise partitioning on a dark canvas: each page consists of one near-black-blue ground + several panels raised one step, with panels outlined by a 1px hairline rather than stacked shadows. The terminal block is this deck's lead carrier — monospace type, a command-prompt column on the left, a window base one step darker, an extremely thin window bar at the top, and the window edge marked with a faint primary-color glow to signal "this is what's running". The accent color is used in only three places: the one thing being revealed, the side being improved, and the one action at the end. Numbers are set in monospace and made very large, building hierarchy through size rather than ornament. Ornament is limited to hairlines, fine grids and square/slightly rounded (4px) panels; no gradient meshes, no floating particles, no layered shadows.
+- **Theme**: One binary sweeping a pile of tools clean — the continuous object throughout the deck is the "terminal window": on the tension page it is six separate small windows, on the positioning page it merges into one, on capability pages it enlarges into the hero, and at the end it shrinks back into a single command you can copy.
+- **Tone**: Restrained, engineering voice, confident but not boastful; every multiplier and version number appears right next to its source and date.
 
 ### Color Scheme
 
 | Role | HEX | Purpose |
 | --- | --- | --- |
-| Background | #0B1220 | 整卷页底,近黑的深蓝,让终端块和数字自己发光 |
-| Secondary background | #131C2E | 面板、终端窗口底、表格底,比页底抬起一档 |
-| Primary | #4CC9F0 | 主强调:reveal 的那一件事、终端窗口的辉光边、命令关键字、当前页的标记 |
-| Accent | #FF8A3D | 改善侧与结尾动作的唯一强调色,也用于 uv 一侧的对照 |
-| Secondary accent | #A78BFA | 仅用于 preview 状态标记与次级注记,不参与常规强调 |
-| Body text | #E6EDF3 | 正文与终端输出文字 |
-| Secondary text | #9BA9BC | 注记、出处行、页脚、表格次要列 |
-| Divider | #243349 | 分隔线、面板描边、表格行线 |
+| Background | #0B1220 | Deck-wide page ground, near-black dark blue, letting terminal blocks and numbers glow |
+| Secondary background | #131C2E | Panels, terminal-window ground, table ground, one step above the page ground |
+| Primary | #4CC9F0 | Primary emphasis: the one thing being revealed, the terminal-window glow edge, command keywords, the current page's marker |
+| Accent | #FF8A3D | The sole accent for the improved side and the closing action, also used for the uv-side comparison |
+| Secondary accent | #A78BFA | Used only for preview status markers and secondary notes, not for regular emphasis |
+| Body text | #E6EDF3 | Body and terminal-output text |
+| Secondary text | #9BA9BC | Notes, source lines, footers, secondary table columns |
+| Divider | #243349 | Separator lines, panel strokes, table row lines |
 
 ## IV. Typography System
 
@@ -70,12 +70,12 @@
 
 | Role | Character (Reference) | Primary | English if non-English | Fallback tail |
 | --- | --- | --- | --- | --- |
-| Display | 无衬线/重字重,封面与收束页的主张尺度 | Microsoft YaHei | Arial | sans-serif |
-| Title | 无衬线/中等字重,靠字号建立层级 | Microsoft YaHei | Arial | sans-serif |
-| Body | 无衬线/常规字重,长段中文可读 | Microsoft YaHei | Arial | sans-serif |
-| Code | 等宽/终端口吻,数字为等宽等高数字 | Consolas | Consolas | monospace |
-| Data | 等宽/超大号,倍数与版本号 | Consolas | Consolas | monospace |
-| Annotation | 无衬线/小号,出处与口径 | Microsoft YaHei | Arial | sans-serif |
+| Display | Sans-serif / heavy weight, the claim scale of the cover and closing pages | Microsoft YaHei | Arial | sans-serif |
+| Title | Sans-serif / medium weight, hierarchy built through size | Microsoft YaHei | Arial | sans-serif |
+| Body | Sans-serif / regular weight, long Chinese passages stay readable | Microsoft YaHei | Arial | sans-serif |
+| Code | Monospace / terminal voice, numbers in monospaced tabular figures | Consolas | Consolas | monospace |
+| Data | Monospace / oversized, multipliers and version numbers | Consolas | Consolas | monospace |
+| Annotation | Sans-serif / small, sources and definitions | Microsoft YaHei | Arial | sans-serif |
 
 - **Display stack**: Microsoft YaHei, Arial, sans-serif
 - **Title stack**: Microsoft YaHei, Arial, sans-serif
@@ -83,7 +83,7 @@
 - **Code stack**: Consolas, monospace
 - **Data stack**: Consolas, monospace
 - **Annotation stack**: Microsoft YaHei, Arial, sans-serif
-- **Role rationale**: Display 承担封面与收束页的主张尺度(anchor 页共三处),与 Title 同族但另立锚点,避免结构性标题依赖执行期的稀疏例外;Code 与 Data 另立等宽族——终端输出与命令必须列对齐,倍数/版本号需要等高数字;两者共用 Consolas 但字号锚点不同,Data 是页面主角尺度,Code 是可读的正文尺度。
+- **Role rationale**: Display carries the claim scale of the cover and closing pages (three anchor pages in total), in the same family as Title but given its own anchor point, avoiding structural titles that rely on execution-time sparse exceptions; Code and Data get their own monospace family — terminal output and commands must align in columns, and multipliers/version numbers need tabular figures; both share Consolas but with different size anchors, Data at the page-hero scale and Code at a readable body scale.
 
 ### Font Size Hierarchy
 
@@ -103,67 +103,67 @@
 
 ### Deck-wide Direction
 
-- **Hierarchy direction**: 视线先落在页面主角(终端块、大数字、对照表),再上移读标题,最后下移到出处行;标题与主角不争夺同一区域。
-- **Composition tendency**: 单焦点为主——reveal 与 demonstration 页给主角整幅或近整幅,说明退到一侧的窄栏;landscape、availability、来源页允许多区,但每区仍只讲一件事。
-- **Cross-page continuity**: 终端窗口的窗口条与左侧提示符列在整卷保持同一形制;右下角固定一条极细的出处行位置;强调色的用法在整卷保持同一含义。
-- **Spacing posture**: variable by page rhythm——anchor 页最松,dense 页允许信息密但仍留出主角呼吸区。
-- **Spacing anchors**: 页边距 72px;块间距 32px;栏间距 40px;圆角 4px;正文行高 1.6(38px)。
+- **Hierarchy direction**: The eye lands first on the page hero (terminal block, big number, comparison table), then moves up to read the title, and finally moves down to the source line; title and hero never compete for the same area.
+- **Composition tendency**: Single-focus dominant — reveal and demonstration pages give the hero a full or near-full frame, with explanation receding to a narrow side column; landscape, availability and source pages allow multiple zones, but each zone still makes only one point.
+- **Cross-page continuity**: The terminal window's window bar and left prompt column keep the same form throughout the deck; a hairline source line is fixed in the bottom right; the use of the accent color keeps the same meaning throughout the deck.
+- **Spacing posture**: variable by page rhythm — anchor pages are the most relaxed, and dense pages may be information-dense but still leave the hero breathing room.
+- **Spacing anchors**: page margin 72px; block gap 32px; column gutter 40px; corner radius 4px; body line height 1.6 (38px).
 
 ## VI. Icon Usage Specification
 
 - **Primary bundled library**: tabler-outline
 - **Stroke Width**: 2
-- **Brand-logo library**: simple-icons(内容里出现的真实品牌:Python、PyPI、GitHub、Rust、Astral,以及三个平台标)
+- **Brand-logo library**: simple-icons (real brands appearing in the content: Python, PyPI, GitHub, Rust, Astral, plus the three platform marks)
 
 | Icon Path | Suitable Scenarios |
 | --- | --- |
-| tabler-outline/terminal-2 | 终端、命令、演示时刻 |
-| tabler-outline/package | 包、依赖、安装 |
-| tabler-outline/bolt | 速度、性能主张 |
-| tabler-outline/lock | lockfile、可复现 |
-| tabler-outline/versions | Python 版本管理、多版本切换 |
-| tabler-outline/rocket | 发布、上手、第一步 |
-| tabler-outline/download | 安装方式、获取渠道 |
-| tabler-outline/tool | 工具运行与安装(uvx / uv tool) |
-| tabler-outline/file-code | 脚本、内联依赖元数据 |
-| tabler-outline/box | 虚拟环境、项目环境 |
-| tabler-outline/clock-bolt | 冷/热缓存、耗时对比 |
-| tabler-outline/check | 已发布状态 |
-| tabler-outline/arrow-right | 迁移方向、前后对照 |
-| tabler-outline/alert-triangle | preview / 有条件、注意事项 |
-| tabler-outline/world | 跨平台、跨机器可复现 |
-| tabler-outline/stack-2 | 能力全景、多层结构 |
-| tabler-outline/refresh | 自更新、缓存清理 |
-| tabler-outline/route | 迁移路径、下一步 |
-| simple-icons/python | Python 生态 |
-| simple-icons/pypi | 包索引 |
-| simple-icons/github | 源码与 CHANGELOG 出处 |
-| simple-icons/rust | uv 用 Rust 写成 |
-| simple-icons/astral | uv 背后的 Astral |
-| simple-icons/linux | 支持平台 |
-| simple-icons/apple | 支持平台(也是 Astral 基准的测量平台) |
-| simple-icons/windows | 支持平台 |
+| tabler-outline/terminal-2 | Terminal, commands, demo moment |
+| tabler-outline/package | Packages, dependencies, installation |
+| tabler-outline/bolt | Speed, performance claims |
+| tabler-outline/lock | lockfile, reproducibility |
+| tabler-outline/versions | Python version management, multi-version switching |
+| tabler-outline/rocket | Release, getting started, first step |
+| tabler-outline/download | Installation methods, acquisition channels |
+| tabler-outline/tool | Tool running and installation (uvx / uv tool) |
+| tabler-outline/file-code | Scripts, inline dependency metadata |
+| tabler-outline/box | Virtual environments, project environments |
+| tabler-outline/clock-bolt | Cold/warm cache, timing comparison |
+| tabler-outline/check | Released status |
+| tabler-outline/arrow-right | Migration direction, before-and-after comparison |
+| tabler-outline/alert-triangle | preview / conditional, cautions |
+| tabler-outline/world | Cross-platform, cross-machine reproducibility |
+| tabler-outline/stack-2 | Capability overview, multi-layer structure |
+| tabler-outline/refresh | Self-update, cache cleanup |
+| tabler-outline/route | Migration path, next step |
+| simple-icons/python | Python ecosystem |
+| simple-icons/pypi | Package index |
+| simple-icons/github | Source and CHANGELOG source |
+| simple-icons/rust | uv is written in Rust |
+| simple-icons/astral | Astral, the company behind uv |
+| simple-icons/linux | Supported platform |
+| simple-icons/apple | Supported platform (also the platform of Astral's benchmarks) |
+| simple-icons/windows | Supported platform |
 
 ## VII. Visualization Reference List
 
 | Page | Family | Template | Usage |
 | --- | --- | --- | --- |
-| P08 | table | comparison_matrix | 把同一件任务的传统命令与 uv 命令逐行对齐,让改善被看见而不是被断言 |
-| P09 | chart | column_chart | 用 Astral 自己公布的倍数下限比较冷缓存与热缓存两种场景 |
-| P11 | table | feature_matrix | 按能力 × 状态展示已发布与 preview 的分界及其出处版本 |
+| P08 | table | comparison_matrix | Align the traditional command and the uv command for the same task row by row, so the improvement is seen rather than asserted |
+| P09 | chart | column_chart | Compare cold-cache and warm-cache scenarios using the lower bound of multipliers Astral itself published |
+| P11 | table | feature_matrix | Show the boundary between released and preview by capability × status, with the source version |
 
 ## VIII. Image Resource List
 
 | Filename | Dimensions | Ratio | Purpose | Type | Image pattern | Crop Policy | Acquire Via | Status | Reference | text_policy | page_role |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 
-> 本 deck 的图像来源为 `none`:开发者工具的"制品"就是终端与它的输出,没有任何可用的产品界面截图、实物或现场照片;Style §VI 明确禁止把不存在的界面画成近似图形冒充产品真实输出,AI 生成的假终端也属同一禁区。所有视觉主角由原生 SVG 的终端块、原生表、原生图表与图标承担。
+> This deck's image source is `none`: a developer tool's "artifact" is the terminal and its output, and there are no usable product-UI screenshots, real objects or on-site photos; Style §VI explicitly forbids drawing non-existent interfaces as approximate graphics to pass them off as real product output, and AI-generated fake terminals fall under the same prohibition. All visual heroes are handled by native SVG terminal blocks, native tables, native charts and icons.
 
 ## X. Speaker Notes Requirements
 
 - **Generation**: enabled
 - **Filename**: match each SVG filename under `notes/`
-- **Content**: 每页讲稿以该页最终 SVG 上的可见内容为准,补充口头串联、上下页过渡与页面上放不下的背景;凡涉及性能倍数,讲稿必须复述测量者、平台与日期;不引入源文件之外的事实
-- **Total duration**: 约 25 分钟(14 页,平均每页 1.5–2 分钟,P05 与 P09 各留 3 分钟)
-- **Notes style**: conversational(工程师之间的分享口吻,不用市场话术)
-- **Presentation purpose**: 先讲清 uv 替掉了哪些日常摩擦,再用官方与 Astral 自己公布的口径建立可信度,最后给一条今天就能执行的第一步
+- **Content**: Each page's script is anchored to the visible content on that page's final SVG, supplementing verbal connection, transitions between slides and background that does not fit on the page; wherever performance multipliers are involved, the script must restate the measurer, platform and date; introduce no facts beyond the source files
+- **Total duration**: about 25 minutes (14 pages, averaging 1.5–2 minutes per page, with 3 minutes each for P05 and P09)
+- **Notes style**: conversational (the sharing voice of engineers talking to engineers, no marketing speak)
+- **Presentation purpose**: First explain clearly what everyday friction uv replaces, then establish credibility with the official and Astral-published figures, and finally give one first step executable today

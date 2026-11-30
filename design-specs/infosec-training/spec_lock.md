@@ -7,20 +7,20 @@
 
 ## communication
 - primary_language: zh-CN
-- audience: 公司新入职员工（非安全专业岗），已签保密协议但尚未接触内部安全制度
-- objective: 让新员工承认个人日常操作即企业风险敞口，按账号、数据设备、合规红线、应急上报的顺序学会可执行动作，并当堂说出三条与自己相关的法律红线、指出仿冒邮件的破绽、说出发现异常后 4 小时内报给谁
-- core_message: 攻击者的首选入口是员工而不是系统，法律罚到个人、还能禁业；而及时上报是免责条款，不是追责起点
+- audience: Newly hired company employees (non-security professionals), who have signed a confidentiality agreement but have not yet encountered internal security policies
+- objective: Make new employees acknowledge that their daily personal operations are the enterprise's risk exposure, learn executable actions in the order of accounts, data and devices, compliance red lines, and emergency reporting, and in the session state three legal red lines relevant to them, point out the flaws in a phishing email, and say to whom an anomaly should be reported within 4 hours
+- core_message: The attacker's first-choice entry point is the employee, not the system; the law fines individuals and can also ban them from the industry; and timely reporting is an exemption clause, not the starting point of blame
 - consumption_mode: balanced
 
 ## mode
 - mode: custom
 - mode_references: instructional, pyramid
-- mode_behavior: 以 instructional 的概念分解与固定教学顺序作为全卷骨架，同级概念用同样的深度与结构并列，最后用随堂自测检验；每章内部借 pyramid 的结论先行，标题写判断句而不是话题标签，证据与法条随后展开，每章末页用一句可执行的"你要做的"收束。
+- mode_behavior: The skeleton of the whole deck is instructional concept decomposition with a fixed teaching order, peer concepts are expanded in parallel with the same depth and structure, and the ending uses an in-session self-test to check comprehension; within each chapter, pyramid conclusion-first is borrowed, with titles written as judgment sentences rather than topic labels, evidence and legal provisions unfolded afterward, and the last page of each chapter closing with one executable "what you need to do."
 
 ## visual_style
 - visual_style: custom
 - visual_style_references: editorial, swiss-minimal, data-journalism
-- visual_style_behavior: swiss-minimal 负责严格基线网格、非对称栏宽、大留白与方角单一线重；editorial 负责眉标、细规则线、边注栏、引块与超大编号的排版层级；data-journalism 负责证据页的密度组织——图表作为页面脊柱、全幅 hero 数字、每页底部一条来源行。层级靠规则线粗细与实色块拉开，不用阴影与发光；章节页整版反转为深墨实底承接超大编号。
+- visual_style_behavior: swiss-minimal handles the strict baseline grid, asymmetric column widths, large whitespace, and square corners with a single line weight; editorial handles the typographic hierarchy of kickers, thin rule lines, sidenote columns, pull quotes, and oversized numerals; data-journalism handles density organization on evidence pages - charts as the page's spine, full-bleed hero numbers, and a source line at the bottom of each page. Hierarchy is created by rule-line weight and solid color blocks, without shadows or glow; chapter pages invert the entire page to a solid deep-ink ground to carry the oversized numeral.
 
 ## colors
 - background: #F7F4EE
@@ -102,5 +102,5 @@
 ## forbidden
 - `mask`, `<style>`, `class`, external CSS, `<foreignObject>`, `textPath`, `@font-face`, `<animate*>`, `<set>`, `<script>` / event attributes, `<iframe>`
 - HTML named entities in text; write typography as raw Unicode and escape XML reserved characters
-- 法规和标准只引用公开的正式文本（网络安全法、数据安全法、个人信息保护法、GB/T 22239 等级保护 2.0 等）并标出条款号和年份 (user)
-- 案例只用监管部门或 CERT 公开通报过的事件并标来源与年份 (user)
+- Regulations and standards cite only publicly available official texts (Cybersecurity Law, Data Security Law, Personal Information Protection Law, GB/T 22239 Classified Protection 2.0, etc.) and mark the article numbers and years (user)
+- Cases use only incidents publicly notified by regulators or CERT and mark the source and year (user)

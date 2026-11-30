@@ -7,20 +7,20 @@
 
 ## communication
 - primary_language: zh-CN
-- audience: 对设计史感兴趣的大众与设计专业学生
-- objective: 讲清包豪斯三阶段、预备课程与双导师制、四件代表作品及关闭后的流散，使听众能把作品与“艺术×工业”的方法联系起来并说出理念去了哪里
-- core_message: 包豪斯只存在 14 年、三易其址，却把“造型教育 + 工坊生产”变成可迁移的方法，并经由流散成为现代设计的通用语法
+- audience: The general public interested in design history and design students
+- objective: Explain the three phases of the Bauhaus, the preliminary course and the dual-master system, four representative works and the diaspora after its closure, so that the audience can connect the works with the "art x industry" method and say where the ideas went
+- core_message: The Bauhaus existed for only 14 years and moved locations three times, yet it turned "form education + workshop production" into a transferable method, and through its diaspora became the common grammar of modern design
 - consumption_mode: balanced
 
 ## mode
 - mode: custom
 - mode_references: narrative, instructional
-- mode_behavior: 叙事弧（宣言→三地十四年→方法→作品证据→1933 关闭→流散与影响），方法段按 instructional 先基础课后工坊拆解；标题写成推进的判断句，并列讲解用同构结构。
+- mode_behavior: Narrative arc (manifesto -> three locations across fourteen years -> method -> work evidence -> 1933 closure -> diaspora and legacy); the method section follows instructional order, breaking down the preliminary course before the workshops; titles are written as advancing assertions, and parallel explanations use isomorphic structure.
 
 ## visual_style
 - visual_style: custom
 - visual_style_references: editorial, photo-editorial
-- visual_style_behavior: 暖白纸本底上的编辑排版：细规则线、栏线、编号 kicker、Arial Black 巨型年份锚定页面；照片做编辑式裁切——放入圆/方/三角窗口、跨越栏线或双色调满版铺底；圆、方、三角作为页面场与图片遮罩，每页至多一个主形，朱红只给一个焦点，不散布彩色几何贴纸；无阴影，层次靠规则线粗细与留白。
+- visual_style_behavior: Editorial layout on a warm-white paper background: hairline rules, column rules, numbered kickers, and oversized Arial Black years anchoring the page; photographs are cropped editorially - placed into circle/square/triangle windows, crossing column rules, or used as duotone full-bleed backdrops; circle, square, and triangle serve as page fields and image masks, with at most one primary shape per page; vermilion red is given to only one focal point and is not scattered as colorful geometric stickers; no shadows, with hierarchy built from rule weight and whitespace.
 
 ## colors
 - background: #F2EEE5
@@ -33,7 +33,7 @@
 - divider: #BDB5A6
 - image_rendering: custom
 - image_rendering_references: corporate-photo, screen-print
-- image_rendering_behavior: 纪实摄影的真实材质与景深描绘无人工坊，整体压成墨黑×纸白双色调并带轻微半调网点与纸纹；安静、空旷、无文字无人物，可与历史照片同页并置。
+- image_rendering_behavior: Documentary photography with realistic materials and depth of field depicting the unoccupied workshops, pressed overall into an ink-black x paper-white duotone with subtle halftone dots and paper grain; calm, empty, without text or people, able to be placed side by side with historical photographs on the same page.
 
 ## typography
 - font_family: "Microsoft YaHei", Arial, sans-serif

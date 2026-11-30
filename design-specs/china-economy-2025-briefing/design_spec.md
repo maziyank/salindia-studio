@@ -9,20 +9,20 @@
 | Canvas Format | ppt169 (1280 × 720) |
 | Page Count | 17 |
 | Primary Language | zh-CN |
-| Target Audience | 没有统计学背景、希望在 15 分钟内看懂"2025 年中国经济长什么样"的普通读者；他们熟悉新闻里的 GDP、就业、房价等词，但不清楚这些数字的量级、口径和相互关系 |
-| Communication Intent | 先报告与说明：把《2025 年国民经济和社会发展统计公报》的官方数字按"总量与结构 → 人口与人 → 需求三面 → 外部与能源 → 创新与民生"的顺序摊开，让读者建立坐标系；再让读者自己判断走向，不代替读者下结论 |
-| Desired Audience Outcome | 读完后能说出 2025 年中国经济的 5 个关键数字（GDP 总量与增速、人口总量与变动、城镇化率、居民收入、进出口规模）和 3 条主要走向（增长逐季回落但全年达 5.0%、人口继续负增长而城镇化仍在推进、投资收缩而消费与外贸顶住） |
-| Core Message / Ask / Action | 2025 年中国经济总量 1401879 亿元、比上年增长 5.0%；在人口减少 339 万人、固定资产投资下降 3.8% 的同时，消费、外贸和新质生产力共同支撑了这个增速 |
-| Delivery Context | 读者主导的自读简报，屏幕阅读为主；可在会议前作为快速铺垫材料被人翻阅，无现场讲解人 |
-| Artifact Afterlife | 存档与转发；每个数字都要能回溯到公报原文，最后一页给出官方来源链接 |
+| Target Audience | Ordinary readers without a statistics background who want to understand "what China's economy looked like in 2025" within 15 minutes; they are familiar with news terms such as GDP, employment, and housing prices, but are unclear about the magnitude, caliber, and interrelationships of these figures |
+| Communication Intent | Report and explain first: lay out the official figures from the "2025 Statistical Communiqué on National Economic and Social Development" in the order of "aggregate and structure → population and people → three faces of demand → external sector and energy → innovation and livelihood," so readers build a frame of reference; then let readers judge the direction for themselves, without drawing conclusions on their behalf |
+| Desired Audience Outcome | After reading, the audience can state 5 key figures of China's economy in 2025 (total GDP and growth rate, total population and change, urbanization rate, household income, foreign trade volume) and 3 main trends (growth falling quarter by quarter yet reaching 5.0% for the year, population continuing to decline negatively while urbanization keeps advancing, investment contracting while consumption and foreign trade hold up) |
+| Core Message / Ask / Action | In 2025, China's total economic output was 140,187.9 billion yuan, up 5.0% year on year; even as the population shrank by 3.39 million and fixed asset investment fell 3.8%, consumption, foreign trade, and new quality productive forces together supported this growth rate |
+| Delivery Context | A reader-led self-reading briefing, mainly read on screen; it can be paged through as quick background material before a meeting, with no on-site presenter |
+| Artifact Afterlife | Archived and shared; every figure must be traceable to the original communiqué, and the last page gives the official source link |
 | Reading Mode | balanced |
-| Content Strategy | 贴近源：所有数值、口径、单位与公报完全一致，不改写、不换算、不推算；公报没有的数字标注 NO DATA。页面结构可自由重组，把公报的十二个章节重排为读者视角的叙述顺序 |
-| Design Style | 数据新闻简报：出版级信息密度 + 中性陈述语气；宋体标题承担权威感，无衬线正文与衬线数字承担精度，图表是版面的脊椎 |
+| Content Strategy | Stay close to the source: all values, calibers, and units are fully consistent with the communiqué, with no rewriting, no unit conversion, and no extrapolation; figures absent from the communiqué are marked NO DATA. The page structure may be freely reorganized, rearranging the communiqué's twelve chapters into a reader-perspective narrative order |
+| Design Style | Data-journalism briefing: publication-grade information density + a neutral declarative tone; serif titles carry authority, sans-serif body text and serif figures carry precision, and charts are the spine of the layout |
 | AI Image Acquisition Path | not applicable |
 | Generation Mode | continuous |
 | Spec Refinement | disabled |
 | Speaker Notes | enabled — final Stage-2 proactive policy |
-| Custom Animations | enabled — explicit user instruction (至少 2 对 Morph + entrance 家族入场) |
+| Custom Animations | enabled — explicit user instruction (at least 2 Morph pairs + entrance-family entrances) |
 | Narration Audio | disabled — final Stage-2 proactive policy |
 | Created Date | 2026-09-04 |
 
@@ -33,8 +33,8 @@
 | Format | ppt169 |
 | Dimensions | 1280 × 720 |
 | viewBox | `0 0 1280 720` |
-| Margins | 上 56 / 下 52 / 左右 64 |
-| Content Area | x 64–1216，y 56–668（可用宽 1152，可用高 612） |
+| Margins | top 56 / bottom 52 / left and right 64 |
+| Content Area | x 64–1216, y 56–668 (usable width 1152, usable height 612) |
 
 ## III. Visual Theme
 
@@ -42,30 +42,30 @@
 
 - **Mode**: custom
 - **Mode References**: briefing
-- **Mode Behavior**: 中性、完整、可扫读。页标题写主题而不写论断（"三次产业：结构与贡献"，不是"服务业撑起了增长"）；每页 core message 说这一页铺开了什么，而不是证明了什么。同级事实等权呈现，只有公报本身把某个数字单列时才让它变大。章节按读者视角分组并给出组标签，顺序可预期。全篇不制造转折、不设悬念、不替读者下结论；唯一的例外是封面钩子和结尾要点，它们复述而非新增判断。
+- **Mode Behavior**: neutral, complete, scannable. Page titles state the subject rather than a thesis ("Three Industries: Structure and Contribution," not "Services Propped Up Growth"); each page's core message says what this page lays out, not what it proves. Facts at the same level are presented with equal weight, and a number is enlarged only when the communiqué itself singles it out. Chapters are grouped from the reader's perspective with group labels, so the order is predictable. The whole deck creates no turns, sets no suspense, and draws no conclusions for the reader; the only exception is the cover hook and the closing points, which restate rather than add judgments.
 - **Visual style**: custom
 - **Visual Style References**: data-journalism
-- **Visual Style Behavior**: 出版级密度。多栏栅格承载图表与数据表，图表是页面的脊椎——版面绕着可视化排，而不是把图表装进卡片盒子里；发丝分隔线代替重卡片，整幅横贯的规则线落进统计带；侧栏切进栅格承载口径与注释；小倍数条带代替单个大图。装饰只有一条强调规则线和克制的标注。数字按含义着色（升 / 降 / 焦点），图表用同族色阶而非彩虹。整体平面，无发光、无装饰阴影。
-- **Theme**: 官方统计公报的纸面出版感——暖白纸底、深墨蓝正文、砖红标记关键与下行、深绿标记上行；每页右下角一条细的来源脚注线构成跨页母题。
-- **Tone**: 冷静、克制、可核查。
+- **Visual Style Behavior**: publication-grade density. A multi-column grid carries charts and data tables, and the chart is the spine of the page — the layout is arranged around the visualization rather than tucking charts into card boxes; hairline dividers replace heavy cards, and full-width rule lines drop into the statistical band; the sidebar cuts into the grid to carry calibers and annotations; small-multiple strips replace a single large chart. Decoration is limited to one accent rule line and restrained annotations. Numbers are colored by meaning (up / down / focus), and charts use a single-hue scale rather than a rainbow. The overall look is flat, with no glow and no decorative shadows.
+- **Theme**: the paper-print feel of an official statistical communiqué — warm white paper ground, deep ink-blue body text, brick red marking key points and declines, deep green marking increases; a thin source footnote line in the bottom-right corner of each page forms the cross-page motif.
+- **Tone**: calm, restrained, verifiable.
 
 ### Color Scheme
 
 | Role | HEX | Purpose |
 | --- | --- | --- |
-| Background | #F4F1EA | 暖白出版纸底，全页大面积场 |
-| Secondary background | #FFFFFF | 数据表、侧栏、统计带的抬起面 |
-| Primary | #123B57 | 深墨蓝：标题、图表主系列、正文强调 |
-| Accent | #C0392B | 砖红：关键数字、下行与收缩值、单一强调规则线 |
-| Secondary accent | #2E6F4E | 深绿：上行值、第二数据系列 |
-| Body text | #1F2A30 | 正文与表格文字 |
-| Secondary text | #5F6B72 | 说明、坐标轴标签、图注 |
-| Divider | #CFC7B8 | 发丝分隔线、表格行线、页面规则线 |
-| Surface | #FFFFFF | 面板抬起（与 Secondary background 同值，语义不同：surface 用于图表底板） |
-| Grid | #E4DED0 | 图表网格线，比分隔线更淡 |
-| Positive | #2E6F4E | 增长、改善方向的语义色 |
-| Warning | #C98B2E | 中性偏关注的量（持平、口径调整） |
-| Negative | #C0392B | 下降、收缩方向的语义色 |
+| Background | #F4F1EA | Warm white publication paper ground, the large-area field of the full page |
+| Secondary background | #FFFFFF | Raised surfaces of data tables, sidebars, and statistical bands |
+| Primary | #123B57 | Deep ink blue: titles, main chart series, body emphasis |
+| Accent | #C0392B | Brick red: key numbers, declines and contraction values, the single accent rule line |
+| Secondary accent | #2E6F4E | Deep green: increase values, second data series |
+| Body text | #1F2A30 | Body text and table text |
+| Secondary text | #5F6B72 | Explanations, axis labels, captions |
+| Divider | #CFC7B8 | Hairline dividers, table row lines, page rule lines |
+| Surface | #FFFFFF | Panel raised (same value as Secondary background, different semantics: surface is used for chart bases) |
+| Grid | #E4DED0 | Chart grid lines, lighter than the divider |
+| Positive | #2E6F4E | Semantic color for growth and improvement |
+| Warning | #C98B2E | Neutrally concerning quantities (flat, caliber adjustments) |
+| Negative | #C0392B | Semantic color for decline and contraction |
 
 ## IV. Typography System
 
@@ -73,12 +73,12 @@
 
 | Role | Character (Reference) | Primary | English if non-English | Fallback tail |
 | --- | --- | --- | --- | --- |
-| Title | 衬线 / 出版权威 | SimSun | Times New Roman | 无 |
-| Body | 无衬线 / 屏幕精度 | Microsoft YaHei | Segoe UI | 无 |
-| Display | 衬线等高数字 / 统计刊物的英雄数 | Times New Roman | Times New Roman | 无 |
-| Data | 无衬线等高数字 / 表格与坐标轴数值对齐 | Arial | Arial | 无 |
-| Annotation | 无衬线 / 小字说明 | Microsoft YaHei | Segoe UI | 无 |
-| Footnote | 无衬线 / 来源行 | Microsoft YaHei | Segoe UI | 无 |
+| Title | Serif / publication authority | SimSun | Times New Roman | none |
+| Body | Sans-serif / on-screen precision | Microsoft YaHei | Segoe UI | none |
+| Display | Serif tabular figures / hero numbers of statistical publications | Times New Roman | Times New Roman | none |
+| Data | Sans-serif tabular figures / aligned table and axis values | Arial | Arial | none |
+| Annotation | Sans-serif / small-print explanations | Microsoft YaHei | Segoe UI | none |
+| Footnote | Sans-serif / source lines | Microsoft YaHei | Segoe UI | none |
 
 - **Title stack**: SimSun
 - **Body stack**: Microsoft YaHei
@@ -86,7 +86,7 @@
 - **Data stack**: Arial
 - **Annotation stack**: Microsoft YaHei
 - **Footnote stack**: Microsoft YaHei
-- **Role rationale**: Display 与 Data 离开正文族，因为全篇 10 张图表 + 3 张数据表 + 每页英雄数都是纯数字串：英雄数用 Times New Roman 保留衬线权威感，表格与坐标轴用 Arial；两者都是等高（lining）数字，Georgia 的旧式数字高低不齐、读数费劲，已弃用；两者尺寸差 3 倍以上，各自需要独立锚点。Data 角色只承载纯数字与拉丁标签，含中文的标签走 Annotation。
+- **Role rationale**: Display and Data leave the body family because the whole deck's 10 charts + 3 data tables + each page's hero number are pure digit strings: hero numbers use Times New Roman to keep the serif sense of authority, while tables and axes use Arial; both are lining figures, and Georgia's old-style figures vary in height and are hard to read, so it has been abandoned; the two differ by more than 3× in size, so each needs its own anchor. The Data role carries only pure digits and Latin labels, while labels containing Chinese go to Annotation.
 
 ### Font Size Hierarchy
 
@@ -106,11 +106,11 @@
 
 ### Deck-wide Direction
 
-- **Hierarchy direction**: 左上角标题与主题标签先落地，视线沿栅格向右下走到可视化主体，末端收在右下角来源脚注行。
-- **Composition tendency**: 图表作脊椎——先定可视化占据的主栏，再让文字沿它的边缘排；英雄数按整栏尺度放；横贯规则线把页面切成上部叙述带与下部统计带；侧栏切进栅格承载口径。
-- **Cross-page continuity**: 右下角来源脚注线每页复现；左上角主题标签（一产/人口/消费…）保持同一位置与字号；深墨蓝主系列、砖红关键值在全篇稳定。
-- **Spacing posture**: 偏密，但由栅格约束；导读页与要点页给出呼吸。
-- **Spacing anchors**: 页边距 64px、块间距 32px、栏间距 24px、圆角 0px、正文行高 36px。
+- **Hierarchy direction**: the title and subject label in the top-left corner land first, the gaze travels down-right along the grid to the main visualization, and ends at the source footnote line in the bottom-right corner.
+- **Composition tendency**: the chart as the spine — first fix the main column occupied by the visualization, then let text flow along its edge; hero numbers are sized to a full column; full-width rule lines cut the page into an upper narrative band and a lower statistical band; sidebars cut into the grid to carry calibers.
+- **Cross-page continuity**: the source footnote line in the bottom-right corner recurs on every page; the subject label in the top-left corner (primary industry/population/consumption...) keeps the same position and font size; the deep ink-blue main series and brick-red key values stay stable throughout.
+- **Spacing posture**: on the dense side, but constrained by the grid; the reading guide page and the key points page provide breathing room.
+- **Spacing anchors**: page margin 64px, block gap 32px, column gutter 24px, corner radius 0px, body line height 36px.
 
 ## VI. Icon Usage Specification
 
@@ -149,19 +149,19 @@
 
 | Page | Family | Template | Usage |
 | --- | --- | --- | --- |
-| P03 | chart | line_chart | 四个季度 GDP 同比增速沿时间轴的走向 |
-| P04 | chart | donut_chart | 三次产业增加值占国内生产总值的份额 |
-| P05 | chart | waterfall_chart | 三大需求各自拉动的百分点如何累加成 5.0% |
-| P06 | table | hierarchical_table | 年末人口总量按城乡、性别、年龄逐层分解 |
-| P07 | chart | column_chart | 出生人口与死亡人口的绝对量对比 |
-| P08 | chart | horizontal_bar_chart | 全国居民五等份收入分组的人均可支配收入排序 |
-| P09 | chart | stacked_bar_chart | 社会消费品零售总额按消费类型与经营地的两种拆分 |
-| P10 | chart | horizontal_bar_chart | 分行业固定资产投资增速的正负分布 |
-| P11 | chart | grouped_bar_chart | 出口额与进口额在四类贸易口径上的并置 |
-| P12 | table | metric_table | 主要国家和地区的出口额、进口额及其增速与比重 |
-| P13 | chart | pie_chart | 全年发电量按电源类型的构成 |
-| P14 | chart | column_chart | 新质生产力相关行业与产品的增速排序 |
-| P15 | table | metric_table | 五项社会保险年末参保人数及其比上年增量 |
+| P03 | chart | line_chart | The trajectory of year-on-year GDP growth across the four quarters along the time axis |
+| P04 | chart | donut_chart | The shares of value added by the three industries in GDP |
+| P05 | chart | waterfall_chart | How the percentage points contributed by each of the three demands add up to 5.0% |
+| P06 | table | hierarchical_table | Year-end total population broken down layer by layer by urban/rural, gender, and age |
+| P07 | chart | column_chart | Comparison of the absolute birth and death populations |
+| P08 | chart | horizontal_bar_chart | Ranking of per capita disposable income across the five quintile income groups of national residents |
+| P09 | chart | stacked_bar_chart | Total retail sales of consumer goods split two ways, by consumption type and by place of business |
+| P10 | chart | horizontal_bar_chart | Positive and negative distribution of fixed asset investment growth by industry |
+| P11 | chart | grouped_bar_chart | Export and import values placed side by side across four trade measures |
+| P12 | table | metric_table | Export and import values of major countries and regions, with their growth rates and shares |
+| P13 | chart | pie_chart | Composition of annual electricity generation by power source type |
+| P14 | chart | column_chart | Ranking of growth rates of new quality productive forces-related industries and products |
+| P15 | table | metric_table | Year-end number of participants in five social insurance programs and their increase over the previous year |
 
 ## VIII. Image Resource List
 
@@ -172,7 +172,7 @@
 
 - **Generation**: enabled
 - **Filename**: match each SVG filename under `notes/`
-- **Content**: 每页一段平实读出：先说这一页摊开了什么，再把页面上的数字按顺序念一遍，最后交代口径限制。数字与页面完全一致，不得四舍五入、不得换算、不得补充公报以外的事实；标注 NO DATA 的页面在注释里说明为什么不给这个数。
-- **Total duration**: 约 15 分钟（17 页，平均每页 50 秒左右）
+- **Content**: one plain paragraph per page: first say what this page lays out, then read the numbers on the page in order, and finally state the caliber limitations. Numbers must be exactly consistent with the page, with no rounding, no conversion, and no facts beyond the communiqué; for pages marked NO DATA, explain in the notes why the figure is not given.
+- **Total duration**: about 15 minutes (17 pages, averaging around 50 seconds each)
 - **Notes style**: formal
-- **Presentation purpose**: 先报告与说明公报的官方数字，让读者建立坐标系并自行判断走向
+- **Presentation purpose**: report and explain the official figures in the communiqué first, so readers build a frame of reference and judge the direction themselves

@@ -7,20 +7,20 @@
 
 ## communication
 - primary_language: zh-CN
-- audience: 公司读书会成员,来自不同部门、非物流专业,对"一个铁盒子怎么会那么重要"普遍存疑
-- objective: 用 1956 年那一船切入,讲清标准化与多式联运两个机制,交代代价与今天的量级,使听众能复述三个成立条件与两组带年份的量化对照,并愿意就"下一个集装箱是什么"发言
-- core_message: 改变世界的不是那个铁盒子,而是所有人同意用同一个盒子
+- audience: Members of the company book club, from various departments and not logistics specialists, who are generally skeptical about "how could an iron box be so important"
+- objective: Enter through that one ship in 1956 and clearly explain the two mechanisms of standardization and intermodal transport, account for the costs and today's scale, so that listeners can retell the three conditions for success and two sets of quantitative comparisons with years, and are willing to speak up on "what is the next container"
+- core_message: What changed the world is not the iron box, but that everyone agreed to use the same box
 - consumption_mode: balanced
 
 ## mode
 - mode: custom
 - mode_references: narrative, showcase
-- mode_behavior: 以 1956 年 4 月 26 日那一船的具体数字开场,按"旧世界的代价 → 那一船 → 为什么它没有立刻改变世界 → 标准怎么成立 → 战争把它推向亚洲 → 代价与今天的量级 → 留给现场的问题"推进张力弧,每章以一句可争论的判断收束;页面节奏一页一个主张,数字以版面焦点的大字对照出现,解释留给讲者与备注。
+- mode_behavior: Opening with the concrete numbers of that one ship on April 26, 1956, the deck advances along a tension arc of "the cost of the old world -> that one ship -> why it did not change the world immediately -> how the standard was established -> war pushed it into Asia -> the cost and today's scale -> the question left to the room," closing each chapter with a debatable judgment; page rhythm is one claim per page, numbers appear as large type at the layout's focal point, and explanations are left to the speaker and notes.
 
 ## visual_style
 - visual_style: custom
 - visual_style_references: photo-editorial, editorial, data-journalism
-- visual_style_behavior: 满幅照片承担论证,每页图片至少触及一条画布边,文字反白压在黑色渐变 scrim 上;层级靠一根 6 px 橙色短棒起笔与固定 24 px 块间距建立,正文自左上起排;每一页带外部事实的版面在 80 px 文字下边距内贴一条 16 px 来源行写明出处与年份,自建归类框架在页面右端标「整理」;唯一热点色是集装箱橙,只给数字和一个关键词。
+- visual_style_behavior: Full-bleed photographs carry the argument, with each page's image touching at least one canvas edge, and text in reversed white set over a black gradient scrim; hierarchy is established by a 6 px orange short bar as the starting stroke and a fixed 24 px block spacing, with body text flowing from the top left; each page layout that contains external facts carries a 16 px source line within the 80 px bottom margin stating the source and year, and self-built classification frameworks are marked "Compiled" at the right end of the page; the only hot accent color is container orange, used only for numbers and one keyword.
 
 ## colors
 - background: #0B1220
@@ -35,7 +35,7 @@
 - surface: #16212F
 - image_rendering: custom
 - image_rendering_references: corporate-photo, editorial
-- image_rendering_behavior: 线条与材质走 corporate-photo 的纪实摄影语言,真实焦段与自然光、保留实际质感与真实景深,不插画化,画面内不出现文字、标牌字样或可辨认商标;构图与色彩纪律走 editorial,一个主焦区、对齐隐形栏线、留一块低反差安静区给压字,调色收敛到深蓝黑加一处集装箱橙;历史段落在同一摄影语言内降饱和、暖灰高光、轻微颗粒,当代段落保持全彩冷色夜景;深度靠光而不是靠滤镜。
+- image_rendering_behavior: Lines and materials follow the documentary photographic language of corporate-photo - real focal lengths and natural light, retaining actual texture and true depth of field, without illustration, and with no text, signage lettering, or recognizable trademarks within the frame; composition and color discipline follow editorial - one primary focal zone, alignment to invisible column lines, and a low-contrast quiet area left for overlaid text, with color grading converging to deep blue-black plus a single touch of container orange; historical passages stay within the same photographic language but are desaturated with warm-gray highlights and slight grain, while contemporary passages keep full-color cool night scenes; depth comes from light rather than filters.
 
 ## typography
 - font_family: Microsoft YaHei, Cambria, sans-serif

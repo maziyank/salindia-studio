@@ -9,23 +9,23 @@
 | Canvas Format | ppt169 (1280×720) |
 | Page Count | 12 |
 | Primary Language | zh-CN |
-| Target Audience | 公司古典音乐爱好者小组成员:喜欢听古典音乐,多数没学过乐理,听过或听说过古尔德的录音 |
-| Communication Intent | 导赏:先让零乐理的听众看懂全曲结构(咏叹调首尾、30 个变奏、每三首一首卡农、卡农音程逐级上升、背后的低音线),再对比古尔德 1955 与 1981 两次录音,最后给出带着地图去听的方法 |
-| Desired Audience Outcome | 听完后能说出"咏叹调 + 30 变奏 + 咏叹调"的框架,找到卡农的位置并知道它的音程一路升高,理解所有变奏共用同一条低音线,并能说出古尔德两版的主要差别 |
-| Core Message / Ask / Action | 《哥德堡变奏曲》是一座以低音线为地基、以卡农为梁柱的对称建筑;看懂这张结构图,就能听出它的秩序与自由 |
-| Delivery Context | 主讲人现场分享(兴趣小组活动,约 30–40 分钟,可穿插播放片段);次要用途为会后在小组内传阅 |
-| Artifact Afterlife | 小组内部留存,作为之后自己聆听时的"结构地图" |
+| Target Audience | Members of the company's classical-music enthusiasts' group: they enjoy classical music, most have not studied music theory, and they have heard or heard of Gould's recordings |
+| Communication Intent | Guided listening: first let a zero-theory audience understand the whole piece's structure (Aria framing it at start and end, 30 variations, a canon every third variation, the canons' intervals rising step by step, the underlying bass line), then compare Gould's 1955 and 1981 recordings, and finally offer a method for listening with the map in hand |
+| Desired Audience Outcome | After listening, they can state the "Aria + 30 variations + Aria" framework, locate the canons and know their intervals rise all the way up, understand that all variations share the same bass line, and can name the main differences between Gould's two versions |
+| Core Message / Ask / Action | The Goldberg Variations are a symmetrical building with the bass line as its foundation and the canons as its pillars; once you understand this structural map, you can hear both its order and its freedom |
+| Delivery Context | A live sharing by a speaker (interest-group activity, about 30–40 minutes, with excerpts played in between); secondarily circulated within the group after the meeting |
+| Artifact Afterlife | Kept within the group as a "structural map" for later listening |
 | Reading Mode | balanced |
-| Content Strategy | balanced(用户未指定;以导赏叙事重组调研事实,不增加来源之外的事实) |
-| Design Style | 「铜版纸上的建筑」— mode custom(instructional 为基底、narrative 收束古尔德段落)+ visual style custom(editorial + ink-notes);奶油纸底、墨色线条、暗红批注,五线谱线与拱形为贯穿母题 |
+| Content Strategy | balanced (user did not specify; research facts re-organized around the guided-listening narrative, adding no facts beyond the sources) |
+| Design Style | "Architecture on Copperplate Paper" — mode custom (instructional as the base, narrative to close the Gould section) + visual style custom (editorial + ink-notes); cream paper ground, ink lines, dark-red annotations, with staff lines and arches as the recurring motif |
 | AI Image Acquisition Path | auto |
 | Generation Mode | continuous |
 | Spec Refinement | disabled |
-| Speaker Notes | enabled — final Stage-2 proactive policy(委托决定,默认开启) |
-| Custom Animations | enabled — final Stage-2 proactive policy(委托决定:结构图逐页展开需要 Morph 与分步进场) |
+| Speaker Notes | enabled — final Stage-2 proactive policy (delegated decision, on by default) |
+| Custom Animations | enabled — final Stage-2 proactive policy (delegated decision: the structural map unfolding page by page requires Morph and step-by-step entrances) |
 | Narration Audio | disabled — workflow default |
 | Created Date | 2026-09-23 |
-| Delegated Confirmation | 用户原话"所有确认都交给你决定,不用问我":Stage 1 与 Stage 2 均由 Strategist 代为决定,未启动确认页、无 UI 回执;决定与理由见下方 §III Delegated decisions |
+| Delegated Confirmation | User's exact words: "all confirmations are left to you, don't ask me": both Stage 1 and Stage 2 are decided by the Strategist on the user's behalf, with no confirmation page launched and no UI receipt; decisions and reasoning are in §III Delegated decisions below |
 
 ## II. Canvas Specification
 
@@ -34,8 +34,8 @@
 | Format | PPT 16:9 |
 | Dimensions | 1280 × 720 |
 | viewBox | `0 0 1280 720` |
-| Margins | 左右 60 px,上 48 px,下 40 px |
-| Content Area | x 60–1220,y 48–680 |
+| Margins | Left and right 60 px, top 48 px, bottom 40 px |
+| Content Area | x 60–1220, y 48–680 |
 
 ## III. Visual Theme
 
@@ -43,45 +43,45 @@
 
 - **Mode**: custom
 - **Mode References**: instructional, narrative
-- **Mode Behavior**: 以 instructional 为主轴——先总图、再逐层拆解(分组 → 卡农阶梯 → 放大一级 → 低音地基 → 转折与小调 → 结尾回归),每页只教一件事,标题直接说这页教什么;古尔德两版与收束两页借 narrative 的"同一作品、两次人生"对照与回到起点的回环收尾。
+- **Mode Behavior**: instructional as the main axis — first the overview map, then layer-by-layer breakdown (groups → canon staircase → zoom in one level → bass foundation → turning point and minor key → ending returns), teaching only one thing per page, with the title saying directly what this page teaches; the two Gould-version pages and the two closing pages borrow narrative's "same work, two lives" contrast and the loop back to the starting point.
 - **Visual style**: custom
 - **Visual Style References**: editorial, ink-notes
-- **Visual Style Behavior**: 奶油色纸面上的墨色线条系统:editorial 负责衬线标题与无衬线正文的对位、细规则线、页边批注与出处小字;ink-notes 负责以线条而非卡片承载结构——五根平行谱线作为贯穿母题,拱形、阶梯、括号、连线用墨线勾勒,节点以小圆点/小音符头标记;暗红只用于"卡农"与当页唯一重点,灰蓝只用于小调;几乎不用阴影与卡片网格,留白由谱线与拱形组织。
-- **Theme**: 乐谱即建筑——咏叹调是两端的柱脚,30 个变奏是拱身,每三首一根卡农"梁柱",低音线是地基
-- **Tone**: 安静、精确、带一点手稿温度的导赏语气
+- **Visual Style Behavior**: An ink-line system on cream paper: editorial handles the counterpoint of serif titles and sans-serif body, fine rule lines, page-edge annotations and small source notes; ink-notes handles structure carried by lines rather than cards — five parallel staff lines as the recurring motif, with arches, staircases, brackets and connectors outlined in ink, and nodes marked by small dots/noteheads; dark red is used only for "canon" and the page's single emphasis, gray-blue only for minor keys; almost no shadows or card grids, with whitespace organized by staff lines and arches.
+- **Theme**: The score as architecture — the Aria is the two plinth ends, the 30 variations the arch body, a canon "pillar" every third variation, the bass line the foundation
+- **Tone**: Quiet, precise, guided-listening voice with a touch of manuscript warmth
 
 ### Color Scheme
 
 | Role | HEX | Purpose |
 | --- | --- | --- |
-| Background | #F4EFE4 | 奶油纸面主底 |
-| Secondary background | #E9E1D0 | 纸面深一阶:批注带、表格表头、分区底 |
-| Primary | #1F2A36 | 墨色:标题、谱线、结构线、咏叹调节点 |
-| Accent | #9E2A2B | 暗红批注色:卡农节点与当页唯一重点 |
-| Secondary accent | #A88452 | 旧铜金:次级强调、年份、Quodlibet 标记 |
-| Body text | #2B2621 | 正文 |
-| Secondary text | #6E655A | 注释、出处、页码 |
-| Divider | #CBBFA8 | 细规则线、谱线浅色版 |
-| Minor key | #4F6A80 | 灰蓝:仅标记三首 g 小调变奏 |
+| Background | #F4EFE4 | Cream paper base |
+| Secondary background | #E9E1D0 | One step deeper paper: annotation bands, table headers, section grounds |
+| Primary | #1F2A36 | Ink: titles, staff lines, structural lines, Aria nodes |
+| Accent | #9E2A2B | Dark-red annotation ink: canon nodes and the page's single emphasis |
+| Secondary accent | #A88452 | Old copper gold: secondary emphasis, years, Quodlibet marks |
+| Body text | #2B2621 | Body |
+| Secondary text | #6E655A | Annotations, sources, page numbers |
+| Divider | #CBBFA8 | Fine rule lines, light staff-line variant |
+| Minor key | #4F6A80 | Gray-blue: marks the three G-minor variations only |
 
 ### AI Image Strategy
 
 - **Image Rendering**: custom
-- **Visual**: 18 世纪铜版雕刻/蚀刻插画线条,细密平行排线与交叉排线塑形,墨线印在奶油纸上,极少量暗红
-- **Mood**: 安静庄重而精确,像 1741 年铜版印刷乐谱扉页旁的插画
+- **Visual**: 18th-century copperplate engraving / etching line work, with fine parallel and cross-hatching shaping every form, ink lines printed on cream paper, and only a trace of dark red
+- **Mood**: Quiet, solemn and exact — like an illustration beside an engraved music title page from 1741
 - **Image Rendering Behavior**: Copperplate engraving and etching aesthetic: fine parallel hatching and cross-hatching build every form, uniform dark-ink line weight with tapered stroke ends, no gradients, no photographic texture, no color fills except the warm cream paper and at most one tiny muted red touch; depth comes only from hatch density; calm, exact, archival mood like an illustration beside an 18th-century engraved music title page.
 
 ### Delegated decisions
 
-- **Stage 1**: 语言 zh-CN(用户中文);画布 ppt169(用户指定 16:9);沟通契约 6 项按上表由用户原话推出;`content_divergence` 留空=balanced;选择 free_design(用户未提模板且明确"别做成普通的商务模板")。
-- **Stage 2 三方向**:① 「铜版纸上的建筑」(本方案,selected=0);② 「深夜录音室」:深炭灰底、琥珀色光、键盘节奏条,showcase+narrative,微软雅黑粗体+Segoe UI 同族对位,AI 图为摄影式明暗;③ 「声音蓝图」:深蓝图纸、白色线稿与尺寸线,blueprint 风格,黑体+Consolas。选①的理由:题目本身是"对称的建筑",而作品 1741 年以铜版印刷出版,纸面+墨线+谱线能同时给出"音乐感"与"建筑感";浅底对零乐理读者的结构图最易读;②偏情绪、不利于讲清结构,③偏工程感、音乐温度不足。
-- **阅读模式** balanced:主讲为主但会后传阅;讲解细节由备注承担。**页数** 12(用户"12 页左右")。
-- **字体**:标题 SimSun + Cambria(衬线,呼应乐谱印刷;Cambria 为衬线数字且为等高数字,适合 1741/32/30),正文 Microsoft YaHei + Segoe UI(投影可读);对比型搭配。
-- **字号**:正文 22(balanced 带 22–25 的低端,因结构图页标注多),标题 38,副标题 28,导语 26,注释 16,脚注 14,展示数字 88,封面标题 60。
-- **数字写法**:阿拉伯数字 + 中文量词("第 16 变奏""30 个变奏");年份用阿拉伯数字;音程用中文"同度/二度/…/九度";曲名首次出现附原文。
-- **图片来源**:web(巴赫肖像、1741 初版扉页,只接受公共领域/开放许可,记 `image_sources.json`)+ ai(≤2 张:封面拱形铜版画、录音室空椅);古尔德本人照片无清楚开放许可,不放;五线谱/音符/结构图全部原生形状绘制。
-- **图标**:tabler-outline,stroke 1.5(细线与墨线气质一致),只作小提示。
-- **两次录音时长**:调研未找到官方或权威来源(仅维基百科转引数字 F041),按任务要求不写入页面、不做时长图表;对比页用原生表格承载可查证的事实。
+- **Stage 1**: Language zh-CN (the user writes in Chinese); canvas ppt169 (the user specified 16:9); the six communication-contract items are derived above from the user's own words; `content_divergence` left empty = balanced; free_design chosen (the user named no template and explicitly said "don't make it an ordinary business template").
+- **Stage 2, three directions**: ① "Architecture on Copperplate Paper" (this option, selected=0); ② "Late-Night Recording Studio": deep charcoal ground, amber light, keyboard rhythm bars, showcase + narrative, Microsoft YaHei bold + Segoe UI for a same-family pairing, photographic light-and-shadow AI imagery; ③ "Sound Blueprint": deep-blue drawing paper, white line art and dimension lines, blueprint style, Heiti + Consolas. Why ①: the subject itself is "a symmetrical building", and the work was first published as a copperplate engraving in 1741, so paper + ink lines + staff lines deliver both the "musical" and the "architectural" feel; the light ground is the most readable backdrop for structural diagrams aimed at readers with zero music theory; ② is too emotional and poor at making structure clear, ③ is too engineering-flavored with too little musical warmth.
+- **Reading mode** balanced: primarily presented live but passed around afterwards; detailed explanation lives in the speaker notes. **Page count** 12 (the user's "about 12 pages").
+- **Fonts**: titles SimSun + Cambria (serif, echoing music engraving; Cambria has serif figures with lining numerals, well suited to 1741/32/30), body Microsoft YaHei + Segoe UI (readable when projected); a contrast pairing.
+- **Font sizes**: body 22 (the low end of balanced's 22–25, since structural pages carry many labels), title 38, subtitle 28, lead 26, annotation 16, footnote 14, display figures 88, cover title 60.
+- **Number conventions**: Arabic numerals + Chinese measure words ("Variation 16", "30 variations"); years in Arabic numerals; intervals in Chinese ("unison / second / … / ninth"); work titles carry their original title the first time they appear.
+- **Image sources**: web (Bach portrait, 1741 first-edition title page — public domain / open license only, recorded in `image_sources.json`) + ai (≤2 images: the cover arch engraving and the empty studio chair); no photo of Gould himself, since there is no clearly open license; staves, notes and structural diagrams are all drawn as native shapes.
+- **Icons**: tabler-outline, stroke 1.5 (fine lines matching the ink character), used only as small hints.
+- **Lengths of the two recordings**: research found no official or authoritative source (only Wikipedia citing the figure F041), so per the task requirement these are not shown on any page and no duration chart is made; the comparison page carries the verifiable facts in a native table.
 
 ## IV. Typography System
 
@@ -89,14 +89,14 @@
 
 | Role | Character (Reference) | Primary | English if non-English | Fallback tail |
 | --- | --- | --- | --- | --- |
-| Title | 印刷衬线,庄重 | SimSun | Cambria | serif |
-| Body | 清晰无衬线 | Microsoft YaHei | Segoe UI | sans-serif |
-| Display | 衬线等高数字 | SimSun | Cambria | serif |
+| Title | Printed serif, formal | SimSun | Cambria | serif |
+| Body | Clear sans-serif | Microsoft YaHei | Segoe UI | sans-serif |
+| Display | Serif lining numerals | SimSun | Cambria | serif |
 
 - **Title stack**: SimSun, Cambria, serif
 - **Body stack**: Microsoft YaHei, Segoe UI, sans-serif
 - **Display stack**: SimSun, Cambria, serif
-- **Role rationale**: display 角色用于封面与结构页的大号数字(32、30、1741、九度阶梯编号),与标题同族以保持印刷感。
+- **Role rationale**: the display role is used for the large figures on the cover and structural pages (32, 30, 1741, the interval-stair numbering), sharing the title family to keep the printed feel.
 
 ### Font Size Hierarchy
 
@@ -115,11 +115,11 @@
 
 ### Deck-wide Direction
 
-- **Hierarchy direction**: 标题(左上,衬线)→ 页面主图(结构线/谱线)→ 批注与出处;结构页让图占主导,文字作为页边批注
-- **Composition tendency**: 以一条贯穿页面的"谱线/地平线"或拱形组织区域,而不是卡片网格;对比页用左右对页;封面与收尾使用大留白
-- **Cross-page continuity**: 五根平行细谱线母题在每页以不同比例出现(封面为背景、结构页为基线、低音页为真实五线谱);32 个节点的拱形在 P03 建立,P04/P05/P06 由它变形而来
-- **Spacing posture**: 结构页 dense 但开阔,解释页 breathing
-- **Spacing anchors**: 页边距 60 px;块间距 28 px;栏间距 40 px;圆角 4 px;正文行距 1.55
+- **Hierarchy direction**: title (top left, serif) → page's main figure (structural lines / staff lines) → annotations and sources; structural pages let the figure lead, with text as marginal annotation
+- **Composition tendency**: organize areas around a single "staff line / horizon" running across the page, or around an arch, rather than a card grid; comparison pages use facing left/right panels; cover and closing pages use generous whitespace
+- **Cross-page continuity**: the five parallel fine staff lines motif recurs on every page at a different scale (background on the cover, baseline on structural pages, a real five-line staff on the bass-line page); the 32-node arch established on P03 is transformed on P04/P05/P06
+- **Spacing posture**: structural pages dense but open; explanation pages breathing
+- **Spacing anchors**: page margin 60 px; block gap 28 px; column gutter 40 px; corner radius 4 px; body line height 1.55
 
 ## VI. Icon Usage Specification
 
@@ -128,41 +128,41 @@
 
 | Icon Path | Suitable Scenarios |
 | --- | --- |
-| icons/tabler-outline/headphones.svg | 聆听任务、听什么 |
-| icons/tabler-outline/ear.svg | 听辨提示 |
-| icons/tabler-outline/vinyl.svg | 唱片、录音版本 |
-| icons/tabler-outline/piano.svg | 键盘乐器 |
-| icons/tabler-outline/repeat.svg | 反复、回到开头 |
-| icons/tabler-outline/moon.svg | 失眠轶事、夜 |
-| icons/tabler-outline/feather.svg | 书写、手稿 |
-| icons/tabler-outline/calendar.svg | 日期、年份 |
-| icons/tabler-outline/microphone.svg | 录音 |
-| icons/tabler-outline/stairs-up.svg | 音程递升 |
-| icons/tabler-outline/building-arch.svg | 建筑隐喻 |
-| icons/tabler-outline/quote.svg | 引语 |
-| icons/tabler-outline/clock.svg | 速度、时间 |
-| icons/tabler-outline/music.svg | 旋律、民歌 |
+| icons/tabler-outline/headphones.svg | Listening task, what to listen for |
+| icons/tabler-outline/ear.svg | Listening cue |
+| icons/tabler-outline/vinyl.svg | Record, recording version |
+| icons/tabler-outline/piano.svg | Keyboard instrument |
+| icons/tabler-outline/repeat.svg | Repeat, back to the start |
+| icons/tabler-outline/moon.svg | Insomnia anecdote, night |
+| icons/tabler-outline/feather.svg | Writing, manuscript |
+| icons/tabler-outline/calendar.svg | Date, year |
+| icons/tabler-outline/microphone.svg | Recording |
+| icons/tabler-outline/stairs-up.svg | Rising intervals |
+| icons/tabler-outline/building-arch.svg | Architectural metaphor |
+| icons/tabler-outline/quote.svg | Quotation |
+| icons/tabler-outline/clock.svg | Tempo, time |
+| icons/tabler-outline/music.svg | Melody, folk song |
 
 ## VII. Visualization Reference List
 
 | Page | Family | Template | Usage |
 | --- | --- | --- | --- |
-| P10 | table | comparison_matrix | 以相同维度对照古尔德 1955 与 1981 两次录音的可查证事实 |
+| P10 | table | comparison_matrix | Compare the verifiable facts of Gould's 1955 and 1981 recordings along the same dimensions |
 
 ## VIII. Image Resource List
 
 | Filename | Dimensions | Ratio | Purpose | Type | Image pattern | Crop Policy | Acquire Via | Status | Reference | text_policy | page_role |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| cover_arch.jpg | 2752×1536 | 16:9 | P01 封面主视觉 | Illustration | 全幅画面作底,左侧留出安静区放原生标题 | adaptive | ai | Generated | 一座由细墨线雕刻出的古典石拱廊从右向左延伸,拱券的横梁上隐约排着五根平行的谱线,像一段被建成建筑的乐谱;右侧拱廊细节最密,左侧约 45% 画面是空白奶油纸,供标题 | none | hero_page |
-| studio_chair.jpg | 848×1264 | 2:3 | P10 录音对比页侧栏氛围图 | Illustration | 竖长侧栏,与表格并置,为"两次录音、同一间录音室"提供场景 | adaptive | ai | Generated | 空旷的老式录音室里,一架三角钢琴前放着一把很矮的旧木折叠椅,远处是高大的墙面与一支立式话筒;无人物;竖构图,钢琴与椅子位于下半部 | none | local |
-| bach_portrait.jpg | 2616×3438 | 约 3:4 | P02 巴赫真身肖像 | Photo | 左侧竖向肖像框,配出处小字 | adaptive | web | Sourced | Elias Gottlob Haussmann 所绘巴赫油画肖像(1746/1748 版本),手持乐谱,半身,公共领域图像 | none | local |
-| title_page_1741.jpg | 2494×3754 | 约 2:3 | P02 1741 年初版扉页 | Photo | 与肖像并置的扉页小图,完整显示 | no-crop | web | Sourced | 巴赫《键盘练习曲》第四卷(哥德堡变奏曲)1741 年初版印本扉页,文字"Clavier Ubung … ARIA mit verschiedenen Veraenderungen"清晰可辨,公共领域 | none | local |
+| cover_arch.jpg | 2752×1536 | 16:9 | P01 cover key visual | Illustration | Full-bleed background, leaving a quiet zone on the left for the native title | adaptive | ai | Generated | A classical stone arcade carved in fine ink lines extends from right to left, five parallel staff lines faintly running along the architraves like a score turned into architecture; densest arcade detail on the right, with about 45% of the left side left as blank cream paper for the title | none | hero_page |
+| studio_chair.jpg | 848×1264 | 2:3 | P10 recording-comparison page side-column mood image | Illustration | Tall side column placed beside the table, setting the scene for "two recordings, one studio" | adaptive | ai | Generated | An empty vintage recording studio with a very low old wooden folding chair before a grand piano, tall walls and a stand microphone in the distance; no people; vertical composition with the piano and chair in the lower half | none | local |
+| bach_portrait.jpg | 2616×3438 | approx. 3:4 | P02 portrait of Bach himself | Photo | Portrait frame in a vertical column on the left, with a small source note | adaptive | web | Sourced | Oil portrait of Bach painted by Elias Gottlob Haussmann (1746/1748 version), holding a score, half-length, public-domain image | none | local |
+| title_page_1741.jpg | 2494×3754 | approx. 2:3 | P02 title page of the 1741 first edition | Photo | Small title-page image beside the portrait, shown in full | no-crop | web | Sourced | Title page of the 1741 first-edition print of Bach's Clavier-Übung IV (the Goldberg Variations), with the text "Clavier Ubung … ARIA mit verschiedenen Veraenderungen" clearly legible, public domain | none | local |
 
 ## X. Speaker Notes Requirements
 
 - **Generation**: enabled
 - **Filename**: match each SVG filename under `notes/`
-- **Content**: 以口语讲解承担乐理解释:术语(卡农、音程、倒影、集腔曲、低音线)首次出现时用生活类比解释;引用事实时自然说出出处;"相传"类内容明确说是轶事;不朗读页码与装饰
-- **Total duration**: 约 30–35 分钟(不含播放片段)
-- **Notes style**: conversational,耐心导赏
-- **Presentation purpose**: 导赏——看懂结构、对比两版、带着地图去听
+- **Content**: Spoken narration carries the music-theory explanation: each term (canon, interval, inversion, Quodlibet, bass line) is explained with an everyday analogy the first time it appears; sources are named naturally when citing facts; "legend has it" material is explicitly labelled as anecdote; page numbers and decoration are not read aloud
+- **Total duration**: about 30–35 minutes (excluding playback excerpts)
+- **Notes style**: conversational, patient guided listening
+- **Presentation purpose**: Guided listening — understand the structure, compare the two versions, and go listen with the map in hand

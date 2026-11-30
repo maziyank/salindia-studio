@@ -6,9 +6,9 @@
 
 ## communication
 - primary_language: zh-CN
-- audience: 建筑/设计爱好者、设计行业从业者、文化媒体读者
-- objective: 带读者按八站走完 2026 年集中揭幕的八座普利兹克大师新作，每站交出建筑师、作品、地点与一条核心理念，最后归纳出耐心、扎根、突破三种坚守
-- core_message: 2026 年八位普利兹克大师的新作不是网红建筑，而是岁月沉淀的匠心深耕
+- audience: Architecture/design enthusiasts, design-industry professionals, and readers of cultural media
+- objective: Take readers through eight stops covering the eight new works by Pritzker-winning masters unveiled in 2026, with the architect, the work, the location, and one core idea at each stop, and finally distill three kinds of commitment: patience, rootedness, and breakthrough
+- core_message: The 2026 new works by eight Pritzker masters are not viral buildings but deep cultivation of craftsmanship refined over time
 - consumption_mode: balanced
 
 ## colors

@@ -6,9 +6,9 @@
 
 ## communication
 - primary_language: zh-CN
-- audience: 音乐节观众（18-35）、品牌赞助方与媒体
-- objective: 按 WHAT / WHO / WHERE / VIBES 四章交出音乐节的理念、阵容、场地、日程与票务，让读者看完就知道哪天去、看谁、怎么买票
-- core_message: 当全世界都在变热，SUGAR RUSH 决定让这个夏天变甜
+- audience: Music festival attendees (18-35), brand sponsors, and media
+- objective: Across the four chapters WHAT / WHO / WHERE / VIBES, deliver the festival's concept, lineup, venue, schedule, and ticketing, so readers know immediately which day to go, whom to see, and how to buy tickets
+- core_message: While the whole world is heating up, SUGAR RUSH decides to make this summer sweet
 - consumption_mode: reading
 
 ## colors
