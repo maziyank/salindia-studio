@@ -27,7 +27,6 @@
     state.spec = readSpec();
     state.prompt = composePrompt($("prompt").value.trim(), state.spec);
     state.route = $("route").value;
-    state.provider = $("provider").value;
     cancelRunningOutline();
     closeStreams();
     await submitOutline();

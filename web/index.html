@@ -57,9 +57,12 @@
     <button type="button" class="btn-ghost mcp-trigger" id="historyOpen" hidden>History</button>
     <button type="button" class="btn-ghost mcp-trigger" id="usersOpen" hidden>Users</button>
     <button type="button" class="btn-ghost mcp-trigger" id="mcpOpen" hidden>MCP</button>
-    <div class="status-pill" id="svc">
-      <span class="dot" id="svcDot"></span>
-      <span id="svcText">Checking service…</span>
+    <div class="provider-menu" id="providerMenu">
+      <button type="button" class="status-pill" id="svc" aria-haspopup="listbox" aria-expanded="false" aria-controls="providerList" title="Choose LLM provider">
+        <span class="dot" id="svcDot"></span>
+        <span id="svcText">Checking service…</span>
+        <span class="caret" aria-hidden="true">▾</span>
+      </button>
     </div>
     <div class="user-chip" id="userChip" hidden>
       <span class="uname" id="userName"></span>
@@ -151,22 +154,14 @@
         <ul class="files" id="fileList"></ul>
       </div>
 
-      <div class="field row2">
-        <div>
-          <label class="lbl" for="route">Route</label>
-          <select id="route">
-            <option value="create">create — new deck</option>
-            <option value="edit">edit — modify a deck</option>
-            <option value="template">template — from a template</option>
-            <option value="postprocess">postprocess</option>
-          </select>
-        </div>
-        <div>
-          <label class="lbl" for="provider">LLM provider</label>
-          <select id="provider">
-            <option value="">default</option>
-          </select>
-        </div>
+      <div class="field">
+        <label class="lbl" for="route">Route</label>
+        <select id="route">
+          <option value="create">create — new deck</option>
+          <option value="edit">edit — modify a deck</option>
+          <option value="template">template — from a template</option>
+          <option value="postprocess">postprocess</option>
+        </select>
       </div>
 
       <div class="wizard-actions">
@@ -795,6 +790,8 @@
 
   <div class="user-list" id="userList"><div class="empty">Loading…</div></div>
 </dialog>
+
+<ul class="provider-list" id="providerList" role="listbox" aria-label="LLM provider" hidden></ul>
 
 <div class="toast" id="toast"></div>
 

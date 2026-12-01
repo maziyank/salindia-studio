@@ -62,7 +62,6 @@
     state.spec = readSpec();
     state.prompt = composePrompt(basePrompt, state.spec);
     state.route = $("route").value;
-    state.provider = $("provider").value;
     await submitOutline();
   });
 
@@ -108,7 +107,6 @@
     state.spec = readSpec();
     state.prompt = composePrompt(basePrompt, state.spec);
     state.route = $("route").value;
-    state.provider = $("provider").value;
     state.outline = null;
     state.outlineReady = false;
     // Stop any outline job that may still be running before starting a build.

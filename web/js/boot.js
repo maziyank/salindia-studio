@@ -12,6 +12,20 @@
   });
   window.addEventListener("popstate", route);
 
+  // -------- provider dropdown --------
+  $("svc").addEventListener("click", (e) => {
+    e.stopPropagation();
+    toggleProviderMenu();
+  });
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest("#providerMenu") && !e.target.closest("#providerList")) {
+      closeProviderMenu();
+    }
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeProviderMenu();
+  });
+
   // init
   loadHealth();
   (async () => {

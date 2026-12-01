@@ -14,6 +14,9 @@
     tokens: { input: 0, output: 0 },
     done: false,
     providersLoaded: false,
+    providerOptions: [],
+    defaultProvider: "",
+    serviceReady: false,
     step: 1,
     phase: "idle",          // "idle" | "outline" | "build"
     outline: null,          // { title, narrative, parts: [], slides: [{ title, audience_move,

@@ -85,14 +85,55 @@ header {
   border: 1.5px solid var(--rule);
   border-radius: 999px;
   background: var(--card);
+  color: var(--ink);
+  font-family: inherit;
   font-size: .74rem;
   font-weight: 600;
   letter-spacing: .02em;
+  cursor: pointer;
+  transition: background .15s;
 }
+.status-pill:hover { background: var(--paper-2); }
+.status-pill .caret { font-size: .58rem; color: var(--muted); }
 .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
 .dot.ok { background: var(--okc); box-shadow: 0 0 0 0 rgba(63,107,44,.5); animation: pulse 2.4s infinite; }
 .dot.warn { background: var(--clay); }
 .dot.off { background: var(--errc); }
+
+/* ---------- Provider dropdown ---------- */
+/* Detached from the header (which uses backdrop-filter) so the menu cannot be
+   clipped or mis-painted. JS sets top/left from the trigger button's rect. */
+.provider-list {
+  position: fixed;
+  top: 0;
+  left: 0;
+  min-width: 220px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: var(--card);
+  border: 1.5px solid var(--rule);
+  border-radius: 4px;
+  box-shadow: var(--shadow-sm);
+  z-index: 60;
+}
+.provider-list[hidden] { display: none; }
+.provider-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: 3px;
+  font-size: .78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.provider-option:hover { background: var(--paper-2); }
+.provider-option[aria-selected="true"] { color: var(--clay); }
+.provider-option[aria-selected="true"]::after { content: "✓"; }
+.provider-option.is-disabled { opacity: .45; cursor: not-allowed; }
+.provider-option.is-disabled:hover { background: none; }
 @keyframes pulse {
   0% { box-shadow: 0 0 0 0 rgba(63,107,44,.45); }
   70% { box-shadow: 0 0 0 7px rgba(63,107,44,0); }
