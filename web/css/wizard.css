@@ -1,0 +1,145 @@
+/* wizard.css — Wizard shell, stepper, outline editor */
+/* ---------- Wizard ---------- */
+.wrap.wizard { grid-template-columns: minmax(0, 1fr); max-width: 980px; }
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  animation: rise .6s cubic-bezier(.2,.7,.2,1) both;
+}
+.step-pill {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 11px 15px;
+  border: 2px solid var(--rule);
+  border-radius: 4px;
+  background: var(--card);
+  color: var(--ink);
+  cursor: pointer;
+  font-family: inherit;
+  text-align: left;
+  box-shadow: var(--shadow-sm);
+  transition: transform .12s ease, background .15s ease, box-shadow .12s ease;
+}
+.step-pill:hover:not(:disabled) { transform: translate(-1px,-1px); }
+.step-pill .sp-num {
+  font-family: "JetBrains Mono", monospace;
+  font-size: .82rem;
+  width: 27px; height: 27px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  border: 1.5px solid var(--rule);
+  background: var(--paper);
+  flex: none;
+}
+.step-pill .sp-body { display: flex; flex-direction: column; line-height: 1.18; }
+.step-pill .sp-title { font-weight: 700; font-size: .9rem; }
+.step-pill .sp-sub { font-size: .68rem; color: var(--muted); letter-spacing: .02em; }
+.step-pill.active { background: var(--ink); color: var(--paper); box-shadow: var(--shadow); }
+.step-pill.active .sp-sub { color: rgba(239,231,214,.72); }
+.step-pill.active .sp-num { background: var(--clay); border-color: var(--clay); color: #fff; }
+.step-pill.done .sp-num { background: var(--okc); border-color: var(--okc); color: #fff; }
+.step-pill:disabled { opacity: .5; cursor: not-allowed; box-shadow: none; }
+.sp-arrow { color: var(--muted); flex: none; }
+@media (max-width: 680px) {
+  .sp-arrow { display: none; }
+  .step-pill { flex: 1 1 100%; }
+}
+
+.step-panel[hidden] { display: none; }
+
+.wizard-note { margin-top: 12px; font-size: .78rem; color: var(--muted); }
+
+.wizard-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1.5px dashed var(--rule);
+}
+.wizard-actions .spacer { flex: 1; }
+/* In the action bar the primary button sits beside ghost buttons; drop its
+   full-width margin and force a matching height so the row lines up. */
+.wizard-actions .btn-generate { width: auto; margin-top: 0; }
+.wizard-actions .btn-generate,
+.wizard-actions .btn-ghost {
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+/* ---------- Outline editor ---------- */
+.outline-status {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 14px;
+  border: 1.5px solid var(--rule);
+  border-radius: 3px;
+  background: var(--paper);
+  font-size: .86rem;
+  margin-bottom: 18px;
+}
+.outline-status .spin {
+  width: 13px; height: 13px; border-radius: 50%; flex: none;
+  border: 2px solid rgba(20,17,13,.22); border-top-color: var(--ink);
+  animation: spin .7s linear infinite;
+}
+.outline-status.err { border-color: var(--errc); color: var(--errc); }
+.outline-status.ok { border-color: var(--okc); }
+
+#outlineTitle { font-family: "Fraunces", serif; font-size: 1.15rem; font-weight: 600; }
+
+.outline-slides { display: flex; flex-direction: column; gap: 12px; margin-top: 8px; }
+.oslide {
+  border: 1.5px solid var(--rule);
+  border-radius: 3px;
+  background: var(--paper);
+  padding: 13px 14px 14px;
+}
+.oslide-head { display: flex; align-items: center; gap: 9px; margin-bottom: 10px; }
+.oslide-num {
+  font-family: "JetBrains Mono", monospace; font-size: .7rem; font-weight: 500;
+  color: var(--paper); background: var(--cobalt);
+  padding: 3px 8px; border-radius: 3px; flex: none;
+}
+.oslide-title { flex: 1; min-width: 0; font-weight: 600; font-size: .95rem; padding: 8px 10px; background: var(--card); }
+.oslide-tools { display: flex; gap: 5px; flex: none; }
+.oslide-tools button {
+  width: 29px; height: 29px; border: 1.5px solid var(--rule);
+  background: var(--card); border-radius: 3px; cursor: pointer; font-size: .82rem; line-height: 1;
+}
+.oslide-tools button:hover:not(:disabled) { background: var(--paper-2); }
+.oslide-tools button:disabled { opacity: .3; cursor: not-allowed; }
+.oslide .mini {
+  display: block; font-size: .64rem; font-weight: 700; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--muted); margin: 0 0 5px;
+}
+.oslide textarea { font-family: inherit; font-size: .88rem; line-height: 1.55; resize: vertical; min-height: 66px; background: var(--card); }
+.oslide .subhead {
+  display: block; font-size: .64rem; font-weight: 700; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--muted); margin: 11px 0 5px;
+}
+.oslide-intent {
+  margin-top: 10px; border-top: 1px dashed var(--rule); padding-top: 8px;
+}
+.oslide-intent > summary {
+  cursor: pointer; list-style: none; user-select: none;
+  font-size: .64rem; font-weight: 700; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--cobalt);
+}
+.oslide-intent > summary::-webkit-details-marker { display: none; }
+.oslide-intent > summary::before {
+  content: "▸"; display: inline-block; width: 12px; transition: transform .15s ease;
+}
+.oslide-intent[open] > summary::before { transform: rotate(90deg); }
+.oslide-intent[open] > summary { margin-bottom: 8px; }
+.oslide.is-busy { opacity: .55; pointer-events: none; }
+.oslide-tools button.refine { color: var(--cobalt); }
+.oslide-actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }

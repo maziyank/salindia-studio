@@ -14,7 +14,7 @@ services:
       - STORAGE_LOCAL_ROOT=/data
       - PPTMASTER_REPO_DIR=/opt/ppt-master
     volumes:
-      # Persistent job data (uploads + exports + jobs.json)
+      # Persistent job data (uploads + exports + studio.db)
       - pptmaster_data:/data
       # Cached PPT Master repo (avoid re-clone on every restart)
       - pptmaster_repo:/opt/ppt-master

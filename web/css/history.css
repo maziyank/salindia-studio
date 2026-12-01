@@ -1,0 +1,77 @@
+/* history.css — Jobs history page, job detail */
+/* ---------- Jobs history page ---------- */
+.wrap[hidden] { display: none; }
+.hist-meta { font-size: .78rem; color: var(--muted); margin-bottom: 14px; }
+.hist { display: flex; flex-direction: column; gap: 10px; }
+.hist .empty {
+  color: var(--muted); font-size: .85rem; font-style: italic;
+  border: 1.5px dashed #cdbfa3; border-radius: 4px; padding: 28px; text-align: center;
+}
+.hist-row {
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  background: var(--paper); border: 1.5px solid #cdbfa3; border-radius: 4px;
+  padding: 12px 14px; transition: border-color .15s, background .15s;
+}
+.hist-row:hover { border-color: var(--clay); background: #fbf6ea; }
+.hist-main { flex: 1 1 300px; min-width: 0; }
+.hist-title {
+  font-weight: 600; font-size: .9rem;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.hist-sub {
+  font-family: "JetBrains Mono", monospace; font-size: .68rem; color: var(--muted);
+  margin-top: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.hist-actions { display: flex; align-items: center; gap: 8px; flex: none; }
+.hist-actions button, .hist-actions a {
+  font-family: inherit; font-size: .76rem; font-weight: 600;
+  color: var(--ink); background: var(--paper-2);
+  border: 1.5px solid var(--rule); border-radius: 3px;
+  padding: 5px 11px; cursor: pointer; text-decoration: none;
+  transition: background .15s, transform .1s;
+}
+.hist-actions button:hover:not(:disabled), .hist-actions a:hover { background: var(--card); }
+.hist-actions button:active, .hist-actions a:active { transform: translate(1px,1px); }
+.hist-actions button:disabled { opacity: .4; cursor: not-allowed; }
+.hist-actions a.dl { color: var(--okc); border-color: var(--okc); }
+.hist-refresh { margin-left: auto; }
+#historyOpen::before { background: var(--clay); }
+.placeholder {
+  color: var(--muted); font-size: .85rem; font-style: italic;
+  border: 1.5px dashed #cdbfa3; border-radius: 4px; padding: 28px; text-align: center;
+}
+.pager { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 18px; flex-wrap: wrap; }
+.pager button {
+  font-family: inherit; font-size: .78rem; font-weight: 600;
+  color: var(--ink); background: var(--paper);
+  border: 1.5px solid var(--rule); border-radius: 3px;
+  padding: 6px 13px; cursor: pointer; transition: background .15s, transform .1s;
+}
+.pager button:hover:not(:disabled) { background: var(--paper-2); }
+.pager button:active:not(:disabled) { transform: translate(1px,1px); }
+.pager button:disabled { opacity: .4; cursor: not-allowed; }
+.pager button.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.pager .pg-info { font-family: "JetBrains Mono", monospace; font-size: .72rem; color: var(--muted); padding: 0 2px; }
+
+/* ---------- Job detail ---------- */
+.job-grid { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 10px 16px; align-items: baseline; }
+.job-grid dt {
+  font-size: .64rem; font-weight: 700; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--muted);
+}
+.job-grid dd { font-size: .86rem; word-break: break-word; }
+.job-sec { margin-top: 22px; }
+.job-sec h3 {
+  font-size: .72rem; font-weight: 700; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--muted); margin-bottom: 10px;
+}
+.job-pre {
+  font-family: "JetBrains Mono", monospace; font-size: .78rem; line-height: 1.6;
+  background: var(--paper); border: 1.5px solid #cdbfa3; border-radius: 4px;
+  padding: 12px 14px; white-space: pre-wrap; word-break: break-word; margin: 0;
+}
+.job-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.job-list li { background: var(--paper); border: 1.5px solid #cdbfa3; border-radius: 4px; padding: 10px 12px; font-size: .82rem; }
+.job-list .sm-num { font-family: "JetBrains Mono", monospace; color: var(--clay-deep); margin-right: 7px; }
+.job-list .sm-sub { color: var(--muted); font-size: .78rem; margin-top: 4px; }
+.job-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }

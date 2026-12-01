@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from functools import lru_cache
+from pathlib import Path
 from typing import List
 
 from pydantic import Field, field_validator
@@ -21,6 +22,14 @@ class Settings(BaseSettings):
     app_port: int = 8000
     app_log_level: str = "info"
     api_keys_raw: str = Field(default="changeme-dev-key", alias="API_KEYS")
+    # Browser login: the first admin is seeded from these on startup when the
+    # user store has no admin yet.
+    admin_username: str = "admin"
+    admin_password: str = "changeme-admin"
+    session_cookie_name: str = "pptm_session"
+    session_ttl_hours: int = 168
+    # Set to true when serving over HTTPS so the session cookie is Secure.
+    session_cookie_secure: bool = False
     allowed_routes_raw: str = Field(
         default="create,edit,template,postprocess", alias="ALLOWED_ROUTES"
     )
@@ -31,6 +40,9 @@ class Settings(BaseSettings):
     # Storage
     storage_backend: str = "local"
     storage_local_root: str = "/data"
+    # SQLite file holding user accounts and job history. Empty = derive from
+    # STORAGE_LOCAL_ROOT (`<root>/studio.db`).
+    database_path: str = ""
     storage_s3_bucket: str = ""
     storage_s3_prefix: str = "pptmaster/"
     storage_s3_region: str = "us-east-1"
@@ -111,6 +123,10 @@ class Settings(BaseSettings):
     @property
     def mcp_allowed_hosts(self) -> List[str]:
         return [h.strip() for h in self.mcp_allowed_hosts_raw.split(",") if h.strip()]
+
+    @property
+    def database_file(self) -> str:
+        return self.database_path or str(Path(self.storage_local_root) / "studio.db")
 
     @field_validator("storage_backend")
     @classmethod

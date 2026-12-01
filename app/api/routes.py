@@ -39,7 +39,7 @@ from pydantic import BaseModel, Field
 
 import httpx
 
-from app.api.auth import require_api_key, require_api_key_sse, require_api_key_ws
+from app.api.auth import AuthIdentity, require_auth, require_auth_sse, require_auth_ws
 from app.config import get_settings
 from app.events import EventBus, EventType, bus
 from app.jobs.manager import JobManager, JobSpec, get_job_manager
@@ -59,7 +59,7 @@ _WEB_INDEX = Path(__file__).resolve().parents[2] / "web" / "index.html"
 
 @router.get("/", include_in_schema=False)
 async def ui_index() -> HTMLResponse:
-    """Serve the single-file web UI."""
+    """Serve the web UI shell (styles/scripts load from /static)."""
     if not _WEB_INDEX.exists():
         raise HTTPException(404, "UI not found")
     return HTMLResponse(_WEB_INDEX.read_text(encoding="utf-8"))
@@ -129,7 +129,7 @@ async def _save_uploads(job_id_prefix: str, files: List[UploadFile]) -> List[str
     return out
 
 
-@router.post("/jobs", tags=["jobs"], dependencies=[Depends(require_api_key)])
+@router.post("/jobs", tags=["jobs"])
 async def create_job(
     request: Request,
     prompt: str = Form(...),
@@ -141,6 +141,7 @@ async def create_job(
     outline_only: bool = Form(False),
     options: Optional[str] = Form(None),
     files: List[UploadFile] = File(default=[]),
+    identity: AuthIdentity = Depends(require_auth),
 ) -> dict:
     """Create a job. Use multipart/form-data when uploading files; the prompt
     is a form field. Uploaded files are stored at `<random>/sources/<name>`
@@ -176,12 +177,13 @@ async def create_job(
     )
     # The manager will mint its own job_id; to keep uploads aligned we pass
     # the pre-staged paths and create the job under our pre-generated id.
-    rec = await mgr.create_job_with_id(job_id, spec)
+    rec = await mgr.create_job_with_id(job_id, spec, user_id=identity.user_id)
     return {"job_id": rec.job_id, "status": rec.status, "sources": sources}
 
 
-@router.post("/jobs/json", tags=["jobs"], dependencies=[Depends(require_api_key)])
-async def create_job_json(req: JobCreateRequest) -> dict:
+@router.post("/jobs/json", tags=["jobs"])
+async def create_job_json(req: JobCreateRequest,
+                          identity: AuthIdentity = Depends(require_auth)) -> dict:
     """JSON-only job creation (no file upload). Use this when sources are
     already in storage and you have their logical paths."""
     mgr = get_job_manager()
@@ -190,7 +192,7 @@ async def create_job_json(req: JobCreateRequest) -> dict:
         provider_override=req.provider_override, webhook_url=req.webhook_url,
         webhook_secret=req.webhook_secret, no_confirm=req.no_confirm,
         outline_only=req.outline_only, options=req.options,
-    ))
+    ), user_id=identity.user_id)
     return {"job_id": rec.job_id, "status": rec.status, "sources": rec.source_files}
 
 
@@ -198,7 +200,7 @@ async def create_job_json(req: JobCreateRequest) -> dict:
 # Outline refinement (AI-assisted; no job is created)
 # ---------------------------------------------------------------------------
 
-@router.post("/outline/refine", tags=["outline"], dependencies=[Depends(require_api_key)])
+@router.post("/outline/refine", tags=["outline"], dependencies=[Depends(require_auth)])
 async def refine_outline_endpoint(req: OutlineRefineRequest) -> dict:
     """Refine an outline - a single slide (action='slide') or the whole deck
     (action='all') - using the LLM. Returns the improved item(s) as JSON."""
@@ -224,21 +226,23 @@ async def refine_outline_endpoint(req: OutlineRefineRequest) -> dict:
 # Job status / list / cancel
 # ---------------------------------------------------------------------------
 
-@router.get("/jobs", tags=["jobs"], dependencies=[Depends(require_api_key)])
-async def list_jobs(limit: int = 100, offset: int = 0) -> dict:
-    """List jobs, newest-first. Supports pagination via `limit`/`offset`;
-    the response includes `total` so clients can compute page counts."""
+@router.get("/jobs", tags=["jobs"])
+async def list_jobs(limit: int = 100, offset: int = 0,
+                    identity: AuthIdentity = Depends(require_auth)) -> dict:
+    """List the caller's jobs, newest-first. Supports pagination via
+    `limit`/`offset`; the response includes `total` so clients can compute
+    page counts. API-key callers (no user id) see all jobs."""
     mgr = get_job_manager()
-    jobs = mgr.list_jobs(limit=limit, offset=offset)
+    jobs = mgr.list_jobs(limit=limit, offset=offset, user_id=identity.user_id)
     return {
         "jobs": [r.to_dict() for r in jobs],
-        "total": mgr.count_jobs(),
+        "total": mgr.count_jobs(user_id=identity.user_id),
         "limit": limit,
         "offset": offset,
     }
 
 
-@router.get("/jobs/{job_id}", tags=["jobs"], dependencies=[Depends(require_api_key)])
+@router.get("/jobs/{job_id}", tags=["jobs"], dependencies=[Depends(require_auth)])
 async def get_job(job_id: str) -> dict:
     mgr = get_job_manager()
     rec = mgr.get(job_id)
@@ -248,7 +252,7 @@ async def get_job(job_id: str) -> dict:
     return {**rec.to_dict(), "events": events}
 
 
-@router.post("/jobs/{job_id}/cancel", tags=["jobs"], dependencies=[Depends(require_api_key)])
+@router.post("/jobs/{job_id}/cancel", tags=["jobs"], dependencies=[Depends(require_auth)])
 async def cancel_job(job_id: str) -> dict:
     mgr = get_job_manager()
     ok = await mgr.cancel(job_id)
@@ -259,7 +263,7 @@ async def cancel_job(job_id: str) -> dict:
 # Live event streams
 # ---------------------------------------------------------------------------
 
-@router.get("/jobs/{job_id}/events", tags=["jobs"], dependencies=[Depends(require_api_key_sse)])
+@router.get("/jobs/{job_id}/events", tags=["jobs"], dependencies=[Depends(require_auth_sse)])
 async def job_events_sse(job_id: str, request: Request) -> StreamingResponse:
     """Server-Sent Events stream of job events. Replays history on connect."""
     mgr = get_job_manager()
@@ -285,9 +289,9 @@ async def job_events_sse(job_id: str, request: Request) -> StreamingResponse:
 
 @router.websocket("/jobs/{job_id}/stream")
 async def job_events_ws(websocket: WebSocket, job_id: str) -> None:
-    """WebSocket stream. Authenticate via ?api_key=... query param."""
+    """WebSocket stream. Auth via session cookie (or ?api_key= for scripts)."""
     try:
-        await require_api_key_ws(websocket.query_params.get("api_key"))
+        await require_auth_ws(websocket)
     except HTTPException:
         await websocket.close(code=4401)
         return
@@ -319,7 +323,7 @@ async def job_events_ws(websocket: WebSocket, job_id: str) -> None:
 # Download
 # ---------------------------------------------------------------------------
 
-@router.get("/jobs/{job_id}/download", tags=["jobs"], dependencies=[Depends(require_api_key)])
+@router.get("/jobs/{job_id}/download", tags=["jobs"], dependencies=[Depends(require_auth)])
 async def download_job(job_id: str) -> StreamingResponse:
     mgr = get_job_manager()
     rec = mgr.get(job_id)
@@ -451,7 +455,7 @@ async def preview_image(job_id: str, path: str, request: Request) -> Response:
 # Raw file access (for S3 backend where local paths don't exist)
 # ---------------------------------------------------------------------------
 
-@router.get("/files/{path:path}", tags=["files"], dependencies=[Depends(require_api_key)])
+@router.get("/files/{path:path}", tags=["files"], dependencies=[Depends(require_auth)])
 async def get_file(path: str) -> StreamingResponse:
     storage = get_storage()
     if not await storage.exists(path):

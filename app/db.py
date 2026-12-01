@@ -1,0 +1,85 @@
+"""SQLite database shared by the user store and the job history.
+
+One file (`<STORAGE_LOCAL_ROOT>/studio.db` unless `DATABASE_PATH` is set)
+holds both tables. The stdlib `sqlite3` module is used, so there is no extra
+dependency. Every operation opens a short-lived connection; the connection
+context manager serializes access with a lock, which makes the database safe
+to use from the event loop and from worker threads alike.
+"""
+from __future__ import annotations
+
+import sqlite3
+import threading
+from contextlib import contextmanager
+from pathlib import Path
+from typing import Iterator, Optional
+
+_SCHEMA = """
+CREATE TABLE IF NOT EXISTS users (
+    id            TEXT PRIMARY KEY,
+    username      TEXT NOT NULL,
+    username_lc   TEXT NOT NULL UNIQUE,
+    password_hash TEXT NOT NULL,
+    role          TEXT NOT NULL DEFAULT 'user',
+    created_at    TEXT NOT NULL,
+    updated_at    TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS jobs (
+    job_id     TEXT PRIMARY KEY,
+    status     TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    is_outline INTEGER NOT NULL DEFAULT 0,
+    user_id    TEXT,
+    record     TEXT NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_jobs_created ON jobs (created_at DESC, is_outline);
+"""
+
+
+class Database:
+    def __init__(self, path: Path) -> None:
+        self.path = Path(path)
+        self._lock = threading.Lock()
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        with self.connection() as conn:
+            conn.executescript(_SCHEMA)
+            self._migrate(conn)
+
+    @staticmethod
+    def _migrate(conn: sqlite3.Connection) -> None:
+        """Add columns introduced after the first release (existing DBs)."""
+        columns = {row["name"] for row in conn.execute("PRAGMA table_info(jobs)")}
+        if "user_id" not in columns:
+            conn.execute("ALTER TABLE jobs ADD COLUMN user_id TEXT")
+        conn.execute(
+            "CREATE INDEX IF NOT EXISTS idx_jobs_user_created "
+            "ON jobs (user_id, created_at DESC, is_outline)"
+        )
+
+    @contextmanager
+    def connection(self) -> Iterator[sqlite3.Connection]:
+        conn = sqlite3.connect(self.path, timeout=15)
+        conn.row_factory = sqlite3.Row
+        try:
+            with self._lock:
+                yield conn
+            conn.commit()
+        except Exception:
+            conn.rollback()
+            raise
+        finally:
+            conn.close()
+
+
+_db: Optional[Database] = None
+
+
+def get_db() -> Database:
+    global _db
+    if _db is None:
+        from app.config import get_settings
+
+        _db = Database(Path(get_settings().database_file))
+    return _db

@@ -20,7 +20,9 @@ from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from app.api.auth import MCPAuthMiddleware
+from app.api.auth_routes import router as auth_router
 from app.api.routes import router
+from app.auth.users import get_user_store
 from app.config import get_settings
 from app.jobs.manager import get_job_manager
 from app.mcp_server import MCPMount, get_mcp_http_app, mcp, reset_mcp_http_app
@@ -35,6 +37,11 @@ async def lifespan(app: FastAPI):
         format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
     )
     log = logging.getLogger("startup")
+
+    created = get_user_store().ensure_admin(s.admin_username, s.admin_password)
+    if created:
+        log.info("created initial admin account %r", s.admin_username)
+
     log.info("provisioning PPT Master runtime (auto_setup=%s)...", s.pptmaster_auto_setup)
     rt = get_runtime()
     await rt.setup_async()
@@ -88,6 +95,7 @@ def create_app() -> FastAPI:
     async def _value_error_handler(request: Request, exc: ValueError):
         return JSONResponse(status_code=400, content={"error": "bad_request", "detail": str(exc)})
 
+    app.include_router(auth_router)
     app.include_router(router)
     # Static UI assets (favicon, Open Graph image, web manifest).
     web_dir = Path(__file__).resolve().parents[1] / "web"

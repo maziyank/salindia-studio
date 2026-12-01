@@ -4,10 +4,10 @@ State machine:
   QUEUED -> RUNNING -> (COMPLETED | FAILED | CANCELLED)
 
 A bounded semaphore enforces MAX_CONCURRENT_JOBS. Each job runs in its own
-asyncio Task; the agent loop runs inside that task. Job state is persisted
-to a JSON file under storage so a server restart can show historical jobs
-(restoration of running jobs is NOT supported in this single-process design
-- they would be marked FAILED on restart).
+asyncio Task; the agent loop runs inside that task. Job records are persisted
+to the `jobs` table of the service SQLite database so a server restart can
+show historical jobs (restoration of running jobs is NOT supported in this
+single-process design - they are marked FAILED on restart).
 """
 from __future__ import annotations
 
@@ -24,6 +24,7 @@ from typing import Any, Dict, List, Optional
 from app.agent.loop import AgentLoop
 from app.agent.outline import get_outline_tools
 from app.config import get_settings
+from app.db import Database, get_db
 from app.events import Event, EventType, JobStatus, bus
 from app.preview.manager import get_preview_manager
 from app.storage.factory import get_storage
@@ -57,6 +58,7 @@ class JobRecord:
     status: str               # JobStatus value
     spec: Dict[str, Any]
     created_at: str
+    user_id: Optional[str] = None   # owner; None for API-key / legacy jobs
     started_at: Optional[str] = None
     finished_at: Optional[str] = None
     export_path: Optional[str] = None
@@ -77,50 +79,104 @@ class JobRecord:
 # ---------------------------------------------------------------------------
 
 class JobManager:
-    def __init__(self, storage: Optional[StorageBackend] = None) -> None:
+    def __init__(self, storage: Optional[StorageBackend] = None, db: Optional[Database] = None) -> None:
         self.settings = get_settings()
         self.storage = storage or get_storage()
+        self.db = db or get_db()
         self._semaphore = asyncio.Semaphore(self.settings.max_concurrent_jobs)
         self._tasks: Dict[str, asyncio.Task] = {}
         self._loops: Dict[str, AgentLoop] = {}
         self._records: Dict[str, JobRecord] = {}
-        self._lock = asyncio.Lock()
-        self._persistence_path: Optional[Path] = None
-        if self.settings.storage_backend == "local":
-            # Persist job records on local disk for REST history after restart.
-            self._persistence_path = Path(self.settings.storage_local_root) / "jobs.json"
 
     # ----- persistence -----
     async def load_persisted(self) -> None:
-        if not self._persistence_path or not self._persistence_path.exists():
-            return
+        """Restore job history from SQLite (after importing any legacy file)."""
+        await asyncio.to_thread(self._migrate_legacy_json)
         try:
-            data = json.loads(self._persistence_path.read_text(encoding="utf-8"))
-            for jid, rec in data.items():
-                # Mark any running jobs as failed (process died).
-                if rec.get("status") == JobStatus.RUNNING.value:
-                    rec["status"] = JobStatus.FAILED.value
-                    rec["error"] = "process restarted while running"
-                    rec["finished_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
-                self._records[jid] = JobRecord(**rec)
+            payloads = await asyncio.to_thread(self._select_all_payloads)
         except Exception as e:  # noqa: BLE001
             log.warning("could not load persisted jobs: %r", e)
-
-    async def _persist(self) -> None:
-        if not self._persistence_path:
             return
-        async with self._lock:
-            data = {jid: rec.to_dict() for jid, rec in self._records.items()}
+        for payload in payloads:
+            try:
+                rec = JobRecord(**json.loads(payload))
+            except (TypeError, ValueError):
+                continue
+            # Mark any running jobs as failed (process died).
+            if rec.status == JobStatus.RUNNING.value:
+                rec.status = JobStatus.FAILED.value
+                rec.error = "process restarted while running"
+                rec.finished_at = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+                await self._persist(rec)
+            self._records[rec.job_id] = rec
+
+    async def _persist(self, rec: JobRecord) -> None:
         try:
-            self._persistence_path.write_text(json.dumps(data, indent=2, default=str), encoding="utf-8")
+            await asyncio.to_thread(self._save_record, rec)
         except Exception as e:  # noqa: BLE001
-            log.warning("could not persist jobs: %r", e)
+            log.warning("could not persist job %s: %r", rec.job_id, e)
+
+    def _save_record(self, rec: JobRecord) -> None:
+        with self.db.connection() as conn:
+            conn.execute(
+                "INSERT INTO jobs (job_id, status, created_at, is_outline, user_id, record) "
+                "VALUES (?, ?, ?, ?, ?, ?) "
+                "ON CONFLICT(job_id) DO UPDATE SET status = excluded.status, record = excluded.record",
+                (
+                    rec.job_id,
+                    rec.status,
+                    rec.created_at,
+                    1 if self._is_outline_job(rec) else 0,
+                    rec.user_id,
+                    json.dumps(rec.to_dict(), default=str),
+                ),
+            )
+
+    def _select_all_payloads(self) -> List[str]:
+        with self.db.connection() as conn:
+            rows = conn.execute(
+                "SELECT record FROM jobs ORDER BY created_at, rowid"
+            ).fetchall()
+        return [r["record"] for r in rows]
+
+    def _migrate_legacy_json(self) -> None:
+        """Import jobs from the old jobs.json file once, then retire it."""
+        path = Path(self.settings.storage_local_root) / "jobs.json"
+        if not path.exists():
+            return
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            log.warning("could not migrate legacy job store %s: %r", path, exc)
+            return
+        imported = 0
+        with self.db.connection() as conn:
+            for jid, item in data.items():
+                try:
+                    rec = JobRecord(**item)
+                except TypeError:
+                    continue
+                cur = conn.execute(
+                    "INSERT OR IGNORE INTO jobs (job_id, status, created_at, is_outline, record) "
+                    "VALUES (?, ?, ?, ?, ?)",
+                    (
+                        jid,
+                        rec.status,
+                        rec.created_at,
+                        1 if self._is_outline_job(rec) else 0,
+                        json.dumps(rec.to_dict(), default=str),
+                    ),
+                )
+                imported += cur.rowcount
+        path.replace(path.with_name(path.name + ".migrated"))
+        if imported:
+            log.info("migrated %d job(s) from %s into SQLite", imported, path)
 
     # ----- public API -----
-    async def create_job(self, spec: JobSpec) -> JobRecord:
-        return await self.create_job_with_id(uuid.uuid4().hex, spec)
+    async def create_job(self, spec: JobSpec, user_id: Optional[str] = None) -> JobRecord:
+        return await self.create_job_with_id(uuid.uuid4().hex, spec, user_id=user_id)
 
-    async def create_job_with_id(self, job_id: str, spec: JobSpec) -> JobRecord:
+    async def create_job_with_id(self, job_id: str, spec: JobSpec, user_id: Optional[str] = None) -> JobRecord:
         """Create a job under a caller-supplied id. Used when uploads were
         already staged under that id (multipart REST upload, MCP upload)."""
         if spec.route.lower() not in self.settings.allowed_routes:
@@ -131,11 +187,11 @@ class JobManager:
             status=JobStatus.QUEUED.value,
             spec=asdict(spec),
             created_at=now,
+            user_id=user_id,
             source_files=list(spec.sources),
         )
-        async with self._lock:
-            self._records[job_id] = rec
-        await self._persist()
+        self._records[job_id] = rec
+        await self._persist(rec)
         await bus.publish(Event(job_id=job_id, type=EventType.JOB_CREATED, data={"spec": asdict(spec)}))
         # Subscribe a webhook dispatcher for this job if URL configured
         wh_url = spec.webhook_url or self.settings.webhook_default_url
@@ -152,7 +208,7 @@ class JobManager:
                 return
             rec.status = JobStatus.RUNNING.value
             rec.started_at = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
-            await self._persist()
+            await self._persist(rec)
             try:
                 if spec.outline_only:
                     # Standalone planning phase: engine-agnostic. The outline is
@@ -205,7 +261,7 @@ class JobManager:
                 rec.finished_at = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
                 self._loops.pop(job_id, None)
                 self._tasks.pop(job_id, None)
-                await self._persist()
+                await self._persist(rec)
 
     async def _start_preview(self, job_id: str) -> None:
         """Launch the live-preview editor for this job and announce its proxy
@@ -220,7 +276,7 @@ class JobManager:
         rec = self._records.get(job_id)
         if rec:
             rec.preview_path = path
-            await self._persist()
+            await self._persist(rec)
         await bus.publish(Event(job_id=job_id, type=EventType.JOB_PREVIEW, data={"path": path}))
 
     async def _start_preview_or_none(self, job_id: str) -> Optional[str]:
@@ -263,17 +319,40 @@ class JobManager:
     def get(self, job_id: str) -> Optional[JobRecord]:
         return self._records.get(job_id)
 
-    def list_jobs(self, limit: int = 100, offset: int = 0) -> List[JobRecord]:
+    def list_jobs(self, limit: int = 100, offset: int = 0,
+                  user_id: Optional[str] = None) -> List[JobRecord]:
         """Return job records newest-first, with optional pagination.
 
         Outline-only jobs are internal planning steps of a build, not
         standalone history entries, so they are excluded from the listing.
+        When `user_id` is given, only that user's jobs are returned.
         """
-        recs = [r for r in self._records.values() if not self._is_outline_job(r)][::-1]
-        return recs[offset:offset + limit]
+        sql = "SELECT record FROM jobs WHERE is_outline = 0"
+        params: List[Any] = []
+        if user_id is not None:
+            sql += " AND user_id = ?"
+            params.append(user_id)
+        sql += " ORDER BY created_at DESC, rowid DESC LIMIT ? OFFSET ?"
+        params.extend([limit, offset])
+        with self.db.connection() as conn:
+            rows = conn.execute(sql, tuple(params)).fetchall()
+        records: List[JobRecord] = []
+        for row in rows:
+            try:
+                records.append(JobRecord(**json.loads(row["record"])))
+            except (TypeError, ValueError):
+                continue
+        return records
 
-    def count_jobs(self) -> int:
-        return sum(1 for r in self._records.values() if not self._is_outline_job(r))
+    def count_jobs(self, user_id: Optional[str] = None) -> int:
+        sql = "SELECT COUNT(*) FROM jobs WHERE is_outline = 0"
+        params: List[Any] = []
+        if user_id is not None:
+            sql += " AND user_id = ?"
+            params.append(user_id)
+        with self.db.connection() as conn:
+            row = conn.execute(sql, tuple(params)).fetchone()
+        return int(row[0])
 
     @staticmethod
     def _is_outline_job(rec: JobRecord) -> bool:

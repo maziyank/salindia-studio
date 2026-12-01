@@ -1,59 +1,111 @@
-"""API key auth middleware. Validates `X-API-Key` header against the
-configured list. Returns 401 if missing/invalid.
+"""Authentication for the REST API, SSE/WS streams, and the MCP mount.
 
-WebSocket auth: the key is passed as a `?api_key=` query parameter because
-browsers cannot set custom headers on WS handshakes.
+The web UI signs in with a username + password and carries an HttpOnly
+session cookie. Programmatic clients may instead send one of the keys from
+`API_KEYS` as `X-API-Key` or `Authorization: Bearer <key>`.
 
-MCP auth: `MCPAuthMiddleware` guards the mounted MCP app with the same keys,
-sent as `X-API-Key` or `Authorization: Bearer <key>`.
+WebSocket auth reads the session cookie from the handshake (browsers send it
+automatically); a `?api_key=` query param is still accepted for scripts.
+MCP auth is handled by `MCPAuthMiddleware` with the same `API_KEYS`.
 """
 from __future__ import annotations
 
 import json
+from dataclasses import dataclass
 from typing import List, Optional
 
-from fastapi import Header, HTTPException, Query, status
+from fastapi import Depends, Header, HTTPException, Query, Request, WebSocket, status
 
+from app.auth.sessions import get_session_store
+from app.auth.users import get_user_store
 from app.config import get_settings
 
 
-async def require_api_key(x_api_key: Optional[str] = Header(default=None, alias="X-API-Key")) -> str:
-    s = get_settings()
-    if not s.api_keys:
-        # No keys configured -> deny all (fails closed). The default
-        # .env.example ships with `changeme-dev-key` so this only triggers
-        # if an operator explicitly empties the var.
-        raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-                            detail="API_KEYS not configured")
-    if not x_api_key or x_api_key not in s.api_keys:
-        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED,
-                            detail="invalid or missing API key")
-    return x_api_key
+@dataclass
+class AuthIdentity:
+    kind: str  # "user" | "api_key"
+    username: str
+    role: str = "user"
+    user_id: Optional[str] = None
+
+    @property
+    def is_admin(self) -> bool:
+        return self.role == "admin"
 
 
-async def require_api_key_sse(
+def _unauthorized(detail: str = "authentication required") -> HTTPException:
+    return HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail=detail)
+
+
+def _bearer(header: Optional[str]) -> Optional[str]:
+    if header and header.lower().startswith("bearer "):
+        return header[7:].strip()
+    return None
+
+
+def _api_key_identity(key: Optional[str]) -> Optional[AuthIdentity]:
+    """A valid service key acts as an admin (full programmatic access)."""
+    if key and key in get_settings().api_keys:
+        return AuthIdentity(kind="api_key", username="api-key", role="admin")
+    return None
+
+
+def _session_identity(token: Optional[str]) -> Optional[AuthIdentity]:
+    session = get_session_store().get(token)
+    if not session:
+        return None
+    user = get_user_store().get(session.user_id)
+    if not user:
+        return None
+    return AuthIdentity(kind="user", username=user.username, role=user.role, user_id=user.id)
+
+
+async def require_auth(
+    request: Request,
+    x_api_key: Optional[str] = Header(default=None, alias="X-API-Key"),
+    authorization: Optional[str] = Header(default=None),
+) -> AuthIdentity:
+    identity = _api_key_identity(x_api_key) or _api_key_identity(_bearer(authorization))
+    if identity:
+        return identity
+    identity = _session_identity(request.cookies.get(get_settings().session_cookie_name))
+    if identity:
+        return identity
+    raise _unauthorized()
+
+
+async def require_admin(identity: AuthIdentity = Depends(require_auth)) -> AuthIdentity:
+    if not identity.is_admin:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN,
+                            detail="admin privileges required")
+    return identity
+
+
+async def require_auth_sse(
+    request: Request,
     x_api_key: Optional[str] = Header(default=None, alias="X-API-Key"),
     api_key: Optional[str] = Query(default=None),
-) -> str:
-    """Auth for the SSE stream. Browser `EventSource` cannot set custom
-    headers, so the key may also arrive as `?api_key=` (same as WebSocket)."""
-    s = get_settings()
-    if not s.api_keys:
-        raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-                            detail="API_KEYS not configured")
-    key = x_api_key or api_key
-    if not key or key not in s.api_keys:
-        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED,
-                            detail="invalid or missing API key")
-    return key
+) -> AuthIdentity:
+    """Auth for the SSE stream. Browser `EventSource` sends the session cookie
+    automatically; scripts may pass `X-API-Key` or `?api_key=`."""
+    identity = _api_key_identity(x_api_key) or _api_key_identity(api_key)
+    if identity:
+        return identity
+    identity = _session_identity(request.cookies.get(get_settings().session_cookie_name))
+    if identity:
+        return identity
+    raise _unauthorized()
 
 
-async def require_api_key_ws(api_key: Optional[str] = Query(default=None)) -> str:
-    s = get_settings()
-    if not s.api_keys or not api_key or api_key not in s.api_keys:
-        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED,
-                            detail="invalid or missing api_key")
-    return api_key
+async def require_auth_ws(websocket: WebSocket) -> AuthIdentity:
+    """Auth for the WebSocket stream (cookie from the handshake, or `?api_key=`)."""
+    identity = _api_key_identity(websocket.query_params.get("api_key"))
+    if identity:
+        return identity
+    identity = _session_identity(websocket.cookies.get(get_settings().session_cookie_name))
+    if identity:
+        return identity
+    raise _unauthorized("invalid or missing credentials")
 
 
 class MCPAuthMiddleware:

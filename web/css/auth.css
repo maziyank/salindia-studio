@@ -1,0 +1,47 @@
+/* auth.css — Login page, user chip */
+/* ---------- Auth ---------- */
+.auth-wrap {
+  max-width: 480px; margin: 8vh auto 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.auth-panel { padding: 30px 30px 26px; }
+.auth-lede { color: #4a4235; font-size: .92rem; margin-bottom: 18px; }
+.auth-form { display: flex; flex-direction: column; gap: 14px; }
+.auth-form .field { margin: 0; }
+.auth-error {
+  font-size: .82rem; color: var(--errc); background: rgba(176,42,31,.08);
+  border: 1.5px solid var(--errc); border-radius: 4px; padding: 9px 12px;
+}
+.auth-form .btn-generate { margin-top: 4px; }
+.user-chip { display: flex; align-items: center; gap: 10px; }
+.user-chip .uname {
+  font-family: "JetBrains Mono", monospace; font-size: .74rem; color: var(--muted);
+}
+.user-create {
+  display: grid; grid-template-columns: 1fr 1fr auto auto; gap: 8px;
+  margin-bottom: 18px;
+}
+.user-create input, .user-create select {
+  font-family: inherit; font-size: .85rem; background: var(--card);
+  border: 1.5px solid #cdbfa3; border-radius: 3px; padding: 8px 10px; color: var(--ink);
+}
+.user-list { display: flex; flex-direction: column; gap: 8px; }
+.user-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  background: var(--paper); border: 1.5px solid #cdbfa3; border-radius: 4px;
+  padding: 10px 12px;
+}
+.user-name { font-size: .88rem; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.user-you {
+  font-family: "JetBrains Mono", monospace; font-size: .62rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .1em; color: var(--clay-deep);
+  border: 1px solid var(--clay); border-radius: 999px; padding: 1px 7px;
+}
+.user-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.user-role {
+  font-family: "JetBrains Mono", monospace; font-size: .72rem; background: var(--card);
+  border: 1.5px solid var(--rule); border-radius: 3px; padding: 5px 8px; color: var(--ink);
+}
+@media (max-width: 620px) {
+  .user-create { grid-template-columns: 1fr; }
+}

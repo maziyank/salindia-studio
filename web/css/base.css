@@ -1,0 +1,169 @@
+/* base.css — Design tokens, reset, typography, header, layout, panels */
+:root {
+  --ink: #14110d;
+  --paper: #efe7d6;
+  --paper-2: #e5dbc6;
+  --rule: #2b2620;
+  --clay: #c4572e;
+  --clay-deep: #9d3f1d;
+  --cobalt: #1f3a6e;
+  --sage: #6b7a52;
+  --muted: #7a6f5d;
+  --card: #f6f1e6;
+  --errc: #b02a1f;
+  --okc: #3f6b2c;
+  --shadow: 6px 6px 0 var(--rule);
+  --shadow-sm: 3px 3px 0 var(--rule);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Public Sans", sans-serif;
+  background-color: var(--paper);
+  color: var(--ink);
+  min-height: 100vh;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(196,87,46,.07), transparent 28%),
+    radial-gradient(circle at 82% 88%, rgba(31,58,110,.06), transparent 30%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E");
+}
+
+::selection { background: var(--clay); color: var(--paper); }
+
+/* ---------- Header ---------- */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 28px;
+  border-bottom: 2px solid var(--rule);
+  background: rgba(239,231,214,.82);
+  backdrop-filter: blur(10px);
+}
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+.brand .mark {
+  font-family: "Fraunces", serif;
+  font-weight: 900;
+  font-size: 1.55rem;
+  letter-spacing: -.02em;
+  font-style: italic;
+}
+.brand .mark::after {
+  content: "";
+  display: inline-block;
+  width: 9px; height: 9px;
+  margin-left: 4px;
+  background: var(--clay);
+  border-radius: 50%;
+  vertical-align: super;
+}
+.brand .sub {
+  font-size: .68rem;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 600;
+}
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 13px;
+  border: 1.5px solid var(--rule);
+  border-radius: 999px;
+  background: var(--card);
+  font-size: .74rem;
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+.dot.ok { background: var(--okc); box-shadow: 0 0 0 0 rgba(63,107,44,.5); animation: pulse 2.4s infinite; }
+.dot.warn { background: var(--clay); }
+.dot.off { background: var(--errc); }
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(63,107,44,.45); }
+  70% { box-shadow: 0 0 0 7px rgba(63,107,44,0); }
+  100% { box-shadow: 0 0 0 0 rgba(63,107,44,0); }
+}
+
+/* ---------- Layout ---------- */
+.wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 40px 28px 80px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 34px;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .wrap { grid-template-columns: 1fr; padding: 26px 18px 64px; gap: 26px; }
+}
+
+.hero {
+  grid-column: 1 / -1;
+  margin-bottom: 6px;
+  animation: rise .6s cubic-bezier(.2,.7,.2,1) both;
+}
+.hero h1 {
+  font-family: "Fraunces", serif;
+  font-weight: 500;
+  font-size: clamp(2rem, 4.4vw, 3.35rem);
+  line-height: 1.02;
+  letter-spacing: -.025em;
+  max-width: 17ch;
+}
+.hero h1 em { font-style: italic; color: var(--clay); }
+.hero p {
+  margin-top: 14px;
+  max-width: 52ch;
+  color: #4a4235;
+  font-size: 1rem;
+}
+
+/* ---------- Panel / Card ---------- */
+.panel {
+  background: var(--card);
+  border: 2px solid var(--rule);
+  border-radius: 4px;
+  box-shadow: var(--shadow);
+  padding: 26px;
+  animation: rise .6s cubic-bezier(.2,.7,.2,1) both;
+}
+.panel:nth-of-type(1) { animation-delay: .05s; }
+.panel:nth-of-type(2) { animation-delay: .12s; }
+
+.panel-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.panel-title .num {
+  font-family: "JetBrains Mono", monospace;
+  font-size: .72rem;
+  font-weight: 500;
+  color: var(--paper);
+  background: var(--ink);
+  padding: 3px 8px;
+  border-radius: 3px;
+}
+.panel-title h2 {
+  font-family: "Fraunces", serif;
+  font-weight: 600;
+  font-size: 1.3rem;
+  letter-spacing: -.01em;
+}

@@ -20,7 +20,7 @@ You keep control of which LLM is the brain (OpenAI / Anthropic / Gemini / Kimi),
 ```
                      ┌─────────────────────────────────────────┐
    Client  ────────► │ FastAPI (REST + WS + SSE)               │
-   (HTTP)            │  - X-API-Key auth                       │
+   (HTTP)            │  - session cookie / X-API-Key auth      │
                      │  - POST /jobs  (multipart upload)       │
                      │  - GET  /jobs/{id}  (status + history)  │
                      │  - WS   /jobs/{id}/stream               │
@@ -32,7 +32,7 @@ You keep control of which LLM is the brain (OpenAI / Anthropic / Gemini / Kimi),
                      ┌────────────▼────────────┐
                      │ JobManager              │  asyncio.Semaphore
                      │  QUEUED→RUNNING→DONE    │  bounds concurrency
-                     │  persists jobs.json     │
+                     │  persists to SQLite     │
                      └────────────┬────────────┘
                                   │ per-job Task
                      ┌────────────▼────────────┐
@@ -75,7 +75,8 @@ git clone <this-repo> ppt-master-service
 cd ppt-master-service
 cp .env.example .env
 # Edit .env:
-#   - set API_KEYS to a strong random string
+#   - set ADMIN_USERNAME / ADMIN_PASSWORD (the first admin account)
+#   - set API_KEYS to a strong random string for script/MCP access
 #   - set LLM_PROVIDER and the matching API key
 #   - leave PPTMASTER_AUTO_SETUP=true so the container clones the repo
 docker compose up -d
@@ -102,7 +103,11 @@ All settings live in `.env` (see `.env.example`). The most important:
 
 | Var | Purpose |
 |---|---|
-| `API_KEYS` | Comma-separated valid client keys (sent as `X-API-Key`). |
+| `API_KEYS` | Comma-separated valid service keys for scripts/MCP (sent as `X-API-Key`). The web UI uses login instead. |
+| `ADMIN_USERNAME` / `ADMIN_PASSWORD` | Initial admin account, created on first boot when no admin exists. Change the password. |
+| `SESSION_COOKIE_NAME` | Name of the login session cookie (default `pptm_session`). |
+| `SESSION_TTL_HOURS` | Login session lifetime (default 168 = 7 days). |
+| `SESSION_COOKIE_SECURE` | Set `true` behind HTTPS so the session cookie is `Secure`. |
 | `LLM_PROVIDER` | `openai` \| `anthropic` \| `gemini` \| `kimi` \| `azure` \| `custom`. |
 | `OPENAI_API_KEY` / `ANTHROPIC_API_KEY` / `GEMINI_API_KEY` / `KIMI_API_KEY` | The corresponding SDK key. |
 | `CUSTOM_BASE_URL` / `LLM_MODEL_CUSTOM` / `CUSTOM_API_KEY` | Enable the **custom** provider for any OpenAI-compatible endpoint (key optional for local servers). `CUSTOM_LABEL` renames it in the UI. |
@@ -111,6 +116,7 @@ All settings live in `.env` (see `.env.example`). The most important:
 | `MAX_JOB_TIMEOUT_SECONDS` | Per-job wall-clock cap (default 1800). |
 | `STORAGE_BACKEND` | `local` \| `s3`. |
 | `STORAGE_LOCAL_ROOT` | Where uploads/exports live (default `/data`). |
+| `DATABASE_PATH` | SQLite file for users + job history (default `<STORAGE_LOCAL_ROOT>/studio.db`). |
 | `STORAGE_S3_BUCKET` / `STORAGE_S3_PREFIX` / `STORAGE_S3_REGION` | S3 backend config. |
 | `PPTMASTER_AUTO_SETUP` | Clone repo + install its deps on boot. |
 | `PPTMASTER_REPO_DIR` | Where the upstream repo lives (default `/opt/ppt-master`). |
@@ -120,9 +126,45 @@ All settings live in `.env` (see `.env.example`). The most important:
 | `MCP_PATH` | Path the MCP endpoint is mounted at (default `/mcp`). |
 | `MCP_ALLOWED_HOSTS` | Comma-separated `Host` values the MCP endpoint accepts (anti DNS-rebinding). Empty = no filtering; set it when serving behind a domain. |
 
+## Authentication
+
+The web UI signs in with a username + password and keeps an HttpOnly session
+cookie. Accounts and job history are stored in a SQLite database
+(`<STORAGE_LOCAL_ROOT>/studio.db`, or `DATABASE_PATH`) using only the Python
+standard library — no database server needed. Passwords are PBKDF2-hashed.
+
+The first admin is seeded from `ADMIN_USERNAME` / `ADMIN_PASSWORD` on startup
+whenever no admin account exists. Defaults are `admin` / `changeme-admin`
+(change them before exposing the service). To restore that default admin,
+delete every admin account (or the whole database) and restart the service —
+`ensure_admin()` re-creates it from the environment.
+
+Programmatic clients can keep using a key from `API_KEYS` as
+`X-API-Key: <key>` (or `Authorization: Bearer <key>`), which grants admin-level
+access.
+
+### Auth endpoints
+
+| Endpoint | Purpose |
+|---|---|
+| `POST /auth/login` | `{"username","password"}` → sets the session cookie. |
+| `POST /auth/logout` | Clears the session. |
+| `GET /auth/me` | The signed-in user (`{id, username, role}`). |
+
+### User management (admin only)
+
+| Endpoint | Purpose |
+|---|---|
+| `GET /users` | List users. |
+| `POST /users` | `{"username","password","role"}` → create. |
+| `PATCH /users/{id}` | `{"password"?, "role"?}` → update. |
+| `DELETE /users/{id}` | Remove a user (not yourself, not the last admin). |
+
 ## API
 
-All endpoints except `/health` require `X-API-Key: <key>` (WebSocket uses `?api_key=<key>` query param).
+All endpoints except `/health`, `/auth/login`, and the preview/export routes
+require either the session cookie or `X-API-Key: <key>` (WebSocket uses
+`?api_key=<key>` for scripts).
 
 ### Create a job (file upload)
 
