@@ -43,8 +43,10 @@ header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  padding: 14px 28px;
+  gap: 14px;
+  /* Align header content with the .wrap container (max 980px, 28px gutters) */
+  padding-block: 9px;
+  padding-inline: max(28px, calc((100% - 980px) / 2 + 28px));
   border-bottom: 2px solid var(--rule);
   background: rgba(239,231,214,.82);
   backdrop-filter: blur(10px);
@@ -52,53 +54,107 @@ header {
 .brand {
   display: flex;
   align-items: baseline;
-  gap: 12px;
+  gap: 9px;
 }
 .brand .mark {
   font-family: "Fraunces", serif;
   font-weight: 900;
-  font-size: 1.55rem;
+  font-size: 1.3rem;
+  line-height: 1;
   letter-spacing: -.02em;
   font-style: italic;
 }
 .brand .mark::after {
   content: "";
   display: inline-block;
-  width: 9px; height: 9px;
-  margin-left: 4px;
+  width: 7px; height: 7px;
+  margin-left: 3px;
   background: var(--clay);
   border-radius: 50%;
   vertical-align: super;
 }
 .brand .sub {
-  font-size: .68rem;
-  letter-spacing: .22em;
+  font-size: .6rem;
+  letter-spacing: .2em;
   text-transform: uppercase;
   color: var(--muted);
   font-weight: 600;
 }
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Segmented workspace nav */
+.header-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1.5px solid var(--rule);
+  border-radius: 999px;
+  background: var(--card);
+}
+.header-nav:not(:has(.nav-btn:not([hidden]))) { display: none; }
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font-family: "JetBrains Mono", monospace;
+  font-size: .62rem;
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background .15s, color .15s;
+}
+.nav-btn[hidden] { display: none; }
+.nav-btn:hover { background: var(--paper-2); }
+.nav-btn:active { background: var(--ink); color: var(--paper); }
+
+/* Service / provider pill */
 .status-pill {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 13px;
+  gap: 7px;
+  height: 31px;
+  padding: 0 12px;
   border: 1.5px solid var(--rule);
   border-radius: 999px;
   background: var(--card);
   color: var(--ink);
   font-family: inherit;
-  font-size: .74rem;
+  font-size: .7rem;
   font-weight: 600;
   letter-spacing: .02em;
   cursor: pointer;
   transition: background .15s;
 }
 .status-pill:hover { background: var(--paper-2); }
-.status-pill .caret { font-size: .58rem; color: var(--muted); }
+.status-pill .caret { font-size: .55rem; color: var(--muted); }
 .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
 .dot.ok { background: var(--okc); box-shadow: 0 0 0 0 rgba(63,107,44,.5); animation: pulse 2.4s infinite; }
 .dot.warn { background: var(--clay); }
 .dot.off { background: var(--errc); }
+
+@media (max-width: 720px) {
+  header { padding-block: 8px; gap: 8px; }
+  .brand .sub { display: none; }
+  .header-actions { gap: 6px; }
+  .nav-btn { padding: 0 8px; font-size: .56rem; letter-spacing: .06em; }
+  .user-chip .uname { display: none; }
+  .status-pill { padding: 0 10px; }
+  .status-pill #svcText {
+    max-width: 9ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+}
 
 /* ---------- Provider dropdown ---------- */
 /* Detached from the header (which uses backdrop-filter) so the menu cannot be
@@ -142,7 +198,7 @@ header {
 
 /* ---------- Layout ---------- */
 .wrap {
-  max-width: 1240px;
+  max-width: 980px;
   margin: 0 auto;
   padding: 40px 28px 80px;
   display: grid;
@@ -152,6 +208,7 @@ header {
 }
 @media (max-width: 900px) {
   .wrap { grid-template-columns: 1fr; padding: 26px 18px 64px; gap: 26px; }
+  header { padding-inline: 18px; }
 }
 
 .hero {

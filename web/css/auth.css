@@ -13,10 +13,31 @@
   border: 1.5px solid var(--errc); border-radius: 4px; padding: 9px 12px;
 }
 .auth-form .btn-generate { margin-top: 4px; }
-.user-chip { display: flex; align-items: center; gap: 10px; }
-.user-chip .uname {
-  font-family: "JetBrains Mono", monospace; font-size: .74rem; color: var(--muted);
+.user-chip {
+  display: inline-flex; align-items: center; gap: 7px;
+  height: 31px; padding: 0 4px 0 3px;
+  border: 1.5px solid var(--rule); border-radius: 999px;
+  background: var(--card);
 }
+.user-chip[hidden] { display: none; }
+.user-chip .uavatar {
+  flex: none;
+  width: 22px; height: 22px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--ink); color: var(--paper);
+  font-family: "Fraunces", serif; font-weight: 700;
+  font-size: .66rem; line-height: 1; text-transform: uppercase;
+}
+.user-chip .uname {
+  font-family: "JetBrains Mono", monospace; font-size: .68rem; color: var(--ink);
+  max-width: 12ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.user-chip .btn-ghost {
+  height: 21px; padding: 0 9px;
+  border: 0; border-radius: 999px;
+  background: var(--paper-2); font-size: .66rem;
+}
+.user-chip .btn-ghost:hover { background: var(--ink); color: var(--paper); }
 .user-create {
   display: grid; grid-template-columns: 1fr 1fr auto auto; gap: 8px;
   margin-bottom: 18px;

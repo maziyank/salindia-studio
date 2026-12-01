@@ -53,10 +53,7 @@
     <span class="sub">Studio</span>
   </div>
   <div class="header-actions">
-    <button type="button" class="btn-ghost mcp-trigger" id="studioOpen" hidden>Studio</button>
-    <button type="button" class="btn-ghost mcp-trigger" id="historyOpen" hidden>History</button>
-    <button type="button" class="btn-ghost mcp-trigger" id="usersOpen" hidden>Users</button>
-    <button type="button" class="btn-ghost mcp-trigger" id="mcpOpen" hidden>MCP</button>
+    <nav class="header-nav" aria-label="Workspace"><button type="button" class="nav-btn" id="studioOpen" hidden>Studio</button><button type="button" class="nav-btn" id="historyOpen" hidden>History</button><button type="button" class="nav-btn" id="usersOpen" hidden>Users</button><button type="button" class="nav-btn" id="mcpOpen" hidden>MCP</button></nav>
     <div class="provider-menu" id="providerMenu">
       <button type="button" class="status-pill" id="svc" aria-haspopup="listbox" aria-expanded="false" aria-controls="providerList" title="Choose LLM provider">
         <span class="dot" id="svcDot"></span>
@@ -65,6 +62,7 @@
       </button>
     </div>
     <div class="user-chip" id="userChip" hidden>
+      <span class="uavatar" id="userAvatar" aria-hidden="true"></span>
       <span class="uname" id="userName"></span>
       <button type="button" class="btn-ghost" id="logoutBtn">Log out</button>
     </div>

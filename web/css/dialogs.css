@@ -1,17 +1,5 @@
 /* dialogs.css — MCP dialog, toast */
 /* ---------- MCP ---------- */
-.header-actions { display: flex; align-items: center; gap: 12px; }
-.mcp-trigger {
-  font-family: "JetBrains Mono", monospace;
-  font-size: .68rem; font-weight: 500;
-  letter-spacing: .14em; text-transform: uppercase;
-  padding: 6px 13px; border-radius: 999px;
-}
-.mcp-trigger::before {
-  content: ""; display: inline-block;
-  width: 6px; height: 6px; margin-right: 7px;
-  border-radius: 50%; background: var(--cobalt); vertical-align: middle;
-}
 .mcp-dialog {
   width: min(760px, calc(100vw - 32px));
   max-height: calc(100vh - 64px);
