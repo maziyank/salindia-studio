@@ -162,6 +162,18 @@
         </select>
       </div>
 
+      <div class="field">
+        <label class="lbl" for="reasoningEffort">Reasoning effort</label>
+        <select id="reasoningEffort">
+          <option value="">Default (server setting)</option>
+          <option value="minimal">minimal — fastest</option>
+          <option value="low">low</option>
+          <option value="medium">medium</option>
+          <option value="high">high — deepest reasoning</option>
+        </select>
+        <div class="hint">Applies to reasoning-capable models (gpt-5/o-series, Gemini thinking). Ignored by others.</div>
+      </div>
+
       <div class="wizard-actions">
         <span class="spacer"></span>
         <button type="button" class="btn-generate" id="toSpec"><span>Next: design spec →</span></button>

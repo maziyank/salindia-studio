@@ -35,6 +35,7 @@ class AzureOpenAIProvider(OpenAIProvider):
         self.model = s.llm_model_azure
         self.temperature = s.llm_temperature
         self.max_tokens = s.llm_max_tokens
+        self.reasoning_effort = s.llm_reasoning_effort
         # gpt-5.x / o-series Azure deployments require `max_completion_tokens`.
         self.use_max_completion_tokens = False
         self._client: Optional[AsyncAzureOpenAI] = None
@@ -60,6 +61,7 @@ class AzureOpenAIProvider(OpenAIProvider):
         tools: Optional[List[Dict[str, Any]]] = None,
         temperature: Optional[float] = None,
         max_tokens: Optional[int] = None,
+        reasoning_effort: Optional[str] = None,
     ) -> LLMResponse:
         """Azure gpt-6 deployments reject function tools over Chat Completions:
         tools require `reasoning_effort='none'`, but the model does not accept
@@ -69,9 +71,11 @@ class AzureOpenAIProvider(OpenAIProvider):
             return await super().chat(
                 messages, system=system, tools=tools,
                 temperature=temperature, max_tokens=max_tokens,
+                reasoning_effort=reasoning_effort,
             )
         resp = await self._chat_via_responses(
-            messages, system=system, tools=tools, max_tokens=max_tokens
+            messages, system=system, tools=tools, max_tokens=max_tokens,
+            reasoning_effort=reasoning_effort,
         )
         if resp is not None:
             return resp
@@ -80,6 +84,7 @@ class AzureOpenAIProvider(OpenAIProvider):
         return await super().chat(
             messages, system=system, tools=tools,
             temperature=temperature, max_tokens=max_tokens,
+            reasoning_effort=reasoning_effort,
         )
 
     def _to_responses_input(
@@ -151,6 +156,7 @@ class AzureOpenAIProvider(OpenAIProvider):
         system: Optional[str],
         tools: List[Dict[str, Any]],
         max_tokens: Optional[int],
+        reasoning_effort: Optional[str] = None,
     ) -> Optional[LLMResponse]:
         payload: Dict[str, Any] = {
             "model": self.model,
@@ -159,6 +165,9 @@ class AzureOpenAIProvider(OpenAIProvider):
         }
         if max_tokens:
             payload["max_output_tokens"] = max_tokens
+        effort = reasoning_effort if reasoning_effort is not None else self.reasoning_effort
+        if effort:
+            payload["reasoning"] = {"effort": effort}
         url = f"{self.azure_endpoint.rstrip('/')}/openai/responses"
         headers = {"api-key": self.api_key, "content-type": "application/json"}
         params = {"api-version": self.responses_api_version}

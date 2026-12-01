@@ -171,12 +171,14 @@ class AgentLoop:
         max_iterations: Optional[int] = None,
         provider_override: Optional[str] = None,
         outline_only: bool = False,
+        reasoning_effort: Optional[str] = None,
     ) -> None:
         self.job_id = job_id
         self.user_prompt = user_prompt
         self.outline_only = outline_only
         self.settings = get_settings()
         self.llm: LLMProvider = provider or get_llm(override=provider_override)
+        self.reasoning_effort = reasoning_effort
         self.tools: ToolRegistry = tools or get_default_tools()
         self.max_iter = max_iterations or self.settings.llm_max_iterations
         self._should_stop = False
@@ -312,6 +314,7 @@ class AgentLoop:
                     tools=tool_schemas,
                     temperature=self.settings.llm_temperature,
                     max_tokens=self.settings.llm_max_tokens,
+                    reasoning_effort=self.reasoning_effort,
                 )
             except Exception as e:  # noqa: BLE001
                 log.exception("LLM call failed")

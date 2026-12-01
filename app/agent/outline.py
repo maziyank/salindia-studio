@@ -390,7 +390,8 @@ def _refine_context(outline: Dict[str, Any], instruction: Optional[str]) -> str:
 
 
 async def refine_slide(llm: LLMProvider, outline: Dict[str, Any], index: int,
-                       instruction: Optional[str] = None) -> Dict[str, Any]:
+                       instruction: Optional[str] = None,
+                       reasoning_effort: Optional[str] = None) -> Dict[str, Any]:
     """Ask the LLM to improve the single slide at `index` (0-based)."""
     norm = _normalize_outline(outline or {})
     if index < 0 or index >= len(norm["slides"]):
@@ -401,12 +402,14 @@ async def refine_slide(llm: LLMProvider, outline: Dict[str, Any], index: int,
         + "\nReply with a JSON object holding every slide field: " + _SLIDE_JSON_HINT
     )
     resp = await llm.chat([LLMMessage(role="user", content=user)],
-                          system=REFINE_SLIDE_SYSTEM_PROMPT)
+                          system=REFINE_SLIDE_SYSTEM_PROMPT,
+                          reasoning_effort=reasoning_effort)
     return _normalize_slide(_parse_json_object(resp.text))
 
 
 async def refine_outline(llm: LLMProvider, outline: Dict[str, Any],
-                         instruction: Optional[str] = None) -> Dict[str, Any]:
+                         instruction: Optional[str] = None,
+                         reasoning_effort: Optional[str] = None) -> Dict[str, Any]:
     """Ask the LLM to improve the whole outline."""
     norm = _normalize_outline(outline or {})
     user = (
@@ -416,5 +419,6 @@ async def refine_outline(llm: LLMProvider, outline: Dict[str, Any],
         + '"slides": [' + _SLIDE_JSON_HINT + ', ...]}'
     )
     resp = await llm.chat([LLMMessage(role="user", content=user)],
-                          system=REFINE_OUTLINE_SYSTEM_PROMPT)
+                          system=REFINE_OUTLINE_SYSTEM_PROMPT,
+                          reasoning_effort=reasoning_effort)
     return _normalize_outline(_parse_json_object(resp.text))

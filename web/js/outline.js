@@ -182,6 +182,7 @@
       const d = await refineRequest({
         action: "slide", outline: collectOutline(), index: i,
         provider_override: state.provider || null,
+        reasoning_effort: state.reasoningEffort || null,
       });
       const s = d.slide || {};
       const prev = slides[i] || {};
@@ -215,6 +216,7 @@
       const d = await refineRequest({
         action: "all", outline: collectOutline(),
         provider_override: state.provider || null,
+        reasoning_effort: state.reasoningEffort || null,
       });
       renderOutline(d.outline || state.outline);
       outlineStatus("ok", "Outline refined — review and edit as needed.");

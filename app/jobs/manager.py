@@ -54,6 +54,7 @@ class JobSpec:
     route: str = "create"            # create | edit | template | postprocess
     sources: List[str] = field(default_factory=list)  # logical paths in storage
     provider_override: Optional[str] = None
+    reasoning_effort: Optional[str] = None  # minimal|low|medium|high (per-job override)
     webhook_url: Optional[str] = None
     webhook_secret: Optional[str] = None
     no_confirm: bool = True          # service mode: never asks for confirmation
@@ -229,6 +230,7 @@ class JobManager:
                         provider_override=spec.provider_override,
                         tools=get_outline_tools(self.storage, spec.sources),
                         outline_only=True,
+                        reasoning_effort=spec.reasoning_effort,
                     )
                 else:
                     # Build phase: bring up the live preview first so slides
@@ -240,6 +242,7 @@ class JobManager:
                         job_id=job_id,
                         user_prompt=spec.prompt,
                         provider_override=spec.provider_override,
+                        reasoning_effort=spec.reasoning_effort,
                     )
                 self._loops[job_id] = loop
                 result = await asyncio.wait_for(loop.run(), timeout=self.settings.max_job_timeout_seconds)

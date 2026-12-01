@@ -79,8 +79,13 @@ class LLMProvider(abc.ABC):
         tools: Optional[List[Dict[str, Any]]] = None,
         temperature: Optional[float] = None,
         max_tokens: Optional[int] = None,
+        reasoning_effort: Optional[str] = None,
     ) -> LLMResponse:
-        """Send a chat turn. Returns normalized response."""
+        """Send a chat turn. Returns normalized response.
+
+        `reasoning_effort` (minimal|low|medium|high) overrides the configured
+        default for this call; None means use the provider's configured value.
+        """
 
     @abc.abstractmethod
     def available(self) -> bool:

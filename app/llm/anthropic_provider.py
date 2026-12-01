@@ -85,6 +85,7 @@ class AnthropicProvider(LLMProvider):
         tools: Optional[List[Dict[str, Any]]] = None,
         temperature: Optional[float] = None,
         max_tokens: Optional[int] = None,
+        reasoning_effort: Optional[str] = None,  # accepted but unused (no thinking yet)
     ) -> LLMResponse:
         client = self._ensure_client()
         kwargs: Dict[str, Any] = {

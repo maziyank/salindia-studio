@@ -33,6 +33,7 @@ class OpenAIProvider(LLMProvider):
             self.model = s.llm_model_openai
         self.temperature = s.llm_temperature
         self.max_tokens = s.llm_max_tokens
+        self.reasoning_effort = s.llm_reasoning_effort
         # Newer OpenAI models (gpt-5/o-series, some Azure deployments) reject the
         # legacy `max_tokens` param and require `max_completion_tokens`.
         self.use_max_completion_tokens = False
@@ -103,6 +104,7 @@ class OpenAIProvider(LLMProvider):
         tools: Optional[List[Dict[str, Any]]] = None,
         temperature: Optional[float] = None,
         max_tokens: Optional[int] = None,
+        reasoning_effort: Optional[str] = None,
     ) -> LLMResponse:
         client = self._ensure_client()
         oa_messages = self._to_openai_messages(messages, system)
@@ -114,6 +116,10 @@ class OpenAIProvider(LLMProvider):
         }
         token_param = "max_completion_tokens" if self.use_max_completion_tokens else "max_tokens"
         kwargs[token_param] = max_tokens or self.max_tokens
+        # A per-call effort (from the job/wizard) wins over the configured default.
+        effort = reasoning_effort if reasoning_effort is not None else self.reasoning_effort
+        if effort:
+            kwargs["reasoning_effort"] = effort
         if oa_tools:
             kwargs["tools"] = oa_tools
         # Some models (gpt-5/o-series) reject `max_tokens` (want `max_completion_tokens`)
@@ -138,11 +144,15 @@ class OpenAIProvider(LLMProvider):
                     self.use_max_completion_tokens = True
                 elif (param == "temperature" or "temperature" in message) and "temperature" in kwargs:
                     kwargs.pop("temperature")
-                elif (param == "reasoning_effort" or "reasoning_effort" in message) and oa_tools:
+                elif param == "reasoning_effort" or "reasoning_effort" in message:
                     # gpt-6 family: function tools over /v1/chat/completions are only
                     # allowed when reasoning_effort is 'none'. Disable reasoning for
-                    # tool-calling turns and retry.
-                    kwargs["reasoning_effort"] = "none"
+                    # tool-calling turns and retry. Otherwise the model simply does
+                    # not accept the configured effort, so drop it.
+                    if oa_tools:
+                        kwargs["reasoning_effort"] = "none"
+                    else:
+                        kwargs.pop("reasoning_effort", None)
                 else:
                     raise
         if resp is None:

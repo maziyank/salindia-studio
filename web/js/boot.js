@@ -26,6 +26,11 @@
     if (e.key === "Escape") closeProviderMenu();
   });
 
+  // -------- reasoning effort --------
+  $("reasoningEffort").addEventListener("change", (e) => {
+    state.reasoningEffort = e.target.value;
+  });
+
   // init
   loadHealth();
   (async () => {

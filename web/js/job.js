@@ -61,6 +61,7 @@
     detailRow(grid, "Job ID", job.job_id, true);
     detailRow(grid, "Route", spec.route || "create");
     detailRow(grid, "Provider", spec.provider_override || "default");
+    detailRow(grid, "Reasoning effort", spec.reasoning_effort || "default");
     detailRow(grid, "Created", fmtTime(job.created_at));
     detailRow(grid, "Started", fmtTime(job.started_at));
     detailRow(grid, "Finished", fmtTime(job.finished_at));

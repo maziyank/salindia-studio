@@ -8,6 +8,7 @@
     fd.append("prompt", prompt);
     fd.append("route", state.route);
     if (state.provider) fd.append("provider_override", state.provider);
+    if (state.reasoningEffort) fd.append("reasoning_effort", state.reasoningEffort);
     fd.append("no_confirm", "true");
     fd.append("options", JSON.stringify(state.spec || {}));
     Object.keys(extra || {}).forEach((k) => fd.append(k, extra[k]));

@@ -28,6 +28,7 @@
     spec: null,             // design spec reused for the build phase
     route: "create",
     provider: "",
+    reasoningEffort: "",   // "" = server default; minimal|low|medium|high
     page: 1,                // history pagination (1-based)
     previewPath: null,      // live-preview proxy path for the active job
   };

@@ -81,6 +81,10 @@ class Settings(BaseSettings):
     custom_label: str = ""
     llm_temperature: float = 0.4
     llm_max_tokens: int = 8192
+    # Reasoning effort for reasoning-capable models (gpt-5/o-series, Gemini
+    # thinking models). Empty = use the model default. One of
+    # minimal|low|medium|high. Ignored by providers without such a knob.
+    llm_reasoning_effort: str = ""
     llm_max_iterations: int = 40
 
     # Image generation
@@ -143,6 +147,19 @@ class Settings(BaseSettings):
         if v not in {"openai", "anthropic", "gemini", "kimi", "azure", "custom"}:
             raise ValueError(
                 "LLM_PROVIDER must be one of openai|anthropic|gemini|kimi|azure|custom"
+            )
+        return v
+
+    @field_validator("llm_reasoning_effort")
+    @classmethod
+    def _validate_reasoning_effort(cls, v: str) -> str:
+        v = v.strip().lower()
+        if v in {"", "default"}:
+            return ""
+        if v not in {"minimal", "low", "medium", "high"}:
+            raise ValueError(
+                "LLM_REASONING_EFFORT must be one of minimal|low|medium|high "
+                "(or empty for the model default)"
             )
         return v
 

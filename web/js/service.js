@@ -101,6 +101,11 @@
       }
       renderProviderMenu(d);
       state.providersLoaded = true;
+      // Show the server's default reasoning effort on the wizard selector.
+      const effSel = $("reasoningEffort");
+      if (effSel) {
+        effSel.options[0].textContent = "Default (" + (d.llm_reasoning_effort || "model") + ")";
+      }
 
       // MCP panel — only shown when the server exposes it
       if (d.mcp && d.mcp.enabled) {

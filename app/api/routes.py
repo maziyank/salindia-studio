@@ -52,6 +52,23 @@ router = APIRouter()
 
 _WEB_INDEX = Path(__file__).resolve().parents[2] / "web" / "index.html"
 
+_REASONING_EFFORTS = ("minimal", "low", "medium", "high")
+
+
+def _validate_reasoning_effort(value: Optional[str]) -> Optional[str]:
+    """Normalize a per-request reasoning-effort override. Empty/'default' means
+    "use the server default" and yields None."""
+    if not value:
+        return None
+    v = value.strip().lower()
+    if v in ("", "default"):
+        return None
+    if v not in _REASONING_EFFORTS:
+        raise HTTPException(
+            400, "reasoning_effort must be one of " + "|".join(_REASONING_EFFORTS)
+        )
+    return v
+
 
 # ---------------------------------------------------------------------------
 # Web UI
@@ -79,6 +96,8 @@ async def health() -> dict:
         "ppt_master_error": rt.last_error,
         "storage_backend": s.storage_backend,
         "llm_provider": s.llm_provider,
+        "llm_reasoning_effort": s.llm_reasoning_effort,
+        "reasoning_effort_options": list(_REASONING_EFFORTS),
         "available_providers": list_available_providers(),
         "providers": list_provider_catalog(),
         "allowed_routes": s.allowed_routes,
@@ -97,6 +116,7 @@ class JobCreateRequest(BaseModel):
     route: str = "create"
     sources: List[str] = Field(default_factory=list, description="Logical paths to files already in storage")
     provider_override: Optional[str] = None
+    reasoning_effort: Optional[str] = None
     webhook_url: Optional[str] = None
     webhook_secret: Optional[str] = None
     no_confirm: bool = True
@@ -111,6 +131,7 @@ class OutlineRefineRequest(BaseModel):
     index: Optional[int] = Field(None, description="0-based slide index (required when action='slide')")
     instruction: Optional[str] = Field(None, description="Optional extra guidance for the model")
     provider_override: Optional[str] = None
+    reasoning_effort: Optional[str] = None
 
 
 async def _save_uploads(job_id_prefix: str, files: List[UploadFile]) -> List[str]:
@@ -166,6 +187,7 @@ async def create_job(
     prompt: str = Form(...),
     route: str = Form("create"),
     provider_override: Optional[str] = Form(None),
+    reasoning_effort: Optional[str] = Form(None),
     webhook_url: Optional[str] = Form(None),
     webhook_secret: Optional[str] = Form(None),
     no_confirm: bool = Form(True),
@@ -201,6 +223,7 @@ async def create_job(
         route=route,
         sources=sources,
         provider_override=provider_override,
+        reasoning_effort=_validate_reasoning_effort(reasoning_effort),
         webhook_url=webhook_url,
         webhook_secret=webhook_secret,
         no_confirm=no_confirm,
@@ -223,6 +246,7 @@ async def create_job_json(req: JobCreateRequest,
     rec = await mgr.create_job(JobSpec(
         prompt=req.prompt, route=req.route, sources=req.sources,
         provider_override=req.provider_override, webhook_url=req.webhook_url,
+        reasoning_effort=_validate_reasoning_effort(req.reasoning_effort),
         webhook_secret=req.webhook_secret, no_confirm=req.no_confirm,
         outline_only=req.outline_only, options=req.options,
     ), user_id=identity.user_id)
@@ -243,11 +267,16 @@ async def refine_outline_endpoint(req: OutlineRefineRequest) -> dict:
     except Exception as e:  # noqa: BLE001
         raise HTTPException(400, f"LLM unavailable: {e}")
     try:
+        effort = _validate_reasoning_effort(req.reasoning_effort)
         if req.action == "all":
-            return {"outline": await refine_outline(llm, req.outline, req.instruction)}
+            return {"outline": await refine_outline(
+                llm, req.outline, req.instruction, reasoning_effort=effort
+            )}
         if req.index is None:
             raise HTTPException(400, "index is required when action='slide'")
-        slide = await refine_slide(llm, req.outline, req.index, req.instruction)
+        slide = await refine_slide(
+            llm, req.outline, req.index, req.instruction, reasoning_effort=effort
+        )
         return {"index": req.index, "slide": slide}
     except HTTPException:
         raise

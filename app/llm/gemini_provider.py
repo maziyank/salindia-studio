@@ -23,6 +23,7 @@ class GeminiProvider(LLMProvider):
         self.model = s.llm_model_gemini
         self.temperature = s.llm_temperature
         self.max_tokens = s.llm_max_tokens
+        self.reasoning_effort = s.llm_reasoning_effort
         self._client: Optional[genai.Client] = None
 
     def _ensure_client(self) -> genai.Client:
@@ -81,13 +82,18 @@ class GeminiProvider(LLMProvider):
         tools: Optional[List[Dict[str, Any]]] = None,
         temperature: Optional[float] = None,
         max_tokens: Optional[int] = None,
+        reasoning_effort: Optional[str] = None,
     ) -> LLMResponse:
         client = self._ensure_client()
+        effort = reasoning_effort if reasoning_effort is not None else self.reasoning_effort
         cfg = gtypes.GenerateContentConfig(
             temperature=temperature if temperature is not None else self.temperature,
             max_output_tokens=max_tokens or self.max_tokens,
             tools=self._normalize_tools(tools) or None,
             system_instruction=system if system else None,
+            thinking_config=(
+                gtypes.ThinkingConfig(thinking_level=effort) if effort else None
+            ),
         )
         contents = self._to_contents(messages)
         resp = await client.aio.models.generate_content(
