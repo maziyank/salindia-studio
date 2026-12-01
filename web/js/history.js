@@ -33,12 +33,15 @@
     box.innerHTML = '<div class="empty">Loading jobs…</div>';
     meta.textContent = "";
     $("historyPager").innerHTML = "";
+    $("usageStats").hidden = true;
+    $("usageStats").innerHTML = "";
     const offset = (state.page - 1) * PAGE_SIZE;
     try {
       const r = await fetch("/jobs?limit=" + PAGE_SIZE + "&offset=" + offset, { headers: authHeaders() });
       if (r.status === 401) { showLogin("Your session expired. Please sign in again."); return; }
       if (!r.ok) throw new Error("HTTP " + r.status);
       const d = await r.json();
+      renderUsageStats(d.usage, d.month_usage);
       const jobs = d.jobs || [];
       const total = Number(d.total != null ? d.total : jobs.length);
       const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
@@ -63,6 +66,40 @@
       err.textContent = "Could not load jobs: " + (e.message || e) + ".";
       box.appendChild(err);
     }
+  }
+  // Usage summary strip above the job list. `all` covers every job the caller
+  // can see; `month` is scoped to the current calendar month (UTC).
+  function renderUsageStats(all, month) {
+    const el = $("usageStats");
+    el.innerHTML = "";
+    const a = all || {};
+    const m = month || {};
+    const jobs = Number(a.jobs || 0);
+    if (!jobs) { el.hidden = true; return; }
+    const tok = Number(a.input_tokens || 0) + Number(a.output_tokens || 0);
+    const cards = [
+      ["Total jobs", fmtTokens(jobs)],
+      ["Completed", fmtTokens(a.completed)],
+      ["Failed", fmtTokens(a.failed)],
+      ["Cancelled", fmtTokens(a.cancelled)],
+      ["Tokens", fmtTokens(tok)],
+      ["Tool calls", fmtTokens(a.tool_calls)],
+      ["This month", fmtTokens(m.jobs) + " jobs"],
+      ["Month tokens", fmtTokens(Number(m.input_tokens || 0) + Number(m.output_tokens || 0))],
+    ];
+    cards.forEach(([label, value]) => {
+      const card = document.createElement("div");
+      card.className = "usage-stat";
+      const v = document.createElement("div");
+      v.className = "usage-stat-value";
+      v.textContent = value;
+      const l = document.createElement("div");
+      l.className = "usage-stat-label";
+      l.textContent = label;
+      card.append(v, l);
+      el.appendChild(card);
+    });
+    el.hidden = false;
   }
   function renderPager(total, pages) {
     const el = $("historyPager");

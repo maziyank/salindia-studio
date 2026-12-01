@@ -10,6 +10,7 @@ from app.api.auth import AuthIdentity, require_admin, require_auth
 from app.auth.sessions import get_session_store
 from app.auth.users import get_user_store
 from app.config import get_settings
+from app.jobs.manager import current_month_start, get_job_manager
 
 router = APIRouter()
 
@@ -23,11 +24,15 @@ class UserCreateRequest(BaseModel):
     username: str
     password: str
     role: str = Field("user", description="'admin' or 'user'")
+    quota_jobs: Optional[int] = Field(None, description="Monthly job limit; null = unlimited")
+    quota_tokens: Optional[int] = Field(None, description="Monthly token limit; null = unlimited")
 
 
 class UserUpdateRequest(BaseModel):
     password: Optional[str] = None
     role: Optional[str] = None
+    quota_jobs: Optional[int] = None
+    quota_tokens: Optional[int] = None
 
 
 def _set_session_cookie(response: Response, token: str) -> None:
@@ -78,13 +83,24 @@ async def me(identity: AuthIdentity = Depends(require_auth)) -> dict:
 
 @router.get("/users", tags=["users"])
 async def list_users(_: AuthIdentity = Depends(require_admin)) -> dict:
-    return {"users": [u.to_public() for u in get_user_store().list()]}
+    mgr = get_job_manager()
+    month_since = current_month_start()
+    users = []
+    for u in get_user_store().list():
+        pub = u.to_public()
+        pub["usage"] = mgr.usage_summary(user_id=u.id)
+        pub["month_usage"] = mgr.usage_summary(user_id=u.id, since=month_since)
+        users.append(pub)
+    return {"users": users, "period": "month"}
 
 
 @router.post("/users", tags=["users"])
 async def create_user(req: UserCreateRequest, _: AuthIdentity = Depends(require_admin)) -> dict:
     try:
-        user = get_user_store().create(req.username, req.password, req.role)
+        user = get_user_store().create(
+            req.username, req.password, req.role,
+            quota_jobs=req.quota_jobs, quota_tokens=req.quota_tokens,
+        )
     except ValueError as e:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
     return {"user": user.to_public()}
@@ -93,11 +109,21 @@ async def create_user(req: UserCreateRequest, _: AuthIdentity = Depends(require_
 @router.patch("/users/{user_id}", tags=["users"])
 async def update_user(user_id: str, req: UserUpdateRequest,
                       _: AuthIdentity = Depends(require_admin)) -> dict:
-    if req.password is None and req.role is None:
+    provided = req.model_fields_set
+    if not provided:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST,
                             detail="nothing to update")
+    fields: dict = {}
+    if "password" in provided:
+        fields["password"] = req.password
+    if "role" in provided:
+        fields["role"] = req.role
+    if "quota_jobs" in provided:
+        fields["quota_jobs"] = req.quota_jobs
+    if "quota_tokens" in provided:
+        fields["quota_tokens"] = req.quota_tokens
     try:
-        user = get_user_store().update(user_id, password=req.password, role=req.role)
+        user = get_user_store().update(user_id, **fields)
     except ValueError as e:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
     if req.password is not None:

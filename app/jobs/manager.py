@@ -17,6 +17,7 @@ import logging
 import time
 import uuid
 from dataclasses import asdict, dataclass, field
+from datetime import datetime, timezone
 from enum import Enum
 from pathlib import Path
 from typing import Any, Dict, List, Optional
@@ -32,6 +33,14 @@ from app.storage.base import StorageBackend
 from app.webhooks import dispatch_event
 
 log = logging.getLogger("jobs.manager")
+
+
+def current_month_start() -> str:
+    """UTC timestamp (matching job `created_at`) for the first instant of the
+    current month. Used to scope quota usage to a monthly window."""
+    now = datetime.now(timezone.utc)
+    start = now.replace(day=1, hour=0, minute=0, second=0, microsecond=0)
+    return start.strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 # ---------------------------------------------------------------------------
@@ -353,6 +362,56 @@ class JobManager:
         with self.db.connection() as conn:
             row = conn.execute(sql, tuple(params)).fetchone()
         return int(row[0])
+
+    def usage_summary(self, user_id: Optional[str] = None,
+                      since: Optional[str] = None) -> Dict[str, Any]:
+        """Aggregate usage across job records, optionally scoped to one user
+        and/or jobs created at or after `since` (an ISO timestamp).
+
+        Sums job counts by status plus token/tool/iteration totals and the
+        cumulative duration, so the UI can show per-user statistics without a
+        dedicated statistics endpoint.
+        """
+        sql = "SELECT status, record FROM jobs WHERE is_outline = 0"
+        params: List[Any] = []
+        if user_id is not None:
+            sql += " AND user_id = ?"
+            params.append(user_id)
+        if since is not None:
+            sql += " AND created_at >= ?"
+            params.append(since)
+        with self.db.connection() as conn:
+            rows = conn.execute(sql, tuple(params)).fetchall()
+
+        summary: Dict[str, Any] = {
+            "jobs": 0, "completed": 0, "failed": 0, "cancelled": 0,
+            "running": 0, "queued": 0,
+            "input_tokens": 0, "output_tokens": 0,
+            "tool_calls": 0, "iterations": 0, "duration_seconds": 0.0,
+        }
+        for row in rows:
+            summary["jobs"] += 1
+            status = row["status"]
+            if status in summary:
+                summary[status] += 1
+            try:
+                rec = json.loads(row["record"])
+            except (TypeError, ValueError):
+                continue
+            usage = rec.get("usage") or {}
+            for key in ("input_tokens", "output_tokens", "tool_calls", "iterations"):
+                try:
+                    summary[key] += int(usage.get(key) or 0)
+                except (TypeError, ValueError):
+                    pass
+            duration = rec.get("duration_seconds")
+            if duration:
+                try:
+                    summary["duration_seconds"] += float(duration)
+                except (TypeError, ValueError):
+                    pass
+        summary["duration_seconds"] = round(summary["duration_seconds"], 1)
+        return summary
 
     @staticmethod
     def _is_outline_job(rec: JobRecord) -> bool:

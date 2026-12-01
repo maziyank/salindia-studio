@@ -21,6 +21,8 @@ CREATE TABLE IF NOT EXISTS users (
     username_lc   TEXT NOT NULL UNIQUE,
     password_hash TEXT NOT NULL,
     role          TEXT NOT NULL DEFAULT 'user',
+    quota_jobs    INTEGER,
+    quota_tokens  INTEGER,
     created_at    TEXT NOT NULL,
     updated_at    TEXT NOT NULL
 );
@@ -57,6 +59,11 @@ class Database:
             "CREATE INDEX IF NOT EXISTS idx_jobs_user_created "
             "ON jobs (user_id, created_at DESC, is_outline)"
         )
+        user_columns = {row["name"] for row in conn.execute("PRAGMA table_info(users)")}
+        if "quota_jobs" not in user_columns:
+            conn.execute("ALTER TABLE users ADD COLUMN quota_jobs INTEGER")
+        if "quota_tokens" not in user_columns:
+            conn.execute("ALTER TABLE users ADD COLUMN quota_tokens INTEGER")
 
     @contextmanager
     def connection(self) -> Iterator[sqlite3.Connection]:

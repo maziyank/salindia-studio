@@ -36,6 +36,40 @@
     return r.json().catch(() => ({}));
   }
 
+  // -------- usage helpers --------
+  function userUsageText(u) {
+    const a = u.usage || {};
+    const jobs = Number(a.jobs || 0);
+    if (!jobs) return "No generations yet";
+    const bits = [jobs + (jobs === 1 ? " job" : " jobs")];
+    if (a.completed) bits.push(Number(a.completed) + " completed");
+    if (a.failed) bits.push(Number(a.failed) + " failed");
+    if (a.cancelled) bits.push(Number(a.cancelled) + " cancelled");
+    const tok = Number(a.input_tokens || 0) + Number(a.output_tokens || 0);
+    if (tok) bits.push(fmtTokens(tok) + " tokens");
+    return bits.join("  ·  ");
+  }
+
+  // Monthly usage vs. quota, e.g. "jobs 3/5 · tokens 12,000/50,000".
+  function userQuotaText(u) {
+    const m = u.month_usage || {};
+    const parts = [];
+    if (u.quota_jobs != null) parts.push("jobs " + fmtTokens(m.jobs) + "/" + fmtTokens(u.quota_jobs));
+    const tok = Number(m.input_tokens || 0) + Number(m.output_tokens || 0);
+    if (u.quota_tokens != null) parts.push("tokens " + fmtTokens(tok) + "/" + fmtTokens(u.quota_tokens));
+    return parts.length ? "This month: " + parts.join("  ·  ") : "No monthly quota";
+  }
+
+  function quotaExceeded(u) {
+    const m = u.month_usage || {};
+    if (u.quota_jobs != null && Number(m.jobs || 0) >= Number(u.quota_jobs)) return true;
+    if (u.quota_tokens != null) {
+      const tok = Number(m.input_tokens || 0) + Number(m.output_tokens || 0);
+      if (tok >= Number(u.quota_tokens)) return true;
+    }
+    return false;
+  }
+
   function renderUsers(users) {
     const box = $("userList");
     box.innerHTML = "";
@@ -44,6 +78,9 @@
     users.forEach((u) => {
       const row = document.createElement("div");
       row.className = "user-row";
+
+      const top = document.createElement("div");
+      top.className = "user-top";
 
       const name = document.createElement("div");
       name.className = "user-name";
@@ -54,6 +91,7 @@
         tag.textContent = "you";
         name.appendChild(tag);
       }
+      top.appendChild(name);
 
       const actions = document.createElement("div");
       actions.className = "user-actions";
@@ -104,8 +142,72 @@
         } catch (err) { toast(err.message, true); }
       };
       actions.appendChild(del);
+      top.appendChild(actions);
 
-      row.append(name, actions);
+      // Usage line + monthly quota progress.
+      const meta = document.createElement("div");
+      meta.className = "user-meta";
+      const usage = document.createElement("span");
+      usage.className = "user-usage";
+      usage.textContent = userUsageText(u);
+      const note = document.createElement("span");
+      note.className = "user-quota-note" + (quotaExceeded(u) ? " over" : "");
+      note.textContent = userQuotaText(u);
+      meta.append(usage, note);
+
+      // Quota editor: blank means unlimited.
+      const quota = document.createElement("div");
+      quota.className = "user-quota";
+
+      const jobsField = document.createElement("label");
+      jobsField.className = "user-quota-field";
+      jobsField.textContent = "Job limit";
+      const jobsInput = document.createElement("input");
+      jobsInput.type = "number";
+      jobsInput.min = "0";
+      jobsInput.placeholder = "∞";
+      jobsInput.value = u.quota_jobs == null ? "" : String(u.quota_jobs);
+      jobsField.appendChild(jobsInput);
+
+      const tokField = document.createElement("label");
+      tokField.className = "user-quota-field";
+      tokField.textContent = "Token limit";
+      const tokInput = document.createElement("input");
+      tokInput.type = "number";
+      tokInput.min = "0";
+      tokInput.placeholder = "∞";
+      tokInput.value = u.quota_tokens == null ? "" : String(u.quota_tokens);
+      tokField.appendChild(tokInput);
+
+      const save = document.createElement("button");
+      save.type = "button"; save.className = "btn-ghost"; save.textContent = "Save quotas";
+      save.onclick = async () => {
+        const rawJobs = jobsInput.value.trim();
+        const rawTok = tokInput.value.trim();
+        const body = {
+          quota_jobs: rawJobs === "" ? null : Number(rawJobs),
+          quota_tokens: rawTok === "" ? null : Number(rawTok),
+        };
+        const bad = (v) => v !== null && (!Number.isInteger(v) || v < 0);
+        if (bad(body.quota_jobs) || bad(body.quota_tokens)) {
+          toast("Limits must be whole numbers ≥ 0 (leave blank for unlimited).", true);
+          return;
+        }
+        save.disabled = true;
+        try {
+          await userRequest("PATCH", "/users/" + encodeURIComponent(u.id), body);
+          toast("Quotas updated.");
+          await loadUsers();
+        } catch (err) {
+          toast(err.message, true);
+        } finally {
+          save.disabled = false;
+        }
+      };
+
+      quota.append(jobsField, tokField, save);
+
+      row.append(top, meta, quota);
       box.appendChild(row);
     });
   }

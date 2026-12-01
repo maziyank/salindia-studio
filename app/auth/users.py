@@ -31,6 +31,9 @@ _USERNAME_RE = re.compile(r"^[A-Za-z0-9_.@-]{3,64}$")
 _ROLES = {"admin", "user"}
 MIN_PASSWORD_LENGTH = 8
 
+# Sentinel for "leave this field unchanged" on update().
+_UNSET = object()
+
 
 def _now() -> str:
     return datetime.now(timezone.utc).isoformat()
@@ -75,12 +78,27 @@ def _validate_role(role: str) -> str:
     return role
 
 
+def _validate_quota(value: Optional[int]) -> Optional[int]:
+    """Quotas are non-negative integers; None means unlimited."""
+    if value is None:
+        return None
+    try:
+        value = int(value)
+    except (TypeError, ValueError):
+        raise ValueError("quota must be a non-negative integer or null")
+    if value < 0:
+        raise ValueError("quota must be a non-negative integer or null")
+    return value
+
+
 @dataclass
 class User:
     id: str
     username: str
     password_hash: str
     role: str = "user"
+    quota_jobs: Optional[int] = None
+    quota_tokens: Optional[int] = None
     created_at: str = field(default_factory=_now)
     updated_at: str = field(default_factory=_now)
 
@@ -89,6 +107,8 @@ class User:
             "id": self.id,
             "username": self.username,
             "role": self.role,
+            "quota_jobs": self.quota_jobs,
+            "quota_tokens": self.quota_tokens,
             "created_at": self.created_at,
         }
 
@@ -99,6 +119,8 @@ def _row_to_user(row) -> User:
         username=row["username"],
         password_hash=row["password_hash"],
         role=row["role"],
+        quota_jobs=row["quota_jobs"],
+        quota_tokens=row["quota_tokens"],
         created_at=row["created_at"],
         updated_at=row["updated_at"],
     )
@@ -136,15 +158,21 @@ class UserStore:
         return int(row[0])
 
     # ----- mutations -----
-    def create(self, username: str, password: str, role: str = "user") -> User:
+    def create(self, username: str, password: str, role: str = "user",
+               quota_jobs: Optional[int] = None,
+               quota_tokens: Optional[int] = None) -> User:
         username = _validate_username(username)
         password = _validate_password(password)
         role = _validate_role(role)
+        quota_jobs = _validate_quota(quota_jobs)
+        quota_tokens = _validate_quota(quota_tokens)
         user = User(
             id=secrets.token_hex(8),
             username=username,
             password_hash=hash_password(password),
             role=role,
+            quota_jobs=quota_jobs,
+            quota_tokens=quota_tokens,
         )
         with self.db.connection() as conn:
             if conn.execute(
@@ -152,10 +180,12 @@ class UserStore:
             ).fetchone():
                 raise ValueError("username already exists")
             conn.execute(
-                "INSERT INTO users (id, username, username_lc, password_hash, role, created_at, updated_at) "
-                "VALUES (?, ?, ?, ?, ?, ?, ?)",
+                "INSERT INTO users (id, username, username_lc, password_hash, role, "
+                "quota_jobs, quota_tokens, created_at, updated_at) "
+                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
                 (user.id, user.username, username.lower(), user.password_hash,
-                 user.role, user.created_at, user.updated_at),
+                 user.role, user.quota_jobs, user.quota_tokens,
+                 user.created_at, user.updated_at),
             )
         return user
 
@@ -164,6 +194,8 @@ class UserStore:
         user_id: str,
         password: Optional[str] = None,
         role: Optional[str] = None,
+        quota_jobs=_UNSET,
+        quota_tokens=_UNSET,
     ) -> User:
         with self.db.connection() as conn:
             row = conn.execute("SELECT * FROM users WHERE id = ?", (user_id,)).fetchone()
@@ -171,6 +203,8 @@ class UserStore:
                 raise ValueError("user not found")
             current_role = row["role"]
             password_hash = row["password_hash"]
+            current_quota_jobs = row["quota_jobs"]
+            current_quota_tokens = row["quota_tokens"]
             if role is not None:
                 role = _validate_role(role)
                 if current_role == "admin" and role != "admin":
@@ -183,16 +217,24 @@ class UserStore:
                 current_role = role
             if password is not None:
                 password_hash = hash_password(_validate_password(password))
+            if quota_jobs is not _UNSET:
+                current_quota_jobs = _validate_quota(quota_jobs)
+            if quota_tokens is not _UNSET:
+                current_quota_tokens = _validate_quota(quota_tokens)
             updated_at = _now()
             conn.execute(
-                "UPDATE users SET password_hash = ?, role = ?, updated_at = ? WHERE id = ?",
-                (password_hash, current_role, updated_at, user_id),
+                "UPDATE users SET password_hash = ?, role = ?, quota_jobs = ?, "
+                "quota_tokens = ?, updated_at = ? WHERE id = ?",
+                (password_hash, current_role, current_quota_jobs,
+                 current_quota_tokens, updated_at, user_id),
             )
         return User(
             id=user_id,
             username=row["username"],
             password_hash=password_hash,
             role=current_role,
+            quota_jobs=current_quota_jobs,
+            quota_tokens=current_quota_tokens,
             created_at=row["created_at"],
             updated_at=updated_at,
         )

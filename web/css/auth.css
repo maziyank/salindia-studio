@@ -27,11 +27,27 @@
 }
 .user-list { display: flex; flex-direction: column; gap: 8px; }
 .user-row {
-  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  display: flex; flex-direction: column; gap: 8px;
   background: var(--paper); border: 1.5px solid #cdbfa3; border-radius: 4px;
   padding: 10px 12px;
 }
+.user-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .user-name { font-size: .88rem; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.user-meta { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.user-usage, .user-quota-note {
+  font-family: "JetBrains Mono", monospace; font-size: .68rem; color: var(--muted);
+}
+.user-quota-note.over { color: var(--errc); }
+.user-quota { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.user-quota-field {
+  display: flex; align-items: center; gap: 6px;
+  font-family: "JetBrains Mono", monospace; font-size: .66rem;
+  text-transform: uppercase; letter-spacing: .06em; color: var(--muted);
+}
+.user-quota-field input {
+  font-family: inherit; font-size: .78rem; width: 84px; background: var(--card);
+  border: 1.5px solid var(--rule); border-radius: 3px; padding: 4px 7px; color: var(--ink);
+}
 .user-you {
   font-family: "JetBrains Mono", monospace; font-size: .62rem; font-weight: 700;
   text-transform: uppercase; letter-spacing: .1em; color: var(--clay-deep);

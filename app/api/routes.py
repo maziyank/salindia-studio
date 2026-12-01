@@ -42,7 +42,7 @@ import httpx
 from app.api.auth import AuthIdentity, require_auth, require_auth_sse, require_auth_ws
 from app.config import get_settings
 from app.events import EventBus, EventType, bus
-from app.jobs.manager import JobManager, JobSpec, get_job_manager
+from app.jobs.manager import JobManager, JobSpec, current_month_start, get_job_manager
 from app.llm.factory import get_llm, list_available_providers, list_provider_catalog
 from app.pptmaster.runtime import get_runtime
 from app.preview.manager import get_preview_manager
@@ -129,6 +129,37 @@ async def _save_uploads(job_id_prefix: str, files: List[UploadFile]) -> List[str
     return out
 
 
+def _enforce_quota(identity: AuthIdentity) -> None:
+    """Reject job creation when the caller's monthly quota is exhausted.
+
+    Quotas are per user and apply to the current calendar month (UTC). A
+    ``None`` quota means unlimited. API-key callers (no user id) are not
+    quota-limited.
+    """
+    if not identity.user_id:
+        return
+    from app.auth.users import get_user_store
+
+    user = get_user_store().get(identity.user_id)
+    if not user or (user.quota_jobs is None and user.quota_tokens is None):
+        return
+    summary = get_job_manager().usage_summary(
+        user_id=user.id, since=current_month_start()
+    )
+    if user.quota_jobs is not None and summary["jobs"] >= user.quota_jobs:
+        raise HTTPException(
+            status.HTTP_429_TOO_MANY_REQUESTS,
+            f"Monthly job quota reached ({summary['jobs']}/{user.quota_jobs}).",
+        )
+    if user.quota_tokens is not None:
+        used = summary["input_tokens"] + summary["output_tokens"]
+        if used >= user.quota_tokens:
+            raise HTTPException(
+                status.HTTP_429_TOO_MANY_REQUESTS,
+                f"Monthly token quota reached ({used}/{user.quota_tokens}).",
+            )
+
+
 @router.post("/jobs", tags=["jobs"])
 async def create_job(
     request: Request,
@@ -148,6 +179,7 @@ async def create_job(
     and their logical paths are passed to the agent as the source list.
     `options` may carry a JSON object of structured job options (e.g. a design spec).
     """
+    _enforce_quota(identity)
     mgr = get_job_manager()
     parsed_options: dict = {}
     if options:
@@ -186,6 +218,7 @@ async def create_job_json(req: JobCreateRequest,
                           identity: AuthIdentity = Depends(require_auth)) -> dict:
     """JSON-only job creation (no file upload). Use this when sources are
     already in storage and you have their logical paths."""
+    _enforce_quota(identity)
     mgr = get_job_manager()
     rec = await mgr.create_job(JobSpec(
         prompt=req.prompt, route=req.route, sources=req.sources,
@@ -239,6 +272,10 @@ async def list_jobs(limit: int = 100, offset: int = 0,
         "total": mgr.count_jobs(user_id=identity.user_id),
         "limit": limit,
         "offset": offset,
+        "usage": mgr.usage_summary(user_id=identity.user_id),
+        "month_usage": mgr.usage_summary(
+            user_id=identity.user_id, since=current_month_start()
+        ),
     }
 
 
