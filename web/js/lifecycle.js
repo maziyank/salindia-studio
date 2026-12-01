@@ -9,6 +9,7 @@
     state.done = true;
     closeStreams();
     setBusy(false);
+    hideRetryBar();
     const outline = (d && d.outline) || state.outline;
     if (!outline) { outlineStatus("err", "The agent finished without returning an outline."); return; }
     renderOutline(outline);
@@ -24,6 +25,7 @@
     outlineStatus("err", "Could not generate an outline: " + err);
     if (!stepAllowed(2)) { state.phase = "outline"; }
     showStep(3);
+    showRetryBar(false);
     toast("Outline failed: " + err, true);
   }
 
@@ -32,6 +34,7 @@
     stopTimer();
     setTokens(d.usage);
     setState("completed");
+    hideRetryBar();
     setPercent(100);
     setStage("Deck ready");
     logLine("done", "✓ Job completed" + usageSuffix(d));
@@ -57,6 +60,7 @@
     closeStreams();
     setBusy(false);
     addRecent(state.jobId, "failed");
+    showRetryBar(true);
     toast("Job failed: " + err, true);
   }
   function onCancelled() {
@@ -69,6 +73,57 @@
     closeStreams();
     setBusy(false);
     addRecent(state.jobId, "cancelled");
+    showRetryBar(true);
+  }
+
+  // -------- retry / continue --------
+  function showRetryBar(canContinue) {
+    const bar = $("retryBar");
+    if (!bar) return;
+    // Only a job that actually exists can be retried; a failed submission
+    // (e.g. the POST /jobs request was rejected) has nothing to re-run.
+    if (!state.jobId) { bar.hidden = true; return; }
+    bar.hidden = false;
+    const c = $("continueBtn");
+    if (c) c.hidden = !canContinue;
+  }
+  function hideRetryBar() {
+    const bar = $("retryBar");
+    if (bar) bar.hidden = true;
+  }
+  async function retryCurrentJob(mode) {
+    if (!state.jobId) return;
+    try {
+      const r = await fetch("/jobs/" + state.jobId + "/retry", {
+        method: "POST",
+        headers: Object.assign({ "Content-Type": "application/json" }, authHeaders()),
+        body: JSON.stringify({ mode: mode }),
+      });
+      if (!r.ok) {
+        const d = await r.json().catch(() => ({}));
+        toast(d.detail || ("Retry failed (" + r.status + ")"), true);
+        return;
+      }
+      hideRetryBar();
+      toast(mode === "continue" ? "Resuming job…" : "Retrying job…");
+      if (state.phase === "outline") {
+        outlineStatus("running", mode === "continue" ? "Resuming the outline…" : "Regenerating the outline…");
+      }
+      reattach(state.jobId, mode);
+    } catch (e) { toast("Retry failed", true); }
+  }
+  function reattach(jobId, mode) {
+    // Re-open the stream for a re-queued job while keeping the current phase.
+    closeStreams();
+    state.done = false;
+    clearLog();
+    setState("queued");
+    setPercent(null);
+    setStage(mode === "continue" ? "Resuming…" : "Re-queued…");
+    setBusy(true);
+    startTimer();
+    logLine("meta", "Job re-queued under " + jobId.slice(0, 12) + "…");
+    openStream(jobId);
   }
 
   // -------- streaming ----------

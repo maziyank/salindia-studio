@@ -2,12 +2,19 @@
 
 State machine:
   QUEUED -> RUNNING -> (COMPLETED | FAILED | CANCELLED)
+  (FAILED | CANCELLED) -> QUEUED   # via retry() / continue()
 
 A bounded semaphore enforces MAX_CONCURRENT_JOBS. Each job runs in its own
 asyncio Task; the agent loop runs inside that task. Job records are persisted
 to the `jobs` table of the service SQLite database so a server restart can
 show historical jobs (restoration of running jobs is NOT supported in this
 single-process design - they are marked FAILED on restart).
+
+A failed or cancelled job can be re-run under the same job_id via retry().
+Two modes: "retry" starts over from the original prompt (clearing generated
+artifacts but keeping the uploaded sources), while "continue" resumes from the
+partial workdir (design_spec.md, spec_lock.md, svg_output/, ...) left behind
+by the interrupted run.
 """
 from __future__ import annotations
 
@@ -211,7 +218,7 @@ class JobManager:
         self._tasks[job_id] = asyncio.create_task(self._run_job(job_id, spec))
         return rec
 
-    async def _run_job(self, job_id: str, spec: JobSpec) -> None:
+    async def _run_job(self, job_id: str, spec: JobSpec, resume: bool = False) -> None:
         async with self._semaphore:
             rec = self._records.get(job_id)
             if not rec:
@@ -219,6 +226,9 @@ class JobManager:
             rec.status = JobStatus.RUNNING.value
             rec.started_at = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
             await self._persist(rec)
+            # A "continue" run resumes from the partial workdir, so its prompt
+            # tells the agent to inspect and build on what is already there.
+            user_prompt = self._resume_prompt(spec.prompt) if resume else spec.prompt
             try:
                 if spec.outline_only:
                     # Standalone planning phase: engine-agnostic. The outline is
@@ -226,7 +236,7 @@ class JobManager:
                     # we do NOT stage into (or touch) the PPT Master repo here.
                     loop = AgentLoop(
                         job_id=job_id,
-                        user_prompt=spec.prompt,
+                        user_prompt=user_prompt,
                         provider_override=spec.provider_override,
                         tools=get_outline_tools(self.storage, spec.sources),
                         outline_only=True,
@@ -237,10 +247,12 @@ class JobManager:
                     # appear to the client as the agent writes them, then stage
                     # sources into the engine's workdir and drive the renderer.
                     await self._start_preview(job_id)
+                    # Idempotent: already-staged files are skipped, so this is
+                    # safe for a "continue" run whose sources are in place.
                     await self._stage_sources(job_id, spec.sources)
                     loop = AgentLoop(
                         job_id=job_id,
-                        user_prompt=spec.prompt,
+                        user_prompt=user_prompt,
                         provider_override=spec.provider_override,
                         reasoning_effort=spec.reasoning_effort,
                     )
@@ -300,8 +312,11 @@ class JobManager:
 
     async def _stage_sources(self, job_id: str, sources: List[str]) -> None:
         """Copy uploaded source files from storage into the agent's workdir
-        so the LLM can read them. For local storage this is a no-op if the
-        file already lives in the right place.
+        so the LLM can read them.
+
+        Best-effort and idempotent: already-staged files are skipped, and a
+        source that is no longer present in storage (for example because a
+        previous run already staged it) does not abort the job.
         """
         if not sources:
             return
@@ -310,16 +325,118 @@ class JobManager:
         workdir = rt.projects_dir / job_id / "sources"
         workdir.mkdir(parents=True, exist_ok=True)
         for src in sources:
-            local = await self.storage.make_local_path(src)
             dest = workdir / Path(src).name
-            if not Path(local).exists():
+            if dest.exists():
+                continue
+            try:
+                local = await self.storage.make_local_path(src)
+            except FileNotFoundError:
+                log.warning("source %r not found in storage; skipping", src)
+                continue
+            src_path = Path(local)
+            if not src_path.exists():
                 log.warning("source %r not found at %r; skipping", src, local)
                 continue
-            if local != str(dest):
-                Path(local).replace(dest) if Path(local).parent != dest.parent else None
-                # Above branch is fragile; just copy to be safe.
-                if not dest.exists():
-                    dest.write_bytes(Path(local).read_bytes())
+            if src_path.resolve() != dest.resolve():
+                dest.write_bytes(src_path.read_bytes())
+
+    @staticmethod
+    def _resume_prompt(original: str) -> str:
+        """Prompt for a 'continue' run: keep the original instruction but tell
+        the agent to build on the partial workdir instead of restarting."""
+        return (
+            original
+            + "\n\n--- RESUME (this job was interrupted before completion) ---\n"
+            "Your workdir projects/<job_id>/ already contains partial progress "
+            "from the previous attempt: inspect it with `list_dir` and `read_file` "
+            "(design_spec.md, spec_lock.md, svg_output/, images/). Do NOT start "
+            "over from scratch. Continue from the existing artifacts: produce only "
+            "the missing or incomplete slides, then run the SVG quality checker, "
+            "export the .pptx, and call `finalize_deck`. If a finished .pptx is "
+            "already present, just call `finalize_deck` with it."
+        )
+
+    def _clean_generated(self, job_id: str) -> None:
+        """Remove artifacts from a previous attempt so a 'retry' starts clean.
+        Uploaded sources (sources/) are preserved."""
+        from app.pptmaster.runtime import get_runtime
+        import shutil
+
+        wd = get_runtime().projects_dir / job_id
+        if not wd.exists():
+            return
+        for rel in ("svg_output", "images", "design_spec.md", "spec_lock.md"):
+            target = wd / rel
+            try:
+                if target.is_dir():
+                    shutil.rmtree(target, ignore_errors=True)
+                elif target.exists():
+                    target.unlink()
+            except OSError as e:  # noqa: BLE001
+                log.warning("could not clean %s for %s: %r", rel, job_id, e)
+        for pptx in wd.glob("*.pptx"):
+            try:
+                pptx.unlink()
+            except OSError:
+                pass
+
+    async def retry(self, job_id: str, mode: str = "retry") -> JobRecord:
+        """Re-run a failed or cancelled job under the same job_id.
+
+        mode="retry"    -> start over from the original prompt
+        mode="continue" -> resume from the partial workdir left by the last run
+
+        Raises KeyError if the job does not exist and ValueError if it is not
+        in a terminal (failed/cancelled) state or the mode is invalid.
+        """
+        mode = (mode or "retry").strip().lower()
+        if mode not in ("retry", "continue"):
+            raise ValueError("mode must be 'retry' or 'continue'")
+        rec = self._records.get(job_id)
+        if not rec:
+            raise KeyError(job_id)
+        if rec.status not in (JobStatus.FAILED.value, JobStatus.CANCELLED.value):
+            raise ValueError(
+                f"job {job_id} is {rec.status}; only failed or cancelled jobs can be retried"
+            )
+        existing = self._tasks.get(job_id)
+        if existing and not existing.done():
+            raise ValueError(f"job {job_id} is already running")
+
+        try:
+            spec = JobSpec(**rec.spec)
+        except TypeError as e:
+            raise ValueError(f"job {job_id} has an incompatible spec: {e}")
+
+        resume = mode == "continue" and not spec.outline_only
+        if mode == "retry" and not spec.outline_only:
+            self._clean_generated(job_id)
+
+        # Reset the record for the new run, keeping identity/creation metadata.
+        rec.status = JobStatus.QUEUED.value
+        rec.started_at = None
+        rec.finished_at = None
+        rec.export_path = None
+        rec.export_name = None
+        rec.error = None
+        rec.duration_seconds = None
+        rec.usage = {}
+        rec.preview_path = None
+        rec.outline = None
+        # Drop the previous run's event history so reconnecting clients replay
+        # only this run (a stale terminal event would otherwise close streams).
+        await bus.reset(job_id)
+        await self._persist(rec)
+        await bus.publish(Event(job_id=job_id, type=EventType.JOB_RETRIED,
+                                data={"mode": mode}))
+
+        wh_url = spec.webhook_url or self.settings.webhook_default_url
+        if wh_url:
+            asyncio.create_task(self._webhook_dispatcher(
+                job_id, wh_url, spec.webhook_secret or self.settings.webhook_secret))
+        self._tasks[job_id] = asyncio.create_task(
+            self._run_job(job_id, spec, resume=resume))
+        return rec
 
     async def cancel(self, job_id: str) -> bool:
         loop = self._loops.get(job_id)

@@ -121,7 +121,7 @@ def test_mcp_tools_and_resources_listed():
         r = _mcp_call(client, "tools/list")
         assert r.status_code == 200, r.text
         names = {t["name"] for t in r.json()["result"]["tools"]}
-        assert names == {"create_deck_job", "get_job", "list_jobs", "cancel_job"}, names
+        assert names == {"create_deck_job", "get_job", "list_jobs", "cancel_job", "retry_job"}, names
 
         r = _mcp_call(client, "resources/templates/list")
         assert r.status_code == 200, r.text
@@ -143,6 +143,30 @@ def test_mcp_tool_error_is_reported():
         print("OK: MCP tool errors surface to the client")
 
 
+def test_retry_endpoint_validation():
+    from fastapi.testclient import TestClient
+    from app.main import app
+    with TestClient(app) as client:
+        # Unknown job -> 404
+        r = client.post(
+            "/jobs/does-not-exist/retry",
+            headers={"X-API-Key": "test-key"},
+            json={"mode": "retry"},
+        )
+        assert r.status_code == 404, r.text
+        assert r.json()["detail"] == "job not found"
+
+        # Bad mode -> 400
+        r = client.post(
+            "/jobs/does-not-exist/retry",
+            headers={"X-API-Key": "test-key"},
+            json={"mode": "bogus"},
+        )
+        assert r.status_code == 400, r.text
+        assert "mode must be 'retry' or 'continue'" in r.json()["detail"]
+        print("OK: retry endpoint validation")
+
+
 if __name__ == "__main__":
     test_imports()
     test_health_endpoint()
@@ -151,4 +175,5 @@ if __name__ == "__main__":
     test_mcp_auth_enforced()
     test_mcp_tools_and_resources_listed()
     test_mcp_tool_error_is_reported()
+    test_retry_endpoint_validation()
     print("\nAll smoke tests passed.")

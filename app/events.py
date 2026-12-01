@@ -28,6 +28,7 @@ class EventType(str, Enum):
     JOB_THOUGHT = "job.thought"          # free-form LLM assistant text chunk
     JOB_OUTLINE = "job.outline"          # structured content outline awaiting confirmation
     JOB_PREVIEW = "job.preview"          # live-preview editor is available for this job
+    JOB_RETRIED = "job.retried"          # a failed/cancelled job was re-queued
     JOB_WARNING = "job.warning"
     JOB_COMPLETED = "job.completed"
     JOB_FAILED = "job.failed"
@@ -104,6 +105,13 @@ class EventBus:
 
     def get_log(self, job_id: str) -> List[Event]:
         return list(self._logs.get(job_id, []))
+
+    async def reset(self, job_id: str) -> None:
+        """Discard a job's event history. Called before re-running a job so a
+        reconnecting client replays only the new run, not the previous
+        terminal (failed/cancelled) event that would close its stream."""
+        async with self._lock:
+            self._logs.pop(job_id, None)
 
     async def drain(self, job_id: str, q: asyncio.Queue, timeout: float = 1.0) -> AsyncIterator[Event]:
         """Yield events as they arrive. Used by the WS handler."""

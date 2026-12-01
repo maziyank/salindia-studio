@@ -52,6 +52,7 @@
 
   async function reopen(jobId) {
     // Reset view, then attach to an existing job.
+    hideRetryBar();
     $("result").classList.remove("show");
     hidePreview();
     state.previewPath = null;
@@ -74,6 +75,8 @@
       if (r.ok) {
         const rec = await r.json();
         if (rec.preview_path) { state.previewPath = rec.preview_path; showPreview(rec.preview_path); }
+        if (rec.status === "queued") setState("queued");
+        else if (rec.status === "running") setState("running");
         if (rec.status === "completed") onComplete({ export_path: rec.export_path });
         else if (rec.status === "failed") onFailed(rec.error || "failed");
         else if (rec.status === "cancelled") onCancelled();

@@ -69,6 +69,11 @@ class LLMProvider(abc.ABC):
     """Provider-agnostic chat interface with tool calling."""
 
     name: str = "base"
+    # Defaults so subclasses that override __init__ (or don't support a knob)
+    # never raise AttributeError when the chat path reads them.
+    temperature: Optional[float] = None
+    max_tokens: Optional[int] = None
+    reasoning_effort: Optional[str] = None
 
     @abc.abstractmethod
     async def chat(

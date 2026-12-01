@@ -18,6 +18,7 @@
 
   async function submitOutline() {
     state.phase = "outline";
+    hideRetryBar();
     state.outline = null;
     state.outlineReady = false;
     state.skippedOutline = false;
@@ -121,6 +122,7 @@
   async function runBuild(prompt, skipped) {
     state.skippedOutline = !!skipped;
     state.phase = "build";
+    hideRetryBar();
     state.done = false;
     state.jobId = null;
     state.previewPath = null;

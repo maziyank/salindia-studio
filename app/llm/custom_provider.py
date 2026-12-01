@@ -75,6 +75,7 @@ class CustomOpenAICompatibleProvider(OpenAIProvider):
         self.model = s.llm_model_custom
         self.temperature = s.llm_temperature
         self.max_tokens = s.llm_max_tokens
+        self.reasoning_effort = s.llm_reasoning_effort
         self.use_max_completion_tokens = False
         self._client = None
 

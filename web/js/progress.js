@@ -103,6 +103,20 @@
         if (outlining) outlineStatus("running", "Reading your prompt and sources…");
         else setStage("Running agent…");
         break;
+      case "job.retried":
+        state.done = false;
+        hideRetryBar();
+        setState("queued");
+        setPercent(null);
+        setStage(d.mode === "continue" ? "Resuming…" : "Re-queued…");
+        logLine("meta", d.mode === "continue"
+          ? "Job resumed — continuing from previous progress."
+          : "Job retried — starting over.");
+        if (outlining) {
+          state.outlineReady = false;
+          outlineStatus("running", d.mode === "continue" ? "Resuming the outline…" : "Regenerating the outline…");
+        }
+        break;
       case "job.preview":
         if (d.path) {
           state.previewPath = d.path;

@@ -126,6 +126,12 @@
     </button>
   </nav>
 
+  <div class="wizard-actions" id="retryBar" hidden>
+    <span style="align-self:center;color:var(--muted);font-size:.85rem">This job stopped before finishing.</span>
+    <button type="button" class="btn-ghost" id="retryBtn">Retry from scratch</button>
+    <button type="button" class="btn-ghost" id="continueBtn">Continue from where it stopped</button>
+  </div>
+
   <!-- ============ Steps 1–2: describe + design spec (single form) ============ -->
   <form id="form">
 
@@ -648,6 +654,7 @@
       </div>
       <a class="btn-download" id="dlBtn" href="#" download>↓ Download .pptx</a>
     </div>
+
 
     <div class="wizard-actions">
       <button type="button" class="btn-ghost" id="backToBuild">← Back to build</button>

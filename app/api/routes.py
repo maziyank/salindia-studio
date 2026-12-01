@@ -6,6 +6,7 @@ Endpoints:
   GET  /jobs                    -> list jobs
   GET  /jobs/{id}               -> job status + history
   POST /jobs/{id}/cancel        -> request cancellation
+  POST /jobs/{id}/retry         -> re-run a failed/cancelled job (retry or continue)
   GET  /jobs/{id}/events        -> SSE stream of events (REST-friendly)
   WS   /jobs/{id}/stream        -> live event stream (JSON frames)
   GET  /jobs/{id}/download      -> download the produced .pptx
@@ -323,6 +324,29 @@ async def cancel_job(job_id: str) -> dict:
     mgr = get_job_manager()
     ok = await mgr.cancel(job_id)
     return {"cancelled": ok}
+
+
+class JobRetryRequest(BaseModel):
+    """Body for POST /jobs/{id}/retry."""
+    mode: str = Field("retry", description="'retry' to start over, 'continue' to resume from the partial workdir")
+
+
+@router.post("/jobs/{job_id}/retry", tags=["jobs"], dependencies=[Depends(require_auth)])
+async def retry_job(job_id: str, body: Optional[JobRetryRequest] = None) -> dict:
+    """Re-run a failed or cancelled job under the same job_id.
+
+    mode="retry"    -> start over from the original prompt
+    mode="continue" -> resume from the partial workdir left by the last run
+    """
+    mgr = get_job_manager()
+    mode = (body.mode if body else "retry")
+    try:
+        rec = await mgr.retry(job_id, mode=mode)
+    except KeyError:
+        raise HTTPException(404, "job not found")
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+    return {"job_id": rec.job_id, "status": rec.status, "mode": mode}
 
 
 # ---------------------------------------------------------------------------

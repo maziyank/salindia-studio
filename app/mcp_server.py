@@ -9,6 +9,7 @@ Tools mirror the REST endpoints:
   get_job          -> GET  /jobs/{id}
   list_jobs        -> GET  /jobs
   cancel_job       -> POST /jobs/{id}/cancel
+  retry_job        -> POST /jobs/{id}/retry (mode: retry|continue)
 Resource:
   salindia://jobs/{job_id}/deck -> the produced .pptx as a binary blob
 """
@@ -230,6 +231,26 @@ async def cancel_job(job_id: str) -> Dict[str, Any]:
     """Request cancellation. Cooperative: the agent stops between iterations."""
     _record_or_error(job_id)
     return {"cancelled": await get_job_manager().cancel(job_id)}
+
+
+@mcp.tool(
+    title="Retry job",
+    annotations=ToolAnnotations(title="Retry job", readOnlyHint=False, destructiveHint=True, idempotentHint=False),
+)
+async def retry_job(job_id: str, mode: str = "retry") -> Dict[str, Any]:
+    """Re-run a failed or cancelled job under the same job_id.
+
+    mode="retry"    -> start over from the original prompt (keeps uploaded sources)
+    mode="continue" -> resume from the partial workdir left by the last run
+    """
+    _record_or_error(job_id)
+    try:
+        rec = await get_job_manager().retry(job_id, mode=mode)
+    except KeyError:
+        raise ToolError(f"job not found: {job_id}")
+    except ValueError as e:
+        raise ToolError(str(e))
+    return {"job_id": rec.job_id, "status": rec.status, "mode": mode}
 
 
 # ---------------------------------------------------------------------------

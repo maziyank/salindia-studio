@@ -150,6 +150,40 @@
       actions.appendChild(cancel);
     }
 
+    if (job.status === "failed" || job.status === "cancelled") {
+      const isOutline = !!(job.spec && job.spec.outline_only);
+      const doRetry = async (mode) => {
+        try {
+          const r = await fetch("/jobs/" + job.job_id + "/retry", {
+            method: "POST",
+            headers: Object.assign({ "Content-Type": "application/json" }, authHeaders()),
+            body: JSON.stringify({ mode: mode }),
+          });
+          if (r.ok) {
+            toast(mode === "continue" ? "Resuming job…" : "Retrying job…");
+            openJob(job.job_id, true);
+          } else {
+            const d = await r.json().catch(() => ({}));
+            toast(d.detail || ("Retry failed (" + r.status + ")"), true);
+          }
+        } catch (e) { toast("Retry failed", true); }
+      };
+      const retry = document.createElement("button");
+      retry.type = "button";
+      retry.className = "btn-ghost";
+      retry.textContent = "Retry from scratch";
+      retry.onclick = () => doRetry("retry");
+      actions.appendChild(retry);
+      if (!isOutline) {
+        const cont = document.createElement("button");
+        cont.type = "button";
+        cont.className = "btn-ghost";
+        cont.textContent = "Continue from where it stopped";
+        cont.onclick = () => doRetry("continue");
+        actions.appendChild(cont);
+      }
+    }
+
     const back = document.createElement("button");
     back.type = "button";
     back.className = "btn-ghost";

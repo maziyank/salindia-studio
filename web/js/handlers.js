@@ -55,6 +55,10 @@
   });
   $("clearBtn").addEventListener("click", clearLog);
 
+  // -------- retry / continue --------
+  $("retryBtn").addEventListener("click", () => retryCurrentJob("retry"));
+  $("continueBtn").addEventListener("click", () => retryCurrentJob("continue"));
+
   // -------- live preview controls --------
   $("pvToggle").addEventListener("click", () => {
     const body = $("previewBody");
