@@ -19,13 +19,16 @@ def _build(
     provider: str,
     model: Optional[str] = None,
     endpoint: Optional[str] = None,
+    api_version: Optional[str] = None,
     api_key: Optional[str] = None,
 ) -> LLMProvider:
-    """Build a provider. `model`/`endpoint`/`api_key` override the env-derived
-    values (they come from the active entry in the admin model registry)."""
+    """Build a provider. `model`/`endpoint`/`api_version`/`api_key` override the
+    env-derived values (they come from the active entry in the admin model
+    registry). Only Azure uses `api_version`."""
     extra = {
         "model_override": model,
         "endpoint_override": endpoint,
+        "api_version_override": api_version,
         "api_key_override": api_key,
     }
     p = provider.lower()
@@ -73,6 +76,7 @@ def get_llm(override: Optional[str] = None) -> LLMProvider:
                 entry["provider"],
                 model=entry["model"],
                 endpoint=entry["endpoint"],
+                api_version=entry["api_version"],
                 api_key=entry["api_key"],
             )
         else:

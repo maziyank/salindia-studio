@@ -17,11 +17,13 @@ def _build(
     backend: str,
     model: Optional[str] = None,
     endpoint: Optional[str] = None,
+    api_version: Optional[str] = None,
     api_key: Optional[str] = None,
 ) -> ImageProvider:
     extra = {
         "model_override": model,
         "endpoint_override": endpoint,
+        "api_version_override": api_version,
         "api_key_override": api_key,
     }
     b = backend.lower()
@@ -51,6 +53,7 @@ def get_image_provider() -> ImageProvider:
             entry["provider"],
             model=entry["model"],
             endpoint=entry["endpoint"],
+            api_version=entry["api_version"],
             api_key=entry["api_key"],
         )
     s = get_settings()

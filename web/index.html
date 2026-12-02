@@ -864,11 +864,14 @@
     <label class="models-field"><span>Provider</span>
       <input name="provider" list="modelsProviderOptions" placeholder="azure, openai, gemini…" required />
     </label>
-    <label class="models-field"><span>Model name</span>
+    <label class="models-field"><span>Model / deployment name</span>
       <input name="model" placeholder="gpt-4.1, gpt-image-2…" required />
     </label>
     <label class="models-field"><span>Endpoint (optional)</span>
       <input name="endpoint" placeholder="https://…" />
+    </label>
+    <label class="models-field azure-only" hidden><span>Azure API version</span>
+      <input name="api_version" placeholder="2024-02-15-preview" />
     </label>
     <label class="models-field"><span>API key</span>
       <input name="api_key" type="password" autocomplete="new-password" placeholder="sk-…" required />
@@ -886,7 +889,7 @@
 
 <ul class="provider-list" id="providerList" role="listbox" aria-label="LLM provider" hidden></ul>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" popover="manual"></div>
 
 
 <!-- Scripts: classic scripts sharing one global scope; load order matters. -->

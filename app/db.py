@@ -44,6 +44,7 @@ CREATE TABLE IF NOT EXISTS model_catalog (
     provider    TEXT NOT NULL,
     model       TEXT NOT NULL,
     endpoint    TEXT NOT NULL DEFAULT '',
+    api_version TEXT NOT NULL DEFAULT '',
     api_key     TEXT NOT NULL DEFAULT '',
     is_active   INTEGER NOT NULL DEFAULT 0,
     created_at  TEXT NOT NULL
@@ -86,6 +87,10 @@ class Database:
         if model_columns and "endpoint" not in model_columns:
             conn.execute(
                 "ALTER TABLE model_catalog ADD COLUMN endpoint TEXT NOT NULL DEFAULT ''"
+            )
+        if model_columns and "api_version" not in model_columns:
+            conn.execute(
+                "ALTER TABLE model_catalog ADD COLUMN api_version TEXT NOT NULL DEFAULT ''"
             )
         if model_columns and "api_key" not in model_columns:
             conn.execute(

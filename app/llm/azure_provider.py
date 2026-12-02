@@ -31,6 +31,7 @@ class AzureOpenAIProvider(OpenAIProvider):
         *,
         model_override: Optional[str] = None,
         endpoint_override: Optional[str] = None,
+        api_version_override: Optional[str] = None,
         api_key_override: Optional[str] = None,
     ) -> None:
         s = get_settings()
@@ -38,7 +39,8 @@ class AzureOpenAIProvider(OpenAIProvider):
         # service is only configured that way.
         self.api_key = api_key_override or s.azure_api_key or s.custom_api_key
         self.azure_endpoint = endpoint_override or s.azure_endpoint or s.custom_base_url
-        self.api_version = s.azure_api_version
+        # The model entry may carry its own API version; otherwise use env.
+        self.api_version = api_version_override or s.azure_api_version
         self.responses_api_version = s.azure_responses_api_version
         # In Azure OpenAI the model name is the deployment name.
         self.model = model_override or get_model_setting("llm_model_azure", s.llm_model_azure)
@@ -60,7 +62,9 @@ class AzureOpenAIProvider(OpenAIProvider):
         return self._client
 
     def available(self) -> bool:
-        return bool(self.api_key and self.azure_endpoint and self.model)
+        return bool(
+            self.api_key and self.azure_endpoint and self.api_version and self.model
+        )
 
     async def chat(
         self,

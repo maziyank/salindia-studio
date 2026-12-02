@@ -41,9 +41,16 @@
     clearTimeout(toastTimer);
     clearTimeout(toastClearTimer);
     t.textContent = msg;
+    // Show as a popover so it enters the top layer, above any <dialog>.
+    if (!t.matches(":popover-open")) {
+      try { t.showPopover(); } catch (e) { /* unsupported browser */ }
+    }
     t.className = "toast show" + (isErr ? " err" : "");
     toastTimer = setTimeout(() => {
       t.className = "toast";
-      toastClearTimer = setTimeout(() => (t.textContent = ""), 400);
+      toastClearTimer = setTimeout(() => {
+        t.textContent = "";
+        if (t.matches(":popover-open")) t.hidePopover();
+      }, 400);
     }, 3600);
   }

@@ -35,6 +35,12 @@
     return kind === "llm" ? env.llm_provider : env.image_backend;
   }
 
+  // Azure is the only provider that needs an API version on top of endpoint
+  // and deployment name; the field is shown only for it.
+  function isAzure(provider) {
+    return String(provider || "").trim().toLowerCase() === "azure";
+  }
+
   function formatDate(iso) {
     if (!iso) return "—";
     const d = new Date(iso);
@@ -66,6 +72,8 @@
     const facts = document.createElement("dl");
     facts.className = "model-facts";
     const endpoint = entry.endpoint || providerEnvHint(entry.kind, entry.provider) || "—";
+    const azureVersion = entry.api_version
+      || ((modelsState && modelsState.env && modelsState.env.llm_api_version) || "");
     [
       ["Category", MODEL_KIND_LABEL[entry.kind] || entry.kind, false],
       ["Provider", entry.provider, false],
@@ -73,6 +81,18 @@
       ["API key", entry.has_api_key ? "•••• saved" : "Missing", true],
       ["Created", formatDate(entry.created_at), false],
     ].forEach(([label, value, mono]) => {
+      // Only Azure connections carry an API version.
+      if (label === "Endpoint" && isAzure(entry.provider)) {
+        const versionRow = document.createElement("div");
+        versionRow.className = "model-fact";
+        const vKey = document.createElement("span");
+        vKey.textContent = "API version";
+        const vDd = document.createElement("dd");
+        vDd.className = "mono";
+        vDd.textContent = azureVersion || "—";
+        versionRow.append(vKey, vDd);
+        facts.appendChild(versionRow);
+      }
       const row = document.createElement("div");
       row.className = "model-fact";
       const key = document.createElement("span");
@@ -87,6 +107,16 @@
 
     const foot = document.createElement("div");
     foot.className = "model-card-foot";
+
+    // Only LLM entries can be exercised with a chat round-trip.
+    if (entry.kind === "llm") {
+      const test = document.createElement("button");
+      test.type = "button";
+      test.className = "btn-ghost model-act model-test";
+      test.textContent = "Test";
+      test.onclick = () => testModel(entry, test);
+      foot.appendChild(test);
+    }
 
     const toggle = document.createElement("button");
     toggle.type = "button";
@@ -197,6 +227,7 @@
       form.provider.value = entry.provider;
       form.model.value = entry.model;
       form.endpoint.value = entry.endpoint || "";
+      form.api_version.value = entry.api_version || "";
       form.kind.disabled = true;
       form.api_key.placeholder = "Leave blank to keep the saved key";
     } else {
@@ -207,11 +238,24 @@
       form.provider.value = $("modelsFilterProvider").value || "";
       form.model.value = "";
       form.endpoint.value = "";
+      form.api_version.value = "";
       form.api_key.placeholder = "sk-…";
     }
+    toggleAzureFields();
     const dialog = $("modelEditor");
     if (!dialog.open) dialog.showModal();
     form.model.focus();
+  }
+
+  function toggleAzureFields() {
+    const form = $("modelEditorForm");
+    const azure = isAzure(form.provider.value);
+    const field = form.querySelector(".azure-only");
+    if (field) field.hidden = !azure;
+    const env = (modelsState && modelsState.env) || {};
+    const envVersion = env.llm_api_version || "";
+    form.api_version.required = false;
+    form.api_version.placeholder = envVersion || "2024-02-15-preview";
   }
 
   function closeModelEditor() {
@@ -224,12 +268,20 @@
     const form = $("modelEditorForm");
     const kind = form.kind.value;
     const provider = form.provider.value.trim().toLowerCase();
+    toggleAzureFields();
     if (!provider) { $("modelEditorHint").textContent = ""; return; }
     const env = envModel(kind, provider);
     const hints = [];
+    if (provider === "azure") {
+      hints.push("Azure: paste the deployment name as the model, the resource "
+        + "endpoint, and its API version");
+    }
     if (env) hints.push("Env model: " + env);
     const envId = envProviderId(kind);
     if (envId === provider) hints.push("Current default provider");
+    if (provider === "azure" && !form.api_version.value.trim()) {
+      hints.push("API version blank: the env value will be used");
+    }
     $("modelEditorHint").textContent = hints.join(" · ");
   }
 
@@ -241,6 +293,9 @@
       provider: form.provider.value.trim().toLowerCase(),
       model: form.model.value.trim(),
       endpoint: form.endpoint.value.trim(),
+      api_version: isAzure(form.provider.value)
+        ? form.api_version.value.trim()
+        : "",
     };
     const editing = Boolean(modelEditorMode && modelEditorMode.id);
     const newKey = form.api_key.value.trim();
@@ -251,6 +306,12 @@
     }
     if (!editing && !newKey) {
       $("modelEditorHint").textContent = "API key is required.";
+      return;
+    }
+    if (payload.provider === "azure"
+        && (!payload.endpoint || !payload.api_version)) {
+      $("modelEditorHint").textContent =
+        "Azure needs an endpoint and an API version.";
       return;
     }
     const btn = $("modelEditorSave");
@@ -297,6 +358,38 @@
     } catch (err) {
       toast(err.message, true);
     }
+  }
+
+  async function testModel(entry, btn) {
+    const label = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = "Testing…";
+    btn.classList.remove("is-ok", "is-err");
+    try {
+      const res = await modelRequest("POST",
+        `/admin/models/entries/${entry.id}/test`);
+      if (res.ok) {
+        btn.classList.add("is-ok");
+        btn.textContent = "OK " + (res.latency_ms ?? "?") + "ms";
+        btn.title = res.reply ? "Reply: " + res.reply : "Connection OK";
+        toast(`${entry.model} responded in ${res.latency_ms}ms`);
+      } else {
+        btn.classList.add("is-err");
+        btn.textContent = "Failed";
+        btn.title = res.error || "Connection failed";
+        toast(`${entry.model}: ${res.error || "connection failed"}`, true);
+      }
+    } catch (err) {
+      btn.classList.add("is-err");
+      btn.textContent = "Failed";
+      btn.title = err.message;
+      toast(err.message, true);
+    }
+    // Restore the label after a moment so the button stays reusable.
+    setTimeout(() => {
+      btn.disabled = false;
+      btn.textContent = label;
+    }, 4000);
   }
 
   async function modelRequest(method, path, body) {

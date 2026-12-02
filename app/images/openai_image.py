@@ -28,6 +28,7 @@ class OpenAIImageProvider(ImageProvider):
         azure: bool = False,
         model_override: Optional[str] = None,
         endpoint_override: Optional[str] = None,
+        api_version_override: Optional[str] = None,
         api_key_override: Optional[str] = None,
     ) -> None:
         s = get_settings()
@@ -40,7 +41,8 @@ class OpenAIImageProvider(ImageProvider):
             self.endpoint = (
                 endpoint_override or s.azure_endpoint or s.custom_base_url or None
             )
-            self.api_version = s.azure_api_version
+            # The model entry may carry its own API version; otherwise use env.
+            self.api_version = api_version_override or s.azure_api_version
             # For Azure, `model` is the image deployment name.
             self.model = model_override or get_model_setting(
                 "image_model_azure", s.image_model_azure
@@ -67,7 +69,7 @@ class OpenAIImageProvider(ImageProvider):
 
     def available(self) -> bool:
         if self.azure:
-            return bool(self.api_key and self.endpoint and self.model)
+            return bool(self.api_key and self.endpoint and self.api_version and self.model)
         return bool(self.api_key and self.model)
 
     async def generate(self, prompt: str, *, size: str = "1024x1024") -> bytes:

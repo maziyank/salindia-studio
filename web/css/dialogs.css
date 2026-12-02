@@ -81,10 +81,15 @@ code.inline {
   position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(120%);
   background: var(--ink); color: var(--paper);
   padding: 12px 20px; border-radius: 4px; border: 2px solid var(--clay);
-  font-size: .85rem; font-weight: 500; z-index: 100;
+  font-size: .85rem; font-weight: 500; z-index: 2147483647;
   box-shadow: 0 8px 30px rgba(0,0,0,.25);
   transition: transform .35s cubic-bezier(.2,.8,.2,1);
   max-width: 90vw;
+  /* As a popover it lives in the top layer, above native <dialog> elements. */
+  margin: 0;
+  inset: auto auto 24px 50%;
+  right: auto; top: auto;
+  border: 2px solid var(--clay);
 }
 .toast.show { transform: translateX(-50%) translateY(0); }
 .toast.err { border-color: var(--errc); }

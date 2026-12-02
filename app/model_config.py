@@ -45,7 +45,7 @@ def _load_catalog() -> List[dict]:
             return _catalog_cache
         with get_db().connection() as conn:
             rows = conn.execute(
-                "SELECT id, kind, provider, model, endpoint, api_key, "
+                "SELECT id, kind, provider, model, endpoint, api_version, api_key, "
                 "is_active, created_at FROM model_catalog ORDER BY kind, id"
             ).fetchall()
         _catalog_cache = [
@@ -55,6 +55,7 @@ def _load_catalog() -> List[dict]:
                 "provider": row["provider"],
                 "model": row["model"],
                 "endpoint": row["endpoint"] or "",
+                "api_version": row["api_version"] or "",
                 "api_key": row["api_key"] or "",
                 "is_active": bool(row["is_active"]),
                 "created_at": row["created_at"],
@@ -156,6 +157,14 @@ def _normalize_endpoint(endpoint: Optional[str]) -> str:
     return value
 
 
+def _normalize_api_version(provider: str, api_version: Optional[str]) -> str:
+    """Azure needs an API version; other providers don't use one, so it is
+    dropped rather than stored."""
+    if provider != "azure":
+        return ""
+    return str(api_version or "").strip()
+
+
 def _set_active(conn, kind: str, entry_id: Optional[int]) -> None:
     """Make `entry_id` the only active model of its category (None clears)."""
     conn.execute("UPDATE model_catalog SET is_active = 0 WHERE kind = ?", (kind,))
@@ -170,19 +179,22 @@ def add_model_entry(
     provider: str,
     model: str,
     endpoint: str = "",
+    api_version: str = "",
     api_key: str = "",
 ) -> dict:
     """Register a model. The first model of a category becomes active.
-    An API key is required."""
+    An API key is required. `api_version` only applies to Azure."""
     provider = str(provider or "").strip().lower()
     model = str(model or "").strip()
     endpoint = _normalize_endpoint(endpoint)
+    api_version = _normalize_api_version(provider, api_version)
     api_key = str(api_key or "").strip()
     _validate(kind, provider, model, api_key)
 
     for entry in _load_catalog():
         if (entry["kind"] == kind and entry["provider"] == provider
-                and entry["model"] == model and entry["endpoint"] == endpoint):
+                and entry["model"] == model and entry["endpoint"] == endpoint
+                and entry["api_version"] == api_version):
             raise ValueError("that model is already registered")
     has_active = any(e["kind"] == kind and e["is_active"] for e in _load_catalog())
 
@@ -190,9 +202,10 @@ def add_model_entry(
     with get_db().connection() as conn:
         cur = conn.execute(
             "INSERT INTO model_catalog "
-            "(kind, provider, model, endpoint, api_key, is_active, created_at) "
-            "VALUES (?, ?, ?, ?, ?, ?, ?)",
-            (kind, provider, model, endpoint, api_key, 0 if has_active else 1, now),
+            "(kind, provider, model, endpoint, api_version, api_key, is_active, created_at) "
+            "VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+            (kind, provider, model, endpoint, api_version, api_key,
+             0 if has_active else 1, now),
         )
         entry_id = cur.lastrowid
 
@@ -206,6 +219,7 @@ def update_model_entry(
     model: Optional[str] = None,
     provider: Optional[str] = None,
     endpoint: Optional[str] = None,
+    api_version: Optional[str] = None,
     api_key: Optional[str] = None,
     active: Optional[bool] = None,
 ) -> dict:
@@ -229,6 +243,13 @@ def update_model_entry(
     if endpoint is not None:
         sets.append("endpoint = ?")
         params.append(_normalize_endpoint(endpoint))
+    if api_version is not None or provider is not None:
+        # Re-derive with the (possibly new) provider so switching away from
+        # Azure clears a stale version.
+        effective_provider = (provider or entry["provider"]).strip().lower()
+        raw_version = api_version if api_version is not None else entry["api_version"]
+        sets.append("api_version = ?")
+        params.append(_normalize_api_version(effective_provider, raw_version))
     if api_key is not None:
         value = str(api_key).strip()
         if not value:

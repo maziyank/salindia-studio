@@ -12,8 +12,10 @@ from app.auth.users import get_user_store
 from app.config import get_settings
 from app.images.factory import list_image_catalog
 from app.jobs.manager import current_month_start, get_job_manager
-from app.llm.factory import list_provider_catalog
+from app.llm.base import LLMMessage
+from app.llm.factory import _build, list_provider_catalog
 from app.model_config import (
+    _find_entry,
     active_entry,
     add_model_entry,
     delete_model_entry,
@@ -50,6 +52,7 @@ class ModelEntryCreateRequest(BaseModel):
     provider: str = Field(..., description="e.g. 'azure', 'openai', 'gemini'")
     model: str = Field(..., description="Model or Azure deployment name")
     endpoint: str = Field("", description="Optional base URL / Azure endpoint")
+    api_version: str = Field("", description="Azure only, e.g. 2024-02-15-preview")
     api_key: str = Field(..., min_length=1, description="API key for this model")
 
 
@@ -57,6 +60,7 @@ class ModelEntryUpdateRequest(BaseModel):
     provider: Optional[str] = None
     model: Optional[str] = None
     endpoint: Optional[str] = None
+    api_version: Optional[str] = None
     api_key: Optional[str] = Field(None, min_length=1, description="Omit to keep the saved key")
     active: Optional[bool] = None
 
@@ -201,6 +205,7 @@ def _model_payload() -> dict:
                 "azure": s.llm_model_azure,
                 "custom": s.llm_model_custom,
             },
+            "llm_api_version": s.azure_api_version,
             "image_backend": s.image_backend,
             "image_model": {
                 "openai": s.image_model_openai,
@@ -227,7 +232,8 @@ async def create_model_entry(
     try:
         add_model_entry(
             req.kind, req.provider, req.model,
-            endpoint=req.endpoint, api_key=req.api_key,
+            endpoint=req.endpoint, api_version=req.api_version,
+            api_key=req.api_key,
         )
     except ValueError as e:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
@@ -250,6 +256,7 @@ async def patch_model_entry(
             provider=req.provider if "provider" in fields else None,
             model=req.model if "model" in fields else None,
             endpoint=req.endpoint if "endpoint" in fields else None,
+            api_version=req.api_version if "api_version" in fields else None,
             api_key=req.api_key if "api_key" in fields else None,
             active=req.active if "active" in fields else None,
         )
@@ -258,6 +265,71 @@ async def patch_model_entry(
                 else status.HTTP_400_BAD_REQUEST)
         raise HTTPException(status_code=code, detail=str(e))
     return _model_payload()
+
+
+@router.post("/admin/models/entries/{entry_id}/test", tags=["admin"])
+async def test_model_entry(
+    entry_id: int,
+    _: AuthIdentity = Depends(require_admin),
+) -> dict:
+    """Send a tiny prompt through a registered model to verify the connection.
+
+    Any provider/SDK/network failure is reported as `ok: false` with the
+    error message so the UI can show it inline.
+    """
+    import asyncio
+    import time
+
+    try:
+        entry = _find_entry(entry_id)
+    except ValueError as e:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(e))
+    if entry["kind"] != "llm":
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST,
+                            detail="only LLM models can be tested")
+
+    try:
+        provider = _build(
+            entry["provider"],
+            model=entry["model"],
+            endpoint=entry["endpoint"],
+            api_version=entry["api_version"],
+            api_key=entry["api_key"],
+        )
+    except Exception as e:  # noqa: BLE001 - surfaced to the admin as text
+        return {"ok": False, "error": str(e), "model": entry["model"]}
+
+    started = time.perf_counter()
+    try:
+        resp = await asyncio.wait_for(
+            provider.chat(
+                [
+                    LLMMessage(
+                        role="user",
+                        content="Reply with the single word: pong",
+                    )
+                ],
+                system="You are a connection test. Be brief.",
+                max_tokens=16,
+            ),
+            timeout=30,
+        )
+    except asyncio.TimeoutError:
+        return {"ok": False, "error": "the model did not respond within 30s",
+                "model": entry["model"]}
+    except Exception as e:  # noqa: BLE001
+        return {"ok": False, "error": f"{type(e).__name__}: {e}",
+                "model": entry["model"]}
+
+    latency = int((time.perf_counter() - started) * 1000)
+    text = (resp.text if hasattr(resp, "text") else "") or ""
+    return {
+        "ok": True,
+        "model": entry["model"],
+        "provider": entry["provider"],
+        "latency_ms": latency,
+        "reply": text.strip()[:120],
+    }
 
 
 @router.delete("/admin/models/entries/{entry_id}", tags=["admin"])
