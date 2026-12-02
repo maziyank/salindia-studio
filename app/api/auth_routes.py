@@ -50,14 +50,14 @@ class ModelEntryCreateRequest(BaseModel):
     provider: str = Field(..., description="e.g. 'azure', 'openai', 'gemini'")
     model: str = Field(..., description="Model or Azure deployment name")
     endpoint: str = Field("", description="Optional base URL / Azure endpoint")
-    api_key: str = Field("", description="Optional key; falls back to the provider's env key")
+    api_key: str = Field(..., min_length=1, description="API key for this model")
 
 
 class ModelEntryUpdateRequest(BaseModel):
     provider: Optional[str] = None
     model: Optional[str] = None
     endpoint: Optional[str] = None
-    api_key: Optional[str] = Field(None, description="'' clears it and falls back to env")
+    api_key: Optional[str] = Field(None, min_length=1, description="Omit to keep the saved key")
     active: Optional[bool] = None
 
 

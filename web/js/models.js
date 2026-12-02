@@ -70,7 +70,7 @@
       ["Category", MODEL_KIND_LABEL[entry.kind] || entry.kind, false],
       ["Provider", entry.provider, false],
       ["Endpoint", endpoint, true],
-      ["API key", entry.has_api_key ? "Custom key" : "From env", true],
+      ["API key", entry.has_api_key ? "•••• saved" : "Missing", true],
       ["Created", formatDate(entry.created_at), false],
     ].forEach(([label, value, mono]) => {
       const row = document.createElement("div");
@@ -190,8 +190,7 @@
     const title = $("modelEditorTitle");
     $("modelEditorHint").textContent = "";
     form.api_key.value = "";
-    form.clear_api_key.checked = false;
-    $("modelEditorClearKeyRow").hidden = !entry || !entry.has_api_key;
+    form.api_key.required = !entry;
     if (entry) {
       title.textContent = "Edit model";
       form.kind.value = entry.kind;
@@ -199,9 +198,7 @@
       form.model.value = entry.model;
       form.endpoint.value = entry.endpoint || "";
       form.kind.disabled = true;
-      form.api_key.placeholder = entry.has_api_key
-        ? "Saved — leave blank to keep it"
-        : "Leave blank to use the provider's env key";
+      form.api_key.placeholder = "Leave blank to keep the saved key";
     } else {
       title.textContent = "Add model";
       form.kind.disabled = false;
@@ -210,7 +207,7 @@
       form.provider.value = $("modelsFilterProvider").value || "";
       form.model.value = "";
       form.endpoint.value = "";
-      form.api_key.placeholder = "Leave blank to use the provider's env key";
+      form.api_key.placeholder = "sk-…";
     }
     const dialog = $("modelEditor");
     if (!dialog.open) dialog.showModal();
@@ -245,11 +242,15 @@
       model: form.model.value.trim(),
       endpoint: form.endpoint.value.trim(),
     };
+    const editing = Boolean(modelEditorMode && modelEditorMode.id);
     const newKey = form.api_key.value.trim();
     if (newKey) payload.api_key = newKey;
-    else if (form.clear_api_key.checked) payload.api_key = "";
     if (!payload.provider || !payload.model) {
       $("modelEditorHint").textContent = "Provider and model name are required.";
+      return;
+    }
+    if (!editing && !newKey) {
+      $("modelEditorHint").textContent = "API key is required.";
       return;
     }
     const btn = $("modelEditorSave");

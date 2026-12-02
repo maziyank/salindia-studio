@@ -138,13 +138,15 @@ def _find_entry(entry_id: int) -> dict:
     raise ValueError("model not found")
 
 
-def _validate(kind: str, provider: str, model: str) -> None:
+def _validate(kind: str, provider: str, model: str, api_key: str) -> None:
     if kind not in MODEL_KINDS:
         raise ValueError("category must be one of " + "|".join(MODEL_KINDS))
     if not provider:
         raise ValueError("provider is required")
     if not model:
         raise ValueError("model name is required")
+    if not api_key:
+        raise ValueError("api key is required")
 
 
 def _normalize_endpoint(endpoint: Optional[str]) -> str:
@@ -170,12 +172,13 @@ def add_model_entry(
     endpoint: str = "",
     api_key: str = "",
 ) -> dict:
-    """Register a model. The first model of a category becomes active."""
+    """Register a model. The first model of a category becomes active.
+    An API key is required."""
     provider = str(provider or "").strip().lower()
     model = str(model or "").strip()
-    _validate(kind, provider, model)
     endpoint = _normalize_endpoint(endpoint)
     api_key = str(api_key or "").strip()
+    _validate(kind, provider, model, api_key)
 
     for entry in _load_catalog():
         if (entry["kind"] == kind and entry["provider"] == provider
@@ -227,8 +230,11 @@ def update_model_entry(
         sets.append("endpoint = ?")
         params.append(_normalize_endpoint(endpoint))
     if api_key is not None:
+        value = str(api_key).strip()
+        if not value:
+            raise ValueError("api key is required")
         sets.append("api_key = ?")
-        params.append(str(api_key).strip())
+        params.append(value)
 
     with get_db().connection() as conn:
         if active is True:

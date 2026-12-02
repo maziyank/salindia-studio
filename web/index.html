@@ -870,12 +870,8 @@
     <label class="models-field"><span>Endpoint (optional)</span>
       <input name="endpoint" placeholder="https://…" />
     </label>
-    <label class="models-field"><span>API key (optional)</span>
-      <input name="api_key" type="password" autocomplete="new-password" placeholder="Leave blank to use the provider's env key" />
-    </label>
-    <label class="models-field models-field-inline" id="modelEditorClearKeyRow" hidden>
-      <input type="checkbox" name="clear_api_key" />
-      <span>Remove the saved key (use the env key)</span>
+    <label class="models-field"><span>API key</span>
+      <input name="api_key" type="password" autocomplete="new-password" placeholder="sk-…" required />
     </label>
     <p class="models-editor-hint" id="modelEditorHint"></p>
     <div class="models-editor-actions">
