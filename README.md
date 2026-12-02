@@ -122,7 +122,7 @@ All settings live in `.env` (see `.env.example`). The most important:
 | `PPTMASTER_REPO_DIR` | Where the upstream repo lives (default `/opt/ppt-master`). |
 | `ALLOWED_ROUTES` | Subset of `create,edit,template,postprocess` this instance accepts. |
 | `WEBHOOK_DEFAULT_URL` / `WEBHOOK_SECRET` | Default webhook target + HMAC secret. |
-| `MCP_ENABLED` | Expose the MCP server at `MCP_PATH` (default `true`). |
+| `MCP_ENABLED` | Expose the MCP server. Callers need a key from `API_KEYS`. |
 | `MCP_PATH` | Path the MCP endpoint is mounted at (default `/mcp`). |
 | `MCP_ALLOWED_HOSTS` | Comma-separated `Host` values the MCP endpoint accepts (anti DNS-rebinding). Empty = no filtering; set it when serving behind a domain. |
 
@@ -232,20 +232,42 @@ Sets a stop flag the agent loop checks between iterations (cancellation is coope
 
 ## MCP server
 
-The service also speaks the [Model Context Protocol](https://modelcontextprotocol.io) over **streamable HTTP**, so [CC] / Cursor / any MCP client can generate decks without writing HTTP glue. It is mounted at `MCP_PATH` (default `/mcp`) and requires the same `X-API-Key` as the REST API (or `Authorization: Bearer <key>`).
+Salindia Studio also speaks the **Model Context Protocol (MCP)** over **streamable HTTP**, so any MCP-capable agent (Claude Code, Cursor, Windsurf, a custom SDK-based agent, etc.) can drive deck generation directly — no REST client code required.
 
-| MCP tool | REST equivalent |
-|---|---|
-| `create_deck_job` | `POST /jobs` (accepts inline base64 `files`) |
-| `get_job` | `GET /jobs/{id}` |
-| `list_jobs` | `GET /jobs` |
-| `cancel_job` | `POST /jobs/{id}/cancel` |
+The implementation is `app/mcp_server.py` (a `FastMCP` instance named `salindia-studio`), mounted by `app/main.py`:
 
-Resource `salindia://jobs/{job_id}/deck` returns the produced `.pptx` as a binary blob once the job is `completed`.
+- **Endpoint:** `http://<host>:8000/mcp` (configurable via `MCP_PATH`, default `/mcp`).
+- **Transport:** Streamable HTTP, **stateless** — every call is independent, no session id needed.
+- **Auth:** every request must carry a key from `API_KEYS`, sent as `X-API-Key: <key>` or `Authorization: Bearer <key>`. Missing/invalid keys get `401` from `MCPAuthMiddleware` (`app/api/auth.py`) before the MCP app is reached.
+- **Toggle:** `MCP_ENABLED=false` disables it; `true` exposes the endpoint.
 
-Typical flow: `create_deck_job` → poll `get_job` until `completed` → read `salindia://jobs/{job_id}/deck`.
+MCP is not a separate process: it shares the same `JobManager`, event bus, storage and LLM providers as the REST API, so jobs created over MCP appear in `GET /jobs` and the web UI, and vice versa.
 
-Client config (Claude Code / Cursor `mcp.json`):
+### Exposed tools
+
+All tools mirror the REST endpoints:
+
+| MCP tool | REST equivalent | Inputs | What it does |
+|---|---|---|---|
+| `create_deck_job` | `POST /jobs` | `prompt` (required), `route` (`create`/`edit`/`template`/`postprocess`, default `create`), `sources` (storage paths), `files` (`[{"filename","content_base64"}]`), `provider_override`, `webhook_url`, `options` | Starts a job and returns immediately with `job_id` |
+| `get_job` | `GET /jobs/{id}` | `job_id`, `include_events` (default `false`), `event_limit` (default `50`) | Status + usage, optionally the event-log tail |
+| `list_jobs` | `GET /jobs` | `limit` (default `20`) | Recent jobs, newest last |
+| `cancel_job` | `POST /jobs/{id}/cancel` | `job_id` | Cooperative cancel (stops between agent iterations) |
+| `retry_job` | `POST /jobs/{id}/retry` | `job_id`, `mode` (`retry`/`continue`) | Re-run a failed/cancelled job; `continue` resumes the partial workdir |
+
+### Exposed resource
+
+`salindia://jobs/{job_id}/deck` — the finished `.pptx` as a binary blob (`application/vnd.openxmlformats-officedocument.presentationml.presentation`). Only available once the job is `completed`.
+
+### Typical agent flow
+
+1. `create_deck_job(prompt="...")` → `{ "job_id": "..." }`
+2. Poll `get_job(job_id, include_events=true)` until `status` is `completed` (or `failed`/`cancelled`).
+3. Read resource `salindia://jobs/{job_id}/deck` and save the bytes.
+
+### Connect a client
+
+The **Connect via MCP** dialog in the web UI shows a ready-to-paste snippet. Add it to your client's MCP config (Claude Code project `.mcp.json`, Cursor `.cursor/mcp.json`, etc.):
 
 ```json
 {
@@ -253,11 +275,62 @@ Client config (Claude Code / Cursor `mcp.json`):
     "salindia": {
       "type": "http",
       "url": "http://localhost:8000/mcp",
-      "headers": { "X-API-Key": "<your key>" }
+      "headers": { "X-API-Key": "<your service API key>" }
     }
   }
 }
 ```
+
+Claude Code equivalent:
+
+```bash
+claude mcp add --transport http salindia http://localhost:8000/mcp --header "X-API-Key: <key>"
+```
+
+Behind a domain, set `MCP_ALLOWED_HOSTS` to the host(s) clients use (comma-separated) so the SDK's DNS-rebinding guard accepts them, and use `https://` in the `url`.
+
+### Use it from a custom agent (Python SDK)
+
+Any program can act as an MCP client with the official `mcp` SDK:
+
+```python
+import asyncio, base64, pathlib
+from mcp import ClientSession
+from mcp.client.streamable_http import streamablehttp_client
+
+URL, KEY = "http://localhost:8000/mcp", "<your service API key>"
+
+async def main():
+    async with streamablehttp_client(URL, headers={"X-API-Key": KEY}) as (read, write, _):
+        async with ClientSession(read, write) as session:
+            await session.initialize()
+            print([t.name for t in (await session.list_tools()).tools])
+
+            res = await session.call_tool("create_deck_job",
+                                          {"prompt": "8-slide deck on the Q3 report"})
+            job_id = res.structuredContent["job_id"]
+
+            while True:
+                status = (await session.call_tool("get_job", {"job_id": job_id})).structuredContent["status"]
+                if status in ("completed", "failed", "cancelled"):
+                    break
+                await asyncio.sleep(5)
+
+            if status == "completed":
+                deck = await session.read_resource(f"salindia://jobs/{job_id}/deck")
+                pathlib.Path(f"{job_id}.pptx").write_bytes(base64.b64decode(deck.contents[0].blob))
+
+asyncio.run(main())
+```
+
+For existing frameworks (LangChain, LlamaIndex, OpenAI Agents SDK, …), use their HTTP-MCP connector with the same URL and `X-API-Key` header.
+
+### Notes & limits
+
+- All valid API keys see all jobs (no per-key scoping yet), same as the REST API.
+- Jobs are bounded by `MAX_CONCURRENT_JOBS`, `MAX_JOB_TIMEOUT_SECONDS`; `create_deck_job` returns a tool error if `route` is not in `ALLOWED_ROUTES`.
+- Inline `files` are base64 in the payload — keep under `MAX_SOURCE_SIZE_MB`. For large sources, upload via REST first and pass the storage path in `sources`.
+- `tests/test_smoke.py` asserts the MCP endpoint enforces auth and lists its tools/resource template.
 
 ## How the agent drives PPT Master
 

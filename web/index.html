@@ -716,7 +716,7 @@
 
   <p class="mcp-lede">
     Prefer an agent to drive this? The same jobs are exposed over the
-    Model Context Protocol — point [CC], Cursor, or any MCP client at the
+    Model Context Protocol — point Claude Code, Cursor, or any MCP-capable agent at the endpoint below.MCP client at the
     endpoint below, and ask it to build the deck for you.
   </p>
 
@@ -747,6 +747,7 @@
         <li><code>get_job</code><span>status, usage, and recent events</span></li>
         <li><code>list_jobs</code><span>most recent jobs</span></li>
         <li><code>cancel_job</code><span>stop a running job</span></li>
+        <li><code>retry_job</code><span>re-run or resume a failed job</span></li>
       </ul>
       <div class="tools-note">
         Resource <code class="inline">salindia://jobs/{job_id}/deck</code> returns the finished
