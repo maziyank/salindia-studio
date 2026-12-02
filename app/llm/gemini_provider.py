@@ -12,15 +12,26 @@ from google.genai import types as gtypes
 
 from app.config import get_settings
 from app.llm.base import LLMContent, LLMMessage, LLMProvider, LLMResponse
+from app.model_config import get_model_setting
 
 
 class GeminiProvider(LLMProvider):
     name = "gemini"
 
-    def __init__(self) -> None:
+    def __init__(
+        self,
+        *,
+        model_override: Optional[str] = None,
+        endpoint_override: Optional[str] = None,
+        api_key_override: Optional[str] = None,
+    ) -> None:
         s = get_settings()
-        self.api_key = s.gemini_api_key
-        self.model = s.llm_model_gemini
+        self.api_key = api_key_override or s.gemini_api_key
+        # Gemini has no endpoint setting; an override is accepted for a
+        # uniform factory signature but not used.
+        self.model = model_override or get_model_setting(
+            "llm_model_gemini", s.llm_model_gemini
+        )
         self.temperature = s.llm_temperature
         self.max_tokens = s.llm_max_tokens
         self.reasoning_effort = s.llm_reasoning_effort

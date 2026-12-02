@@ -45,11 +45,17 @@ from app.config import get_settings
 from app.events import EventBus, EventType, bus
 from app.jobs.manager import JobManager, JobSpec, current_month_start, get_job_manager
 from app.llm.factory import get_llm, list_available_providers, list_provider_catalog
+from app.model_config import active_entry
 from app.pptmaster.runtime import get_runtime
 from app.preview.manager import get_preview_manager
 from app.storage.factory import get_storage
 
 router = APIRouter()
+
+
+def _active_llm() -> dict:
+    """The active model from the admin registry, or {} when env applies."""
+    return active_entry("llm") or {}
 
 _WEB_INDEX = Path(__file__).resolve().parents[2] / "web" / "index.html"
 
@@ -96,7 +102,7 @@ async def health() -> dict:
         "ppt_master_ready": rt.is_ready,
         "ppt_master_error": rt.last_error,
         "storage_backend": s.storage_backend,
-        "llm_provider": s.llm_provider,
+        "llm_provider": _active_llm().get("provider") or s.llm_provider,
         "llm_reasoning_effort": s.llm_reasoning_effort,
         "reasoning_effort_options": list(_REASONING_EFFORTS),
         "available_providers": list_available_providers(),

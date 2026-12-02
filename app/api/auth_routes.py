@@ -10,7 +10,17 @@ from app.api.auth import AuthIdentity, require_admin, require_auth
 from app.auth.sessions import get_session_store
 from app.auth.users import get_user_store
 from app.config import get_settings
+from app.images.factory import list_image_catalog
 from app.jobs.manager import current_month_start, get_job_manager
+from app.llm.factory import list_provider_catalog
+from app.model_config import (
+    active_entry,
+    add_model_entry,
+    delete_model_entry,
+    get_model_setting,
+    list_model_entries,
+    update_model_entry,
+)
 
 router = APIRouter()
 
@@ -33,6 +43,22 @@ class UserUpdateRequest(BaseModel):
     role: Optional[str] = None
     quota_jobs: Optional[int] = None
     quota_tokens: Optional[int] = None
+
+
+class ModelEntryCreateRequest(BaseModel):
+    kind: str = Field(..., description="'llm' or 'image'")
+    provider: str = Field(..., description="e.g. 'azure', 'openai', 'gemini'")
+    model: str = Field(..., description="Model or Azure deployment name")
+    endpoint: str = Field("", description="Optional base URL / Azure endpoint")
+    api_key: str = Field("", description="Optional key; falls back to the provider's env key")
+
+
+class ModelEntryUpdateRequest(BaseModel):
+    provider: Optional[str] = None
+    model: Optional[str] = None
+    endpoint: Optional[str] = None
+    api_key: Optional[str] = Field(None, description="'' clears it and falls back to env")
+    active: Optional[bool] = None
 
 
 def _set_session_cookie(response: Response, token: str) -> None:
@@ -145,3 +171,102 @@ async def delete_user(user_id: str, identity: AuthIdentity = Depends(require_adm
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="user not found")
     get_session_store().delete_for_user(user_id)
     return {"ok": True}
+
+
+def _model_payload() -> dict:
+    """The model registry plus env fallbacks and the provider/backend
+    catalogs (labels and credential hints) for the admin UI."""
+    s = get_settings()
+
+    def public(entry: Optional[dict]) -> Optional[dict]:
+        if not entry:
+            return None
+        out = dict(entry)
+        out["has_api_key"] = bool(out.pop("api_key", ""))
+        return out
+
+    return {
+        "entries": list_model_entries(),
+        "active": {
+            "llm": public(active_entry("llm")),
+            "image": public(active_entry("image")),
+        },
+        "env": {
+            "llm_provider": s.llm_provider,
+            "llm_model": {
+                "openai": s.llm_model_openai,
+                "anthropic": s.llm_model_anthropic,
+                "gemini": s.llm_model_gemini,
+                "kimi": s.llm_model_kimi,
+                "azure": s.llm_model_azure,
+                "custom": s.llm_model_custom,
+            },
+            "image_backend": s.image_backend,
+            "image_model": {
+                "openai": s.image_model_openai,
+                "azure": s.image_model_azure,
+                "gemini": s.image_model_gemini,
+                "qwen": s.image_model_qwen,
+            },
+        },
+        "providers": list_provider_catalog(),
+        "image_backends": list_image_catalog(),
+    }
+
+
+@router.get("/admin/models", tags=["admin"])
+async def get_model_settings(_: AuthIdentity = Depends(require_admin)) -> dict:
+    return _model_payload()
+
+
+@router.post("/admin/models/entries", tags=["admin"])
+async def create_model_entry(
+    req: ModelEntryCreateRequest,
+    _: AuthIdentity = Depends(require_admin),
+) -> dict:
+    try:
+        add_model_entry(
+            req.kind, req.provider, req.model,
+            endpoint=req.endpoint, api_key=req.api_key,
+        )
+    except ValueError as e:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
+    return _model_payload()
+
+
+@router.patch("/admin/models/entries/{entry_id}", tags=["admin"])
+async def patch_model_entry(
+    entry_id: int,
+    req: ModelEntryUpdateRequest,
+    _: AuthIdentity = Depends(require_admin),
+) -> dict:
+    if not req.model_fields_set:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST,
+                            detail="nothing to update")
+    fields = req.model_fields_set
+    try:
+        update_model_entry(
+            entry_id,
+            provider=req.provider if "provider" in fields else None,
+            model=req.model if "model" in fields else None,
+            endpoint=req.endpoint if "endpoint" in fields else None,
+            api_key=req.api_key if "api_key" in fields else None,
+            active=req.active if "active" in fields else None,
+        )
+    except ValueError as e:
+        code = (status.HTTP_404_NOT_FOUND if str(e) == "model not found"
+                else status.HTTP_400_BAD_REQUEST)
+        raise HTTPException(status_code=code, detail=str(e))
+    return _model_payload()
+
+
+@router.delete("/admin/models/entries/{entry_id}", tags=["admin"])
+async def remove_model_entry(
+    entry_id: int,
+    _: AuthIdentity = Depends(require_admin),
+) -> dict:
+    try:
+        delete_model_entry(entry_id)
+    except ValueError as e:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(e))
+    return _model_payload()

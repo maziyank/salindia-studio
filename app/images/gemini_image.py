@@ -9,16 +9,27 @@ from __future__ import annotations
 from typing import Any, Optional
 
 from app.config import get_settings
+from app.model_config import get_model_setting
 from app.images.base import ImageProvider
 
 
 class GeminiImageProvider(ImageProvider):
     name = "gemini"
 
-    def __init__(self) -> None:
+    def __init__(
+        self,
+        *,
+        model_override: Optional[str] = None,
+        endpoint_override: Optional[str] = None,
+        api_key_override: Optional[str] = None,
+    ) -> None:
         s = get_settings()
-        self.api_key = s.gemini_api_key
-        self.model = s.image_model_gemini
+        self.api_key = api_key_override or s.gemini_api_key
+        # Gemini has no endpoint setting; an override is accepted for a
+        # uniform factory signature but not used.
+        self.model = model_override or get_model_setting(
+            "image_model_gemini", s.image_model_gemini
+        )
         self._client: Optional[Any] = None
 
     def _ensure_client(self) -> Any:

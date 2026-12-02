@@ -14,17 +14,29 @@ from typing import Optional
 from openai import AsyncOpenAI
 
 from app.config import get_settings
+from app.model_config import get_model_setting
 from app.images.base import ImageProvider, image_bytes_from_item
 
 
 class QwenImageProvider(ImageProvider):
     name = "qwen"
 
-    def __init__(self) -> None:
+    def __init__(
+        self,
+        *,
+        model_override: Optional[str] = None,
+        endpoint_override: Optional[str] = None,
+        api_key_override: Optional[str] = None,
+    ) -> None:
         s = get_settings()
-        self.api_key = s.qwen_api_key
-        self.base_url = s.qwen_base_url or "https://dashscope.aliyuncs.com/compatible-mode/v1"
-        self.model = s.image_model_qwen
+        self.api_key = api_key_override or s.qwen_api_key
+        self.base_url = (
+            endpoint_override or s.qwen_base_url
+            or "https://dashscope.aliyuncs.com/compatible-mode/v1"
+        )
+        self.model = model_override or get_model_setting(
+            "image_model_qwen", s.image_model_qwen
+        )
         self._client: Optional[AsyncOpenAI] = None
 
     def _ensure_client(self) -> AsyncOpenAI:

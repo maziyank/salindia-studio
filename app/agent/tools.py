@@ -92,6 +92,79 @@ async def _read_skill_md(args: Dict[str, Any], job_id: str) -> Dict[str, Any]:
         return {"ok": False, "error": str(e)}
 
 
+# File types the agent may read from the local skill checkout. Binary assets
+# (fonts, images, pptx) are excluded; use run_pptmaster_script for those.
+_SKILL_TEXT_EXTS = {".md", ".txt", ".json", ".yaml", ".yml", ".py", ".csv", ".svg"}
+
+
+def _resolve_skill_path(rel: str) -> Path:
+    """Resolve a path inside the local PPT Master skill dir, rejecting escapes.
+
+    Accepts either a skill-relative path ("workflows/routing.md") or a path
+    that still carries the repo prefix ("skills/ppt-master/workflows/..."),
+    since SKILL.md tells the model to expand ${SKILL_DIR}.
+    """
+    rt = get_runtime()
+    base = rt.skill_dir.resolve()
+    raw = rel.strip()
+    # An absolute path is allowed only when it points inside the skill dir.
+    candidate = Path(raw)
+    if candidate.is_absolute():
+        full = candidate.resolve()
+        if full != base and base not in full.parents:
+            raise ValueError(f"path escapes the skill directory: {rel}")
+        return full
+    cleaned = raw
+    for prefix in ("skills/ppt-master/", "./skills/ppt-master/"):
+        if cleaned.startswith(prefix):
+            cleaned = cleaned[len(prefix):]
+    full = _safe_join(base, cleaned).resolve()
+    if full != base and base not in full.parents:
+        raise ValueError(f"path escapes the skill directory: {rel}")
+    return full
+
+
+async def _read_skill_file(args: Dict[str, Any], job_id: str) -> Dict[str, Any]:
+    """Read a text file from the local PPT Master skill checkout (workflows/,
+    references/, templates/, scripts/docs/...). Use this instead of fetching
+    skill files over HTTP.
+    """
+    rel = str(args.get("path") or "").strip()
+    if not rel:
+        return {"ok": False, "error": "path is required"}
+    try:
+        full = _resolve_skill_path(rel)
+    except ValueError as e:
+        return {"ok": False, "error": str(e)}
+    if not full.is_file():
+        return {"ok": False, "error": f"not found: {rel}"}
+    if full.suffix.lower() not in _SKILL_TEXT_EXTS:
+        return {"ok": False, "error": f"unsupported skill file type: {full.suffix}"}
+    text = full.read_text(encoding="utf-8", errors="replace")
+    return {"ok": True, "path": rel, "content": text, "length": len(text)}
+
+
+async def _list_skill_dir(args: Dict[str, Any], job_id: str) -> Dict[str, Any]:
+    """List a directory in the local PPT Master skill checkout so the agent can
+    discover workflows/references/templates without guessing paths.
+    """
+    rel = str(args.get("path") or "").strip()
+    try:
+        full = _resolve_skill_path(rel) if rel else get_runtime().skill_dir.resolve()
+    except ValueError as e:
+        return {"ok": False, "error": str(e)}
+    if not full.is_dir():
+        return {"ok": False, "error": f"not a directory: {rel or '.'}"}
+    items = []
+    for p in sorted(full.iterdir()):
+        items.append({
+            "name": p.name,
+            "type": "dir" if p.is_dir() else "file",
+            "size": p.stat().st_size if p.is_file() else 0,
+        })
+    return {"ok": True, "path": rel, "items": items}
+
+
 async def _list_project_files(args: Dict[str, Any], job_id: str) -> Dict[str, Any]:
     """List files the user uploaded for this job (under sources/)."""
     wd = _job_workdir(job_id)
@@ -263,9 +336,16 @@ async def _generate_image(args: Dict[str, Any], job_id: str) -> Dict[str, Any]:
     return {"ok": True, "path": dest, "size": len(data), "backend": provider.name}
 
 
+_IMAGE_EXTS = (".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg")
+
+
 async def _http_get(args: Dict[str, Any], job_id: str) -> Dict[str, Any]:
     """Restricted HTTP GET for downloading image URLs the LLM found via
     image_search. Limited to ~10MB and stores result in workdir.
+
+    Non-image responses are rejected so this tool cannot be used to read skill
+    files or other text from the internet; use `read_skill_file` for the local
+    PPT Master checkout.
     """
     url = args["url"]
     dest = args.get("dest")
@@ -274,6 +354,19 @@ async def _http_get(args: Dict[str, Any], job_id: str) -> Dict[str, Any]:
         resp = await client.get(url)
         if resp.status_code != 200:
             return {"ok": False, "error": f"http {resp.status_code}"}
+        ctype = resp.headers.get("content-type", "").split(";")[0].strip().lower()
+        # Tolerate generic binary responses only when the caller named an image
+        # destination; everything else must be image/*.
+        if not ctype.startswith("image/") and not (
+            dest and str(dest).lower().endswith(_IMAGE_EXTS)
+        ):
+            return {
+                "ok": False,
+                "error": (
+                    f"http_get only fetches images (content-type {ctype or 'unknown'}); "
+                    "use read_skill_file for files in the local PPT Master checkout"
+                ),
+            }
         body = resp.content
         if len(body) > 10 * 1024 * 1024:
             return {"ok": False, "error": "file too large (>10MB)"}
@@ -297,6 +390,26 @@ def get_default_tools() -> ToolRegistry:
         "Read the PPT Master SKILL.md workflow rules. Call this once at the start.",
         {"type": "object", "properties": {}, "required": []},
         _read_skill_md,
+    )
+    reg.register(
+        "read_skill_file",
+        "Read a text file from the LOCAL PPT Master skill checkout (workflows/, "
+        "references/, templates/, scripts/docs/...). Pass a skill-relative path "
+        "such as `workflows/routing.md`. Always use this for skill files instead "
+        "of fetching them from GitHub.",
+        {"type": "object",
+         "properties": {"path": {"type": "string", "description": "path relative to the skill dir, e.g. workflows/routing.md"}},
+         "required": ["path"]},
+        _read_skill_file,
+    )
+    reg.register(
+        "list_skill_dir",
+        "List a directory in the LOCAL PPT Master skill checkout (e.g. "
+        "`workflows`, `references`, `templates`) to discover files.",
+        {"type": "object",
+         "properties": {"path": {"type": "string", "description": "skill-relative dir; empty = skill root"}},
+         "required": []},
+        _list_skill_dir,
     )
     reg.register(
         "list_project_files",
@@ -351,7 +464,9 @@ def get_default_tools() -> ToolRegistry:
     )
     reg.register(
         "http_get",
-        "Download a URL (max 10MB) and optionally save to a path inside the job workdir.",
+        "Download an IMAGE URL (max 10MB) and optionally save it to a path "
+        "inside the job workdir. Non-image responses are rejected; use "
+        "read_skill_file for skill files.",
         {"type": "object",
          "properties": {"url": {"type": "string"}, "dest": {"type": "string"}},
          "required": ["url"]},

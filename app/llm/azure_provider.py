@@ -20,19 +20,28 @@ from openai import AsyncAzureOpenAI
 from app.config import get_settings
 from app.llm.base import LLMContent, LLMMessage, LLMResponse
 from app.llm.openai_provider import OpenAIProvider
+from app.model_config import get_model_setting
 
 
 class AzureOpenAIProvider(OpenAIProvider):
     name = "azure"
 
-    def __init__(self) -> None:
+    def __init__(
+        self,
+        *,
+        model_override: Optional[str] = None,
+        endpoint_override: Optional[str] = None,
+        api_key_override: Optional[str] = None,
+    ) -> None:
         s = get_settings()
-        self.api_key = s.azure_api_key
-        self.azure_endpoint = s.azure_endpoint
+        # Fall back to the custom OpenAI-compatible credentials when the
+        # service is only configured that way.
+        self.api_key = api_key_override or s.azure_api_key or s.custom_api_key
+        self.azure_endpoint = endpoint_override or s.azure_endpoint or s.custom_base_url
         self.api_version = s.azure_api_version
         self.responses_api_version = s.azure_responses_api_version
         # In Azure OpenAI the model name is the deployment name.
-        self.model = s.llm_model_azure
+        self.model = model_override or get_model_setting("llm_model_azure", s.llm_model_azure)
         self.temperature = s.llm_temperature
         self.max_tokens = s.llm_max_tokens
         self.reasoning_effort = s.llm_reasoning_effort

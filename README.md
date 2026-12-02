@@ -266,6 +266,8 @@ The agent loop exposes these tools to the LLM:
 | Tool | Purpose |
 |---|---|
 | `read_skill_md` | Load `SKILL.md` workflow rules into context. |
+| `read_skill_file` | Read `workflows/`, `references/`, `templates/`, `scripts/docs/` files from the local PPT Master checkout. |
+| `list_skill_dir` | List directories in the local PPT Master checkout. |
 | `list_project_files` | List user-uploaded sources. |
 | `read_file` | Read text/PDF/DOCX from the workdir (returns extracted text). |
 | `write_file` | Write SVG / notes / manifest into the workdir. |
@@ -287,6 +289,7 @@ The system prompt is `SKILL.md + a short operating preamble` that constrains the
 - **Gemini**: 1M+ context, ideal for long source documents.
 - **Custom (OpenAI-compatible)**: point `CUSTOM_BASE_URL` + `LLM_MODEL_CUSTOM` at any endpoint speaking the OpenAI Chat Completions API (Groq, OpenRouter, Together, vLLM, Ollama, LM Studio, DeepSeek, your own gateway). Set `CUSTOM_API_KEY` if the endpoint needs auth; `CUSTOM_LABEL` renames it in the web UI.
 - Switch at runtime via `LLM_PROVIDER` env var, or per-job via `provider_override` in the JSON request body.
+- Admins can also manage models from **Models** in the web UI: add or remove any number of model names per provider and pick the active one. Those choices are stored in the service database and override the env values (which remain the fallback), so no `.env` edit or restart is needed.
 
 The provider abstraction (`app/llm/base.py`) normalizes every provider's response into the same shape (`LLMContent[]` with `text` and `tool_use` blocks), so the agent loop is provider-agnostic.
 
@@ -298,6 +301,8 @@ The agent's `generate_image` tool uses `IMAGE_BACKEND` to pick a backend (`app/i
 - **azure** — `AZURE_API_KEY` + `AZURE_ENDPOINT` + `AZURE_API_VERSION`, `IMAGE_MODEL_AZURE` = image deployment name.
 - **gemini** — `GEMINI_API_KEY` + `IMAGE_MODEL_GEMINI` (Imagen, e.g. `imagen-3.0-generate-002`).
 - **qwen** — `QWEN_API_KEY` + `IMAGE_MODEL_QWEN` + `QWEN_BASE_URL` (DashScope compatible-mode).
+
+The active backend and its model names can also be managed from **Models** in the admin web UI — add or remove model names freely and pick the active one, overriding the `IMAGE_*` env values without a restart.
 
 `IMAGE_SIZE` sets the default output size. Generated files are saved under the job workdir (default `images/<slug>.png`).
 

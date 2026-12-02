@@ -37,6 +37,19 @@ CREATE TABLE IF NOT EXISTS jobs (
 );
 
 CREATE INDEX IF NOT EXISTS idx_jobs_created ON jobs (created_at DESC, is_outline);
+
+CREATE TABLE IF NOT EXISTS model_catalog (
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    kind        TEXT NOT NULL,
+    provider    TEXT NOT NULL,
+    model       TEXT NOT NULL,
+    endpoint    TEXT NOT NULL DEFAULT '',
+    api_key     TEXT NOT NULL DEFAULT '',
+    is_active   INTEGER NOT NULL DEFAULT 0,
+    created_at  TEXT NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_model_catalog_kind ON model_catalog (kind);
 """
 
 
@@ -64,6 +77,20 @@ class Database:
             conn.execute("ALTER TABLE users ADD COLUMN quota_jobs INTEGER")
         if "quota_tokens" not in user_columns:
             conn.execute("ALTER TABLE users ADD COLUMN quota_tokens INTEGER")
+
+        # Model registry: `endpoint` replaced the earlier `label` column, and
+        # models may now carry their own API key.
+        model_columns = {
+            row["name"] for row in conn.execute("PRAGMA table_info(model_catalog)")
+        }
+        if model_columns and "endpoint" not in model_columns:
+            conn.execute(
+                "ALTER TABLE model_catalog ADD COLUMN endpoint TEXT NOT NULL DEFAULT ''"
+            )
+        if model_columns and "api_key" not in model_columns:
+            conn.execute(
+                "ALTER TABLE model_catalog ADD COLUMN api_key TEXT NOT NULL DEFAULT ''"
+            )
 
     @contextmanager
     def connection(self) -> Iterator[sqlite3.Connection]:

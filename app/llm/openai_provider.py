@@ -15,22 +15,30 @@ from openai import AsyncOpenAI, BadRequestError
 
 from app.config import get_settings
 from app.llm.base import LLMContent, LLMMessage, LLMProvider, LLMResponse
+from app.model_config import get_model_setting
 
 
 class OpenAIProvider(LLMProvider):
     name = "openai"
 
-    def __init__(self, *, kimi: bool = False) -> None:
+    def __init__(
+        self,
+        *,
+        kimi: bool = False,
+        model_override: Optional[str] = None,
+        endpoint_override: Optional[str] = None,
+        api_key_override: Optional[str] = None,
+    ) -> None:
         s = get_settings()
         if kimi:
-            self.api_key = s.kimi_api_key
-            self.base_url = s.kimi_base_url or "https://api.moonshot.cn/v1"
-            self.model = s.llm_model_kimi
+            self.api_key = api_key_override or s.kimi_api_key
+            self.base_url = endpoint_override or s.kimi_base_url or "https://api.moonshot.cn/v1"
+            self.model = model_override or get_model_setting("llm_model_kimi", s.llm_model_kimi)
             self.name = "kimi"
         else:
-            self.api_key = s.openai_api_key
-            self.base_url = s.openai_base_url or None
-            self.model = s.llm_model_openai
+            self.api_key = api_key_override or s.openai_api_key
+            self.base_url = endpoint_override or s.openai_base_url or None
+            self.model = model_override or get_model_setting("llm_model_openai", s.llm_model_openai)
         self.temperature = s.llm_temperature
         self.max_tokens = s.llm_max_tokens
         self.reasoning_effort = s.llm_reasoning_effort

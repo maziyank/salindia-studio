@@ -53,7 +53,7 @@
     <span class="sub">Studio</span>
   </div>
   <div class="header-actions">
-    <nav class="header-nav" aria-label="Workspace"><button type="button" class="nav-btn" id="studioOpen" hidden>Studio</button><button type="button" class="nav-btn" id="historyOpen" hidden>History</button><button type="button" class="nav-btn" id="usersOpen" hidden>Users</button><button type="button" class="nav-btn" id="mcpOpen" hidden>MCP</button></nav>
+    <nav class="header-nav" aria-label="Workspace"><button type="button" class="nav-btn" id="studioOpen" hidden>Studio</button><button type="button" class="nav-btn" id="historyOpen" hidden>History</button><button type="button" class="nav-btn" id="usersOpen" hidden>Users</button><button type="button" class="nav-btn" id="modelsOpen" hidden>Models</button><button type="button" class="nav-btn" id="mcpOpen" hidden>MCP</button></nav>
     <div class="provider-menu" id="providerMenu">
       <button type="button" class="status-pill" id="svc" aria-haspopup="listbox" aria-expanded="false" aria-controls="providerList" title="Choose LLM provider">
         <span class="dot" id="svcDot"></span>
@@ -808,6 +808,86 @@
   <div class="user-list" id="userList"><div class="empty">Loading…</div></div>
 </dialog>
 
+<!-- ============ Models dialog (admin) ============ -->
+<dialog class="mcp-dialog models-dialog" id="modelsDialog" aria-labelledby="modelsTitle">
+  <form class="models-page" id="modelsForm" autocomplete="off">
+    <header class="models-head">
+      <div>
+        <h2 id="modelsTitle">AI Models Management</h2>
+        <p class="models-sub">Configure LLM and image models. One model is active per category (LLM, Image).</p>
+      </div>
+      <div class="models-head-actions">
+        <button type="button" class="btn-primary" id="modelsAddOpen">+ Add model</button>
+        <button type="button" class="dialog-close" id="modelsClose" aria-label="Close">✕</button>
+      </div>
+    </header>
+
+    <section class="models-filters">
+      <label class="models-filter models-filter-search">
+        <span>Search</span>
+        <input type="search" id="modelsSearch" placeholder="Name, provider, or endpoint" />
+      </label>
+      <label class="models-filter">
+        <span>Category</span>
+        <select id="modelsFilterKind">
+          <option value="">All</option>
+          <option value="llm">LLM</option>
+          <option value="image">Image</option>
+        </select>
+      </label>
+      <label class="models-filter">
+        <span>Provider</span>
+        <select id="modelsFilterProvider"><option value="">All</option></select>
+      </label>
+      <label class="models-filter">
+        <span>Status</span>
+        <select id="modelsFilterStatus">
+          <option value="">All</option>
+          <option value="active">Active</option>
+          <option value="inactive">Inactive</option>
+        </select>
+      </label>
+    </section>
+
+    <div class="models-grid" id="modelsBody"><div class="empty">Loading…</div></div>
+  </form>
+
+  <dialog class="models-editor" id="modelEditor" aria-labelledby="modelEditorTitle">
+  <form id="modelEditorForm" autocomplete="off">
+    <h3 id="modelEditorTitle">Add model</h3>
+    <label class="models-field"><span>Category</span>
+      <select name="kind">
+        <option value="llm">LLM</option>
+        <option value="image">Image</option>
+      </select>
+    </label>
+    <label class="models-field"><span>Provider</span>
+      <input name="provider" list="modelsProviderOptions" placeholder="azure, openai, gemini…" required />
+    </label>
+    <label class="models-field"><span>Model name</span>
+      <input name="model" placeholder="gpt-4.1, gpt-image-2…" required />
+    </label>
+    <label class="models-field"><span>Endpoint (optional)</span>
+      <input name="endpoint" placeholder="https://…" />
+    </label>
+    <label class="models-field"><span>API key (optional)</span>
+      <input name="api_key" type="password" autocomplete="new-password" placeholder="Leave blank to use the provider's env key" />
+    </label>
+    <label class="models-field models-field-inline" id="modelEditorClearKeyRow" hidden>
+      <input type="checkbox" name="clear_api_key" />
+      <span>Remove the saved key (use the env key)</span>
+    </label>
+    <p class="models-editor-hint" id="modelEditorHint"></p>
+    <div class="models-editor-actions">
+      <button type="button" class="btn-ghost" id="modelEditorCancel">Cancel</button>
+      <button type="submit" class="btn-primary" id="modelEditorSave">Save</button>
+    </div>
+  </form>
+  </dialog>
+
+  <datalist id="modelsProviderOptions"></datalist>
+</dialog>
+
 <ul class="provider-list" id="providerList" role="listbox" aria-label="LLM provider" hidden></ul>
 
 <div class="toast" id="toast"></div>
@@ -829,6 +909,7 @@
 <script src="/static/js/handlers.js"></script>
 <script src="/static/js/auth.js"></script>
 <script src="/static/js/users.js"></script>
+<script src="/static/js/models.js"></script>
 <script src="/static/js/router.js"></script>
 <script src="/static/js/history.js"></script>
 <script src="/static/js/job.js"></script>

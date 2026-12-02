@@ -13,6 +13,7 @@ import httpx
 from openai import AsyncOpenAI
 
 from app.config import get_settings
+from app.model_config import get_model_setting
 from app.llm.openai_provider import OpenAIProvider
 
 
@@ -68,11 +69,17 @@ class _JsonBodySanitizingTransport(httpx.AsyncHTTPTransport):
 class CustomOpenAICompatibleProvider(OpenAIProvider):
     name = "custom"
 
-    def __init__(self) -> None:
+    def __init__(
+        self,
+        *,
+        model_override: Optional[str] = None,
+        endpoint_override: Optional[str] = None,
+        api_key_override: Optional[str] = None,
+    ) -> None:
         s = get_settings()
-        self.api_key = s.custom_api_key
-        self.base_url = s.custom_base_url or None
-        self.model = s.llm_model_custom
+        self.api_key = api_key_override or s.custom_api_key
+        self.base_url = endpoint_override or s.custom_base_url or None
+        self.model = model_override or get_model_setting("llm_model_custom", s.llm_model_custom)
         self.temperature = s.llm_temperature
         self.max_tokens = s.llm_max_tokens
         self.reasoning_effort = s.llm_reasoning_effort

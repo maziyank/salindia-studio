@@ -10,15 +10,26 @@ from anthropic import AsyncAnthropic
 
 from app.config import get_settings
 from app.llm.base import LLMContent, LLMMessage, LLMProvider, LLMResponse
+from app.model_config import get_model_setting
 
 
 class AnthropicProvider(LLMProvider):
     name = "anthropic"
 
-    def __init__(self) -> None:
+    def __init__(
+        self,
+        *,
+        model_override: Optional[str] = None,
+        endpoint_override: Optional[str] = None,
+        api_key_override: Optional[str] = None,
+    ) -> None:
         s = get_settings()
-        self.api_key = s.anthropic_api_key
-        self.model = s.llm_model_anthropic
+        self.api_key = api_key_override or s.anthropic_api_key
+        # Anthropic has no endpoint setting; an override is accepted for a
+        # uniform factory signature but not used.
+        self.model = model_override or get_model_setting(
+            "llm_model_anthropic", s.llm_model_anthropic
+        )
         self.temperature = s.llm_temperature
         self.max_tokens = s.llm_max_tokens
         self._client: Optional[AsyncAnthropic] = None

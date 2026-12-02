@@ -72,7 +72,7 @@
       li.textContent = p.label + (p.configured ? "" : " — not configured");
       if (!p.configured) {
         li.setAttribute("aria-disabled", "true");
-        li.title = "Set " + p.env + " in .env to enable";
+        li.title = "Add " + p.env + " to .env, then set its model in Admin → Models";
       } else {
         li.addEventListener("click", () => selectProvider(p.id));
       }

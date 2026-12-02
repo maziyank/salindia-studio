@@ -12,6 +12,7 @@
     $("studioOpen").hidden = !signedIn;
     $("historyOpen").hidden = !signedIn;
     $("usersOpen").hidden = !(signedIn && user.role === "admin");
+    $("modelsOpen").hidden = !(signedIn && user.role === "admin");
     if (signedIn) {
       $("userName").textContent = user.username;
       $("userAvatar").textContent = (user.username || "?").trim().charAt(0);

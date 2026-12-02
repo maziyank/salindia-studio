@@ -15,26 +15,42 @@ from typing import Any, Optional, Union
 from openai import AsyncAzureOpenAI, AsyncOpenAI
 
 from app.config import get_settings
+from app.model_config import get_model_setting
 from app.images.base import ImageProvider, image_bytes_from_item
 
 
 class OpenAIImageProvider(ImageProvider):
     name = "openai"
 
-    def __init__(self, *, azure: bool = False) -> None:
+    def __init__(
+        self,
+        *,
+        azure: bool = False,
+        model_override: Optional[str] = None,
+        endpoint_override: Optional[str] = None,
+        api_key_override: Optional[str] = None,
+    ) -> None:
         s = get_settings()
         self.azure = azure
         if azure:
             self.name = "azure"
-            self.api_key = s.azure_api_key
-            self.endpoint = s.azure_endpoint
+            # Fall back to the custom OpenAI-compatible credentials when the
+            # service is only configured that way.
+            self.api_key = api_key_override or s.azure_api_key or s.custom_api_key
+            self.endpoint = (
+                endpoint_override or s.azure_endpoint or s.custom_base_url or None
+            )
             self.api_version = s.azure_api_version
             # For Azure, `model` is the image deployment name.
-            self.model = s.image_model_azure
+            self.model = model_override or get_model_setting(
+                "image_model_azure", s.image_model_azure
+            )
         else:
-            self.api_key = s.openai_api_key
-            self.base_url = s.openai_base_url or None
-            self.model = s.image_model_openai
+            self.api_key = api_key_override or s.openai_api_key
+            self.base_url = endpoint_override or s.openai_base_url or None
+            self.model = model_override or get_model_setting(
+                "image_model_openai", s.image_model_openai
+            )
         self._client: Optional[Union[AsyncOpenAI, AsyncAzureOpenAI]] = None
 
     def _ensure_client(self) -> Union[AsyncOpenAI, AsyncAzureOpenAI]:

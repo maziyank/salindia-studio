@@ -12,28 +12,41 @@ from typing import Optional
 
 from app.config import get_settings
 from app.llm.base import LLMProvider
+from app.model_config import active_entry, list_model_entries
 
 
-def _build(provider: str) -> LLMProvider:
+def _build(
+    provider: str,
+    model: Optional[str] = None,
+    endpoint: Optional[str] = None,
+    api_key: Optional[str] = None,
+) -> LLMProvider:
+    """Build a provider. `model`/`endpoint`/`api_key` override the env-derived
+    values (they come from the active entry in the admin model registry)."""
+    extra = {
+        "model_override": model,
+        "endpoint_override": endpoint,
+        "api_key_override": api_key,
+    }
     p = provider.lower()
     if p == "openai":
         from app.llm.openai_provider import OpenAIProvider
-        prov = OpenAIProvider(kimi=False)
+        prov = OpenAIProvider(kimi=False, **extra)
     elif p == "kimi":
         from app.llm.openai_provider import OpenAIProvider
-        prov = OpenAIProvider(kimi=True)
+        prov = OpenAIProvider(kimi=True, **extra)
     elif p == "anthropic":
         from app.llm.anthropic_provider import AnthropicProvider
-        prov = AnthropicProvider()
+        prov = AnthropicProvider(**extra)
     elif p == "gemini":
         from app.llm.gemini_provider import GeminiProvider
-        prov = GeminiProvider()
+        prov = GeminiProvider(**extra)
     elif p == "azure":
         from app.llm.azure_provider import AzureOpenAIProvider
-        prov = AzureOpenAIProvider()
+        prov = AzureOpenAIProvider(**extra)
     elif p == "custom":
         from app.llm.custom_provider import CustomOpenAICompatibleProvider
-        prov = CustomOpenAICompatibleProvider()
+        prov = CustomOpenAICompatibleProvider(**extra)
     else:
         raise ValueError(f"unknown LLM provider: {provider}")
     if not prov.available():
@@ -48,14 +61,31 @@ _cached: dict = {}
 
 def get_llm(override: Optional[str] = None) -> LLMProvider:
     """Return the LLM provider. If `override` is given (e.g. 'gemini'), build a
-    fresh instance bypassing the cache; otherwise return the cached default.
-    """
+    fresh instance bypassing the cache; otherwise return the cached default,
+    which follows the active entry in the admin model registry (or the env
+    values when no model is active)."""
     if override:
         return _build(override)
     if "default" not in _cached:
-        s = get_settings()
-        _cached["default"] = _build(s.llm_provider)
+        entry = active_entry("llm")
+        if entry:
+            _cached["default"] = _build(
+                entry["provider"],
+                model=entry["model"],
+                endpoint=entry["endpoint"],
+                api_key=entry["api_key"],
+            )
+        else:
+            s = get_settings()
+            _cached["default"] = _build(
+                get_model_setting("llm_provider", s.llm_provider)
+            )
     return _cached["default"]
+
+
+def reset_cache() -> None:
+    """Forget the cached default provider (after an admin model change)."""
+    _cached.clear()
 
 
 # Static catalog of every provider the factory can build, in display order,
@@ -66,15 +96,16 @@ PROVIDER_CATALOG: list[dict] = [
     {"id": "anthropic", "label": "Anthropic / Claude", "env": "ANTHROPIC_API_KEY"},
     {"id": "gemini", "label": "Google Gemini", "env": "GEMINI_API_KEY"},
     {"id": "kimi", "label": "Kimi / Moonshot", "env": "KIMI_API_KEY"},
-    {"id": "azure", "label": "Azure OpenAI", "env": "AZURE_API_KEY + AZURE_ENDPOINT + LLM_MODEL_AZURE"},
-    {"id": "custom", "label": "Custom (OpenAI-compatible)",
-     "env": "CUSTOM_BASE_URL + LLM_MODEL_CUSTOM (+ CUSTOM_API_KEY)"},
+    {"id": "azure", "label": "Azure [OI]", "env": "AZURE_API_KEY + AZURE_ENDPOINT"},
+    {"id": "custom", "label": "Custom ([OI]-compatible)",
+     "env": "CUSTOM_BASE_URL (+ CUSTOM_API_KEY)"},
 ]
 
 
 def list_available_providers() -> list[str]:
-    """Which providers have API keys configured. Used by the /health endpoint.
-    Does NOT verify the SDK is installed - just checks configuration."""
+    """Which providers have credentials configured. Used by the /health endpoint.
+    Does NOT verify the SDK is installed or that a model name is set - just
+    checks configuration."""
     s = get_settings()
     out = []
     if s.openai_api_key:
@@ -85,10 +116,15 @@ def list_available_providers() -> list[str]:
         out.append("anthropic")
     if s.gemini_api_key:
         out.append("gemini")
-    if s.azure_api_key and s.azure_endpoint and s.llm_model_azure:
+    if s.azure_api_key and s.azure_endpoint:
         out.append("azure")
-    if s.custom_base_url and s.llm_model_custom:
+    if s.custom_base_url:
         out.append("custom")
+    # A registered model that supplies its own key is usable without env keys.
+    for entry in list_model_entries():
+        if entry["kind"] == "llm" and entry["has_api_key"]:
+            if entry["provider"] not in out:
+                out.append(entry["provider"])
     return out
 
 
@@ -101,7 +137,8 @@ def list_provider_catalog() -> list[dict]:
     for p in PROVIDER_CATALOG:
         entry = {**p, "configured": p["id"] in configured}
         # Let the operator rename the generic provider for a clearer dropdown.
-        if p["id"] == "custom" and s.custom_label:
-            entry["label"] = s.custom_label
+        custom_label = s.custom_label
+        if p["id"] == "custom" and custom_label:
+            entry["label"] = custom_label
         out.append(entry)
     return out

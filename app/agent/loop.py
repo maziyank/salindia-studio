@@ -43,13 +43,22 @@ filesystem directly; you ALWAYS use the provided tools.
 Workflow rules are in the PPT Master SKILL.md. Call `read_skill_md` first to
 load them, then follow them strictly.
 
+The PPT Master skill checkout is available LOCALLY. When SKILL.md tells you to
+read `${SKILL_DIR}/workflows/...`, `${SKILL_DIR}/references/...`,
+`${SKILL_DIR}/templates/...` or `${SKILL_DIR}/scripts/docs/...`, call
+`read_skill_file` with the path relative to the skill dir (e.g.
+`workflows/routing.md`), or `list_skill_dir` to discover files. NEVER fetch
+skill files (SKILL.md, workflows, references, scripts) from
+raw.githubusercontent.com or any other URL — those are already on disk and
+`http_get` rejects non-image responses.
+
 Operating principles:
 - Each job has a private workdir under projects/<job_id>/; sources the user
   uploaded are in sources/. You write intermediate files (SVG, notes, manifest)
   anywhere under the workdir.
 - When you need an image, call `generate_image` with a detailed prompt (it uses
   the configured backend and saves to `images/<slug>.png`), or `run_pptmaster_script`
-  with image_search.py, or `http_get` to fetch a URL.
+  with image_search.py, or `http_get` to fetch an image URL (images only).
 - Emit progress regularly via the `progress` tool so the client can see status.
 - Uploaded sources live at `sources/<filename>` inside your workdir. Read them
   with `read_file`; do not assume they are anywhere else.
@@ -236,9 +245,12 @@ class AgentLoop:
             if name == "submit_outline" and isinstance(result, dict) and result.get("outline"):
                 self._outline = result.get("outline")
             payload = json.dumps(result, default=str, ensure_ascii=False)
-            # Truncate huge tool outputs to keep context manageable
-            if len(payload) > 8000:
-                payload = payload[:8000] + "...[truncated]"
+            # Truncate huge tool outputs to keep context manageable. Skill
+            # documents are workflow authorities (some are 40KB+), so they get
+            # a much larger budget than ordinary tool results.
+            limit = 60000 if name in ("read_skill_file", "read_skill_md") else 8000
+            if len(payload) > limit:
+                payload = payload[:limit] + "...[truncated]"
             await self._emit(EventType.JOB_TOOL_RESULT, {
                 "id": call.tool_call_id, "name": name,
                 "ok": bool(isinstance(result, dict) and result.get("ok", True)),
