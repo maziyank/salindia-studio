@@ -12,7 +12,7 @@ from typing import Optional
 
 from app.config import get_settings
 from app.llm.base import LLMProvider
-from app.model_config import active_entry, list_model_entries
+from app.model_config import active_entry, get_model_entry, list_model_entries
 
 
 def _build(
@@ -62,11 +62,27 @@ def _build(
 _cached: dict = {}
 
 
-def get_llm(override: Optional[str] = None) -> LLMProvider:
-    """Return the LLM provider. If `override` is given (e.g. 'gemini'), build a
-    fresh instance bypassing the cache; otherwise return the cached default,
-    which follows the active entry in the admin model registry (or the env
-    values when no model is active)."""
+def get_llm(
+    override: Optional[str] = None, entry_id: Optional[int] = None
+) -> LLMProvider:
+    """Return the LLM provider.
+
+    `entry_id` selects a specific model registered in the admin model
+    registry (per-job/session override) and uses its provider, model name,
+    endpoint and key. `override` is a bare provider id. With neither, return
+    the cached default, which follows the active entry in the admin model
+    registry (or the env values when no model is active)."""
+    if entry_id is not None:
+        entry = get_model_entry(entry_id)
+        if not entry or entry["kind"] != "llm":
+            raise ValueError(f"LLM model {entry_id} not found")
+        return _build(
+            entry["provider"],
+            model=entry["model"],
+            endpoint=entry["endpoint"],
+            api_version=entry["api_version"],
+            api_key=entry["api_key"],
+        )
     if override:
         return _build(override)
     if "default" not in _cached:

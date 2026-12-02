@@ -132,11 +132,19 @@ def get_model_setting(key: str, default: str = "") -> str:
     return default
 
 
-def _find_entry(entry_id: int) -> dict:
+def get_model_entry(entry_id: int) -> Optional[dict]:
+    """One registered model by id, including its API key (internal use)."""
     for entry in _load_catalog():
         if entry["id"] == entry_id:
             return dict(entry)
-    raise ValueError("model not found")
+    return None
+
+
+def _find_entry(entry_id: int) -> dict:
+    entry = get_model_entry(entry_id)
+    if entry is None:
+        raise ValueError("model not found")
+    return entry
 
 
 def _validate(kind: str, provider: str, model: str, api_key: str) -> None:

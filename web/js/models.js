@@ -1,10 +1,10 @@
 // models.js — AI model management (admin)
 // Loaded as a classic script; files share one global scope (see index.html).
 //
-// Every model is one card. Exactly one LLM card and one image card can be
-// active at a time — those are what the service actually uses. Models are
-// added/edited in a drawer and can be activated/deactivated/removed from the
-// card footer. When nothing is active the .env defaults apply.
+// Every model is one card. Exactly one LLM card and one image card is the
+// default at a time — those are what the service actually uses. Models are
+// added/edited in a drawer and can be set as default/unset/removed from the
+// card footer. When no model is the default the .env defaults apply.
 "use strict";
 
   // -------- model management (admin) --------
@@ -65,7 +65,7 @@
 
     const status = document.createElement("span");
     status.className = "model-status" + (entry.is_active ? " is-active" : "");
-    status.textContent = entry.is_active ? "Active" : "Inactive";
+    status.textContent = entry.is_active ? "Default" : "Non-default";
     head.append(title, status);
     card.appendChild(head);
 
@@ -122,7 +122,7 @@
     const toggle = document.createElement("button");
     toggle.type = "button";
     toggle.className = "btn-ghost model-act" + (entry.is_active ? " is-active" : "");
-    toggle.textContent = entry.is_active ? "Deactivate" : "Activate";
+    toggle.textContent = entry.is_active ? "Unset default" : "Set as default";
     toggle.onclick = () => setModelActive(entry, !entry.is_active);
     foot.appendChild(toggle);
 
@@ -156,8 +156,8 @@
     return (modelsState.entries || []).filter((e) => {
       if (kind && e.kind !== kind) return false;
       if (provider && e.provider !== provider) return false;
-      if (status === "active" && !e.is_active) return false;
-      if (status === "inactive" && e.is_active) return false;
+      if (status === "default" && !e.is_active) return false;
+      if (status === "non-default" && e.is_active) return false;
       if (!q) return true;
       return [e.model, e.provider, e.endpoint, providerLabel(e.kind, e.provider)]
         .some((v) => String(v || "").toLowerCase().includes(q));

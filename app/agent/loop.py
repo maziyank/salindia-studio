@@ -179,6 +179,7 @@ class AgentLoop:
         tools: Optional[ToolRegistry] = None,
         max_iterations: Optional[int] = None,
         provider_override: Optional[str] = None,
+        llm_model_id: Optional[int] = None,
         outline_only: bool = False,
         reasoning_effort: Optional[str] = None,
     ) -> None:
@@ -186,7 +187,9 @@ class AgentLoop:
         self.user_prompt = user_prompt
         self.outline_only = outline_only
         self.settings = get_settings()
-        self.llm: LLMProvider = provider or get_llm(override=provider_override)
+        self.llm: LLMProvider = provider or get_llm(
+            override=provider_override, entry_id=llm_model_id
+        )
         self.reasoning_effort = reasoning_effort
         self.tools: ToolRegistry = tools or get_default_tools()
         self.max_iter = max_iterations or self.settings.llm_max_iterations

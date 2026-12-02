@@ -7,7 +7,7 @@
     const fd = new FormData();
     fd.append("prompt", prompt);
     fd.append("route", state.route);
-    if (state.provider) fd.append("provider_override", state.provider);
+    if (state.modelId) fd.append("llm_model_id", state.modelId);
     if (state.reasoningEffort) fd.append("reasoning_effort", state.reasoningEffort);
     fd.append("no_confirm", "true");
     fd.append("options", JSON.stringify(state.spec || {}));

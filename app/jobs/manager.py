@@ -61,6 +61,7 @@ class JobSpec:
     route: str = "create"            # create | edit | template | postprocess
     sources: List[str] = field(default_factory=list)  # logical paths in storage
     provider_override: Optional[str] = None
+    llm_model_id: Optional[int] = None   # per-job model from the admin registry
     reasoning_effort: Optional[str] = None  # minimal|low|medium|high (per-job override)
     webhook_url: Optional[str] = None
     webhook_secret: Optional[str] = None
@@ -238,6 +239,7 @@ class JobManager:
                         job_id=job_id,
                         user_prompt=user_prompt,
                         provider_override=spec.provider_override,
+                        llm_model_id=spec.llm_model_id,
                         tools=get_outline_tools(self.storage, spec.sources),
                         outline_only=True,
                         reasoning_effort=spec.reasoning_effort,
@@ -254,6 +256,7 @@ class JobManager:
                         job_id=job_id,
                         user_prompt=user_prompt,
                         provider_override=spec.provider_override,
+                        llm_model_id=spec.llm_model_id,
                         reasoning_effort=spec.reasoning_effort,
                     )
                 self._loops[job_id] = loop

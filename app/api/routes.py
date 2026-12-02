@@ -45,7 +45,7 @@ from app.config import get_settings
 from app.events import EventBus, EventType, bus
 from app.jobs.manager import JobManager, JobSpec, current_month_start, get_job_manager
 from app.llm.factory import get_llm, list_available_providers, list_provider_catalog
-from app.model_config import active_entry
+from app.model_config import active_entry, list_model_entries
 from app.pptmaster.runtime import get_runtime
 from app.preview.manager import get_preview_manager
 from app.storage.factory import get_storage
@@ -103,10 +103,22 @@ async def health() -> dict:
         "ppt_master_error": rt.last_error,
         "storage_backend": s.storage_backend,
         "llm_provider": _active_llm().get("provider") or s.llm_provider,
+        "llm_model": _active_llm().get("model") or "",
         "llm_reasoning_effort": s.llm_reasoning_effort,
         "reasoning_effort_options": list(_REASONING_EFFORTS),
         "available_providers": list_available_providers(),
         "providers": list_provider_catalog(),
+        # Registered LLM models from Models management, so the header selector
+        # offers exactly those models (per-job override).
+        "llm_models": [
+            {
+                "id": e["id"],
+                "provider": e["provider"],
+                "model": e["model"],
+                "is_active": e["is_active"],
+            }
+            for e in list_model_entries("llm")
+        ],
         "allowed_routes": s.allowed_routes,
         "max_concurrent_jobs": s.max_concurrent_jobs,
         "mcp": {"enabled": s.mcp_enabled, "path": s.mcp_path},
@@ -123,6 +135,7 @@ class JobCreateRequest(BaseModel):
     route: str = "create"
     sources: List[str] = Field(default_factory=list, description="Logical paths to files already in storage")
     provider_override: Optional[str] = None
+    llm_model_id: Optional[int] = None
     reasoning_effort: Optional[str] = None
     webhook_url: Optional[str] = None
     webhook_secret: Optional[str] = None
@@ -138,6 +151,7 @@ class OutlineRefineRequest(BaseModel):
     index: Optional[int] = Field(None, description="0-based slide index (required when action='slide')")
     instruction: Optional[str] = Field(None, description="Optional extra guidance for the model")
     provider_override: Optional[str] = None
+    llm_model_id: Optional[int] = None
     reasoning_effort: Optional[str] = None
 
 
@@ -194,6 +208,7 @@ async def create_job(
     prompt: str = Form(...),
     route: str = Form("create"),
     provider_override: Optional[str] = Form(None),
+    llm_model_id: Optional[int] = Form(None),
     reasoning_effort: Optional[str] = Form(None),
     webhook_url: Optional[str] = Form(None),
     webhook_secret: Optional[str] = Form(None),
@@ -230,6 +245,7 @@ async def create_job(
         route=route,
         sources=sources,
         provider_override=provider_override,
+        llm_model_id=llm_model_id,
         reasoning_effort=_validate_reasoning_effort(reasoning_effort),
         webhook_url=webhook_url,
         webhook_secret=webhook_secret,
@@ -252,7 +268,8 @@ async def create_job_json(req: JobCreateRequest,
     mgr = get_job_manager()
     rec = await mgr.create_job(JobSpec(
         prompt=req.prompt, route=req.route, sources=req.sources,
-        provider_override=req.provider_override, webhook_url=req.webhook_url,
+        provider_override=req.provider_override, llm_model_id=req.llm_model_id,
+        webhook_url=req.webhook_url,
         reasoning_effort=_validate_reasoning_effort(req.reasoning_effort),
         webhook_secret=req.webhook_secret, no_confirm=req.no_confirm,
         outline_only=req.outline_only, options=req.options,
@@ -270,7 +287,7 @@ async def refine_outline_endpoint(req: OutlineRefineRequest) -> dict:
     (action='all') - using the LLM. Returns the improved item(s) as JSON."""
     from app.agent.outline import refine_outline, refine_slide
     try:
-        llm = get_llm(req.provider_override)
+        llm = get_llm(req.provider_override, entry_id=req.llm_model_id)
     except Exception as e:  # noqa: BLE001
         raise HTTPException(400, f"LLM unavailable: {e}")
     try:

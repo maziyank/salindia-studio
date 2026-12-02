@@ -181,7 +181,7 @@
     try {
       const d = await refineRequest({
         action: "slide", outline: collectOutline(), index: i,
-        provider_override: state.provider || null,
+        llm_model_id: state.modelId || null,
         reasoning_effort: state.reasoningEffort || null,
       });
       const s = d.slide || {};
@@ -215,7 +215,7 @@
     try {
       const d = await refineRequest({
         action: "all", outline: collectOutline(),
-        provider_override: state.provider || null,
+        llm_model_id: state.modelId || null,
         reasoning_effort: state.reasoningEffort || null,
       });
       renderOutline(d.outline || state.outline);

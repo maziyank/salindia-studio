@@ -55,7 +55,7 @@
   <div class="header-actions">
     <nav class="header-nav" aria-label="Workspace"><button type="button" class="nav-btn" id="studioOpen" hidden>Studio</button><button type="button" class="nav-btn" id="historyOpen" hidden>History</button><button type="button" class="nav-btn" id="usersOpen" hidden>Users</button><button type="button" class="nav-btn" id="modelsOpen" hidden>Models</button><button type="button" class="nav-btn" id="mcpOpen" hidden>MCP</button></nav>
     <div class="provider-menu" id="providerMenu">
-      <button type="button" class="status-pill" id="svc" aria-haspopup="listbox" aria-expanded="false" aria-controls="providerList" title="Choose LLM provider">
+      <button type="button" class="status-pill" id="svc" aria-haspopup="listbox" aria-expanded="false" aria-controls="providerList" title="Choose LLM model">
         <span class="dot" id="svcDot"></span>
         <span id="svcText">Checking service…</span>
         <span class="caret" aria-hidden="true">▾</span>
@@ -814,7 +814,7 @@
     <header class="models-head">
       <div>
         <h2 id="modelsTitle">AI Models Management</h2>
-        <p class="models-sub">Configure LLM and image models. One model is active per category (LLM, Image).</p>
+        <p class="models-sub">Configure LLM and image models. One model is the default per category (LLM, Image).</p>
       </div>
       <div class="models-head-actions">
         <button type="button" class="btn-primary" id="modelsAddOpen">+ Add model</button>
@@ -843,8 +843,8 @@
         <span>Status</span>
         <select id="modelsFilterStatus">
           <option value="">All</option>
-          <option value="active">Active</option>
-          <option value="inactive">Inactive</option>
+          <option value="default">Default</option>
+          <option value="non-default">Non-default</option>
         </select>
       </label>
     </section>
@@ -887,31 +887,31 @@
   <datalist id="modelsProviderOptions"></datalist>
 </dialog>
 
-<ul class="provider-list" id="providerList" role="listbox" aria-label="LLM provider" hidden></ul>
+<ul class="provider-list" id="providerList" role="listbox" aria-label="LLM model" hidden></ul>
 
 <div class="toast" id="toast" popover="manual"></div>
 
 
 <!-- Scripts: classic scripts sharing one global scope; load order matters. -->
-<script src="/static/js/core.js?v=2"></script>
-<script src="/static/js/service.js?v=2"></script>
+<script src="/static/js/core.js?v=3"></script>
+<script src="/static/js/service.js?v=3"></script>
 <script src="/static/js/files.js?v=2"></script>
 <script src="/static/js/progress.js?v=2"></script>
 <script src="/static/js/wizard.js?v=2"></script>
-<script src="/static/js/outline.js?v=2"></script>
+<script src="/static/js/outline.js?v=3"></script>
 <script src="/static/js/lifecycle.js?v=2"></script>
 <script src="/static/js/session.js?v=2"></script>
 <script src="/static/js/data.js?v=2"></script>
 <script src="/static/js/design.js?v=2"></script>
 <script src="/static/js/spec.js?v=2"></script>
-<script src="/static/js/build.js?v=2"></script>
+<script src="/static/js/build.js?v=3"></script>
 <script src="/static/js/handlers.js?v=2"></script>
 <script src="/static/js/auth.js?v=2"></script>
 <script src="/static/js/users.js?v=2"></script>
 <script src="/static/js/models.js?v=2"></script>
 <script src="/static/js/router.js?v=2"></script>
 <script src="/static/js/history.js?v=2"></script>
-<script src="/static/js/job.js?v=2"></script>
+<script src="/static/js/job.js?v=3"></script>
 <script src="/static/js/boot.js?v=2"></script>
 </body>
 </html>

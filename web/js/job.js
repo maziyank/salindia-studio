@@ -60,7 +60,12 @@
     detailRow(grid, "Status", badge);
     detailRow(grid, "Job ID", job.job_id, true);
     detailRow(grid, "Route", spec.route || "create");
-    detailRow(grid, "Provider", spec.provider_override || "default");
+    const modelEntry = (state.llmModels || []).find(
+      (m) => String(m.id) === String(spec.llm_model_id)
+    );
+    detailRow(grid, "Model", modelEntry
+      ? modelEntry.model + " · " + modelEntry.provider
+      : (spec.provider_override || "default"));
     detailRow(grid, "Reasoning effort", spec.reasoning_effort || "default");
     detailRow(grid, "Created", fmtTime(job.created_at));
     detailRow(grid, "Started", fmtTime(job.started_at));
