@@ -84,9 +84,12 @@ points", "Thank you") are not acceptable.
     that actually appear on the slide, not speaker notes. Use the source's
     concrete facts; no filler.
   - data: the concrete evidence behind the slide - key figures, dates, names,
-    quotations, units and years, one per line. Cite the source or fact id when
-    the material provides one. Never invent a figure; if the evidence is
-    missing, state what must be gathered instead.
+    quotations, units and years, one per line, taken as stated in the source.
+    Cite the source or fact id when the material provides one. Report only what
+    the material explicitly says: do NOT conclude, interpret, infer, or assume
+    anything from it. If the evidence is missing, unclear, or not stated in the
+    sources, leave this field EMPTY - do not guess, do not invent a figure, and
+    do not write a note about what should be gathered.
   - visualization: the visual form that carries the message - e.g. "horizontal
     bar chart, 5 categories, one highlighted", "timeline with 4 milestones",
     "2x2 matrix", "annotated diagram", "comparison table", "big-number
@@ -298,7 +301,7 @@ def get_outline_tools(storage: StorageBackend, sources: List[str]) -> ToolRegist
                          "bullets": {"type": "array", "items": {"type": "string"},
                                      "description": "3-6 on-slide content lines (<= 14 words each); the words that actually appear on the slide"},
                          "data": {"type": "string",
-                                  "description": "Concrete evidence behind the slide - figures, dates, names, quotations, units, years - one per line; cite the source or fact id, never invent a figure"},
+                                  "description": "Concrete evidence behind the slide - figures, dates, names, quotations, units, years - one per line, exactly as stated in the sources, with the source or fact id. Report only what the material explicitly says; never conclude, interpret, infer, assume, or invent. Leave empty when the sources do not state it (no notes about what to gather)"},
                          "visualization": {"type": "string",
                                            "description": "Visual form that carries the message (chart, timeline, matrix, diagram, table, big-number callout, or 'none (text-led)'), naming axes/categories/annotations"},
                          "images": {"type": "string",
@@ -348,8 +351,11 @@ _REFINE_RULES = """Refinement rules:
     * bullets - 3-6 on-slide content lines (<= 14 words each), the words that
       actually appear on the slide.
     * data - concrete evidence (figures, dates, names, quotations, units, years),
-      one per line. Never invent specific numbers, dates, or citations you cannot
-      support; if the evidence is missing, say what should be gathered instead.
+      one per line, exactly as stated in the sources. Report only what the
+      material explicitly says: never conclude, interpret, infer, or assume
+      anything from it, and never invent specific numbers, dates, or citations.
+      If the evidence is missing, unclear, or not stated, leave this field EMPTY
+      - do not guess and do not write a note about what should be gathered.
     * visualization - the visual form that carries the message (chart, timeline,
       matrix, diagram, table, big-number callout, or "none (text-led)"), naming
       axes/categories/annotations.
