@@ -264,7 +264,7 @@
     if (spec.framework && spec.framework !== "auto") {
       reqs.push("- Story framework: " + fw.label + " (" + fw.flow + "). Shape the outline and the slide order around these sections. " + fw.desc);
     } else {
-      reqs.push("- Story framework: let the planner choose the most fitting framework (SCQA, Pyramid Principle, Problem–Agitate–Solve, What–So What–Now What, Past–Present–Future, or Hook–Context–Core Message–CTA) and follow it.");
+      reqs.push("- Story framework: let the planner choose the most fitting framework (SCQA, Pyramid Principle, Problem–Agitate–Solve, What–So What–Now What, Past–Present–Future, Hook–Context–Core Message–CTA, Technical Paper/IMRaD, or Policy Analysis/Options Appraisal) and follow it.");
     }
     if (spec.template) {
       if (style) {

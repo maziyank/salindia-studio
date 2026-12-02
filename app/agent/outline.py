@@ -52,6 +52,35 @@ Hard rules:
       challenges, then the vision, targets, and roadmap.
     * HCCC (Hook - Context - Core Message - Call to Action) - grab attention,
       give brief context, land the core idea, then close with a concrete ask.
+    * Technical Paper (IMRaD) - abstract, introduction, methods, results,
+      discussion, conclusion: open with a self-contained abstract slide (claim,
+      approach, headline result, implication); motivate the problem and prior
+      work; document the method, data and experimental setup precisely enough
+      to be reproduced; present results with numbered figures/tables, units,
+      sample sizes and baselines; discuss interpretation, limitations and
+      threats to validity; close with conclusions, future work and references.
+      Slides in this framework stay dense and document-like - each one reads
+      like a paper section compressed onto a page, with 5-7 bullets, explicit
+      evidence in `data` (numbers, sample sizes, baselines, citations) and
+      figure/table call-outs in `visualization` - not a marketing summary.
+    * Policy Analysis (Options Appraisal) - problem, context, stakeholders,
+      options, appraisal, recommendation, delivery, M&E: open with an executive
+      summary that states the decision requested and the recommended option;
+      define the problem precisely (who is affected, scale, baseline, legal
+      mandate); present the evidence base and the policy/institutional context;
+      map stakeholders with their interests, influence and likely position;
+      specify the status quo plus 2-4 mutually exclusive options; state the
+      evaluation criteria and their weights (effectiveness, cost, feasibility,
+      equity, legality, political and delivery risk); score every option against
+      every criterion in an appraisal matrix and name the trade-offs; make a
+      single recommendation with its rationale and rejected alternatives; lay
+      out implementation (instruments, phasing, owners, budget, timeline);
+      cover risks, assumptions and mitigation; close with monitoring and
+      evaluation - KPIs, data sources, review gates - and references.
+      Slides in this framework stay dense and document-like: 5-7 bullets per
+      content slide, explicit figures with units, years and sources in `data`,
+      and tables/matrices/diagrams named in `visualization`. Never reduce a
+      policy argument to slogans.
   If the user left the framework to the planner, choose the one that best fits
   the topic and audience, follow it, and state your choice in the first
   slide's `context`.
@@ -364,6 +393,13 @@ _REFINE_RULES = """Refinement rules:
     * motion - an optional transition/build that reinforces the logic, or "none".
     * context - 1-3 sentences of background/rationale and how the slide connects
       to its neighbours.
+- When the deck follows the Technical Paper (IMRaD) framework, preserve its
+  paper-like density: 5-7 bullets per content slide, numbered figures/tables,
+  sample sizes, baselines and citations in `data`, and explicit limitations.
+- When the deck follows the Policy Analysis (Options Appraisal) framework,
+  keep the appraisal honest: every option is scored against every weighted
+  criterion, trade-offs and rejected alternatives are stated, and each figure
+  in `data` carries its unit, year and source.
 - Make the deck read as an argument: sharpen the audience_move and relationships
   so each slide earns its place and hands off to the next.
 - Preserve the deck's language and slide count; do not add, drop, or reorder

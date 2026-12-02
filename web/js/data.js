@@ -56,6 +56,18 @@
       desc: "Versatile general-purpose arc: grab attention, give brief context, land the core idea, then close with a concrete call to action.",
       best: "Seminars, idea pitches, general presentations",
     },
+    paper: {
+      label: "Technical Paper (IMRaD)",
+      flow: "Abstract → Introduction → Methods → Results → Discussion → Conclusion",
+      desc: "Academic-paper arc: open with a self-contained abstract, motivate the problem, document the method and setup, present results with figures and tables, then discuss limitations, conclusions and references. Slides stay dense and document-like instead of being reduced to headlines.",
+      best: "Technical deep-dives, research readouts, engineering design reviews",
+    },
+    policy: {
+      label: "Policy Analysis (Options Appraisal)",
+      flow: "Problem → Context → Stakeholders → Options → Appraisal → Recommendation → Delivery → M&E",
+      desc: "Public-policy arc: define the problem and its scope, lay out the evidence and stakeholders, specify the options and evaluation criteria, score them in an appraisal matrix, then recommend one with an implementation plan, risks and monitoring. Slides stay document-dense, with a decision requested up front and full evidence on the page.",
+      best: "Policy briefs, regulatory reviews, government and NGO decision papers",
+    },
   };
 
   function selectedFramework() {
