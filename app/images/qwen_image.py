@@ -26,9 +26,11 @@ class QwenImageProvider(ImageProvider):
         *,
         model_override: Optional[str] = None,
         endpoint_override: Optional[str] = None,
+        api_version_override: Optional[str] = None,
         api_key_override: Optional[str] = None,
     ) -> None:
         s = get_settings()
+        del api_version_override  # Azure-only; accepted for a uniform signature
         self.api_key = api_key_override or s.qwen_api_key
         self.base_url = (
             endpoint_override or s.qwen_base_url

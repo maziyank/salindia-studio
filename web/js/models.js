@@ -89,7 +89,8 @@
         vKey.textContent = "API version";
         const vDd = document.createElement("dd");
         vDd.className = "mono";
-        vDd.textContent = azureVersion || "—";
+        // The v1 endpoint ignores it; shown for old-API-path requests only.
+        vDd.textContent = azureVersion || "not used (v1 endpoint)";
         versionRow.append(vKey, vDd);
         facts.appendChild(versionRow);
       }
@@ -273,14 +274,14 @@
     const env = envModel(kind, provider);
     const hints = [];
     if (provider === "azure") {
-      hints.push("Azure: paste the deployment name as the model, the resource "
-        + "endpoint, and its API version");
+      hints.push("Azure: paste the deployment name as the model and the "
+        + "resource endpoint (e.g. https://<resource>.openai.azure.com/)");
     }
     if (env) hints.push("Env model: " + env);
     const envId = envProviderId(kind);
     if (envId === provider) hints.push("Current default provider");
-    if (provider === "azure" && !form.api_version.value.trim()) {
-      hints.push("API version blank: the env value will be used");
+    if (provider === "azure") {
+      hints.push("API version is optional: Azure's v1 endpoint does not accept it");
     }
     $("modelEditorHint").textContent = hints.join(" · ");
   }
@@ -308,10 +309,8 @@
       $("modelEditorHint").textContent = "API key is required.";
       return;
     }
-    if (payload.provider === "azure"
-        && (!payload.endpoint || !payload.api_version)) {
-      $("modelEditorHint").textContent =
-        "Azure needs an endpoint and an API version.";
+    if (payload.provider === "azure" && !payload.endpoint) {
+      $("modelEditorHint").textContent = "Azure needs a resource endpoint.";
       return;
     }
     const btn = $("modelEditorSave");

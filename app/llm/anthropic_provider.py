@@ -21,9 +21,11 @@ class AnthropicProvider(LLMProvider):
         *,
         model_override: Optional[str] = None,
         endpoint_override: Optional[str] = None,
+        api_version_override: Optional[str] = None,
         api_key_override: Optional[str] = None,
     ) -> None:
         s = get_settings()
+        del api_version_override  # Azure-only; accepted for a uniform signature
         self.api_key = api_key_override or s.anthropic_api_key
         # Anthropic has no endpoint setting; an override is accepted for a
         # uniform factory signature but not used.

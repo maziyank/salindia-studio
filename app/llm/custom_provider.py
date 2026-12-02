@@ -74,9 +74,12 @@ class CustomOpenAICompatibleProvider(OpenAIProvider):
         *,
         model_override: Optional[str] = None,
         endpoint_override: Optional[str] = None,
+        api_version_override: Optional[str] = None,
         api_key_override: Optional[str] = None,
     ) -> None:
         s = get_settings()
+        # Accepted for a uniform factory signature; only Azure uses it.
+        del api_version_override
         self.api_key = api_key_override or s.custom_api_key
         self.base_url = endpoint_override or s.custom_base_url or None
         self.model = model_override or get_model_setting("llm_model_custom", s.llm_model_custom)

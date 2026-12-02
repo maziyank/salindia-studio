@@ -27,9 +27,11 @@ class OpenAIProvider(LLMProvider):
         kimi: bool = False,
         model_override: Optional[str] = None,
         endpoint_override: Optional[str] = None,
+        api_version_override: Optional[str] = None,
         api_key_override: Optional[str] = None,
     ) -> None:
         s = get_settings()
+        del api_version_override  # Azure-only; accepted for a uniform signature
         if kimi:
             self.api_key = api_key_override or s.kimi_api_key
             self.base_url = endpoint_override or s.kimi_base_url or "https://api.moonshot.cn/v1"

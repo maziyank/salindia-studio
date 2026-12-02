@@ -15,7 +15,7 @@ from typing import Any, Dict, List, Optional
 
 import httpx
 
-from openai import AsyncAzureOpenAI
+from openai import AsyncOpenAI
 
 from app.config import get_settings
 from app.llm.base import LLMContent, LLMMessage, LLMResponse
@@ -38,8 +38,14 @@ class AzureOpenAIProvider(OpenAIProvider):
         # Fall back to the custom OpenAI-compatible credentials when the
         # service is only configured that way.
         self.api_key = api_key_override or s.azure_api_key or s.custom_api_key
-        self.azure_endpoint = endpoint_override or s.azure_endpoint or s.custom_base_url
-        # The model entry may carry its own API version; otherwise use env.
+        # Resource endpoint (without any `/openai/...` suffix); the v1 client
+        # appends the path itself so stored endpoints never duplicate it.
+        self.azure_endpoint = self._resource_endpoint(
+            endpoint_override or s.azure_endpoint or s.custom_base_url
+        )
+        # Stored per model, otherwise the env default. Optional for the v1
+        # endpoint: Azure rejects any `api-version` there, so it is only used
+        # by the legacy Responses API path.
         self.api_version = api_version_override or s.azure_api_version
         self.responses_api_version = s.azure_responses_api_version
         # In Azure OpenAI the model name is the deployment name.
@@ -49,22 +55,37 @@ class AzureOpenAIProvider(OpenAIProvider):
         self.reasoning_effort = s.llm_reasoning_effort
         # gpt-5.x / o-series Azure deployments require `max_completion_tokens`.
         self.use_max_completion_tokens = False
-        self._client: Optional[AsyncAzureOpenAI] = None
+        self._client: Optional[AsyncOpenAI] = None
 
-    def _ensure_client(self) -> AsyncAzureOpenAI:
+    @staticmethod
+    def _resource_endpoint(endpoint: Optional[str]) -> str:
+        """Strip any `/openai/v1` or `/openai` suffix from a stored endpoint
+        (e.g. `https://x.openai.azure.com/openai/v1/`) so paths are appended
+        exactly once."""
+        base = (endpoint or "").strip().rstrip("/")
+        for suffix in ("/openai/v1", "/openai"):
+            if base.lower().endswith(suffix):
+                return base[: -len(suffix)].rstrip("/")
+        return base
+
+    def _ensure_client(self) -> AsyncOpenAI:
+        """Azure's v1 endpoint is OpenAI-compatible and takes the deployment
+        name as `model` (base URL `<resource>/openai/v1/`). This avoids the
+        SDK's legacy path, which re-appended the endpoint's own `/openai/` and
+        produced a duplicated `/openai/v1/openai/deployments/...` 404.
+
+        No `api-version` query is sent: Azure's v1 endpoint rejects it with
+        `API version not supported`. The key goes in the `api-key` header."""
         if self._client is None:
-            self._client = AsyncAzureOpenAI(
-                azure_endpoint=self.azure_endpoint,
+            self._client = AsyncOpenAI(
+                base_url=f"{self.azure_endpoint}/openai/v1/",
                 api_key=self.api_key,
-                api_version=self.api_version,
-                azure_deployment=self.model,
+                default_headers={"api-key": self.api_key},
             )
         return self._client
 
     def available(self) -> bool:
-        return bool(
-            self.api_key and self.azure_endpoint and self.api_version and self.model
-        )
+        return bool(self.api_key and self.azure_endpoint and self.model)
 
     async def chat(
         self,
@@ -181,7 +202,7 @@ class AzureOpenAIProvider(OpenAIProvider):
         effort = reasoning_effort if reasoning_effort is not None else self.reasoning_effort
         if effort:
             payload["reasoning"] = {"effort": effort}
-        url = f"{self.azure_endpoint.rstrip('/')}/openai/responses"
+        url = f"{self.azure_endpoint}/openai/responses"
         headers = {"api-key": self.api_key, "content-type": "application/json"}
         params = {"api-version": self.responses_api_version}
         async with httpx.AsyncClient(timeout=httpx.Timeout(600.0, connect=10.0)) as client:
