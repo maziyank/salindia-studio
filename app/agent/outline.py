@@ -152,8 +152,7 @@ call `submit_outline` EXACTLY ONCE with `title`, `narrative`, `parts` and
 `slides` (each slide carrying all the fields above). After `submit_outline`
 returns, reply with a single short line and stop - do not call any other tool.
 
-""" + ANTISLOP_RULES + """
-"""
+""" + ANTISLOP_RULES
 
 
 def _extract_text(name: str, data: bytes) -> Dict[str, Any]:
