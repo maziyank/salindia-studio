@@ -260,6 +260,7 @@
     else if (spec.canvas_format === "auto") reqs.push("- Slide size: choose the most appropriate canvas for the content");
     else reqs.push("- Slide size: " + spec.canvas_label + " (canvas format `" + spec.canvas_format + "`)");
     if (spec.page_count) reqs.push("- Number of slides: " + spec.page_count);
+    reqs.push("- Deck structure: every deck opens with a dedicated cover page (deck title, subtitle, presenter/organisation, date) before any content slide; the requested slide count includes the cover.");
     const fw = FRAMEWORKS[spec.framework] || FRAMEWORKS.auto;
     if (spec.framework && spec.framework !== "auto") {
       reqs.push("- Story framework: " + fw.label + " (" + fw.flow + "). Shape the outline and the slide order around these sections. " + fw.desc);

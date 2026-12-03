@@ -70,7 +70,25 @@
 </header>
 
 <!-- ============ Login page ============ -->
-<div class="wrap auth-wrap" id="loginView" hidden>
+<main class="wrap auth-wrap" id="loginView" hidden>
+  <section class="auth-intro" aria-labelledby="authIntroTitle">
+    <p class="auth-kicker">Salindia Studio · AI presentation studio</p>
+    <h1 class="auth-heading" id="authIntroTitle">What is <em>Salindia</em>?</h1>
+    <p class="auth-copy">
+      Salindia is an AI presentation studio. Describe your topic in plain language,
+      review the outline the agent proposes, and download a finished, editable <strong>.pptx</strong>
+      — styled to match the design you pick.
+    </p>
+    <ol class="auth-steps" aria-label="How Salindia works">
+      <li><span class="as-num">1</span><span><strong>Describe</strong> — give the context, audience, and goal of your deck.</span></li>
+      <li><span class="as-num">2</span><span><strong>Design</strong> — choose a style and template.</span></li>
+      <li><span class="as-num">3</span><span><strong>Blueprint</strong> — review and edit the generated outline.</span></li>
+      <li><span class="as-num">4</span><span><strong>Build</strong> — the agent writes the deck, streaming each step.</span></li>
+      <li><span class="as-num">5</span><span><strong>Review</strong> — refine the output and export your <strong>.pptx</strong>.</span></li>
+    </ol>
+    <p class="auth-note">Every deck is saved to your studio history, so you can reopen and refine it later.</p>
+  </section>
+
   <section class="panel auth-panel" aria-label="Sign in">
     <div class="panel-title">
       <span class="num">✦</span>
@@ -86,11 +104,11 @@
         <label class="lbl" for="loginPass">Password</label>
         <input type="password" id="loginPass" autocomplete="current-password" />
       </div>
-      <div class="auth-error" id="loginError" hidden></div>
+      <div class="auth-error" id="loginError" role="alert" hidden></div>
       <button type="submit" class="btn-generate" id="loginBtn"><span>Sign in →</span></button>
     </form>
   </section>
-</div>
+</main>
 
 <div class="wrap wizard" id="wizardView" hidden>
 

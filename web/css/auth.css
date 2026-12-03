@@ -1,11 +1,79 @@
 /* auth.css — Login page, user chip */
 /* ---------- Auth ---------- */
 .auth-wrap {
-  max-width: 480px; margin: 8vh auto 0;
-  grid-template-columns: minmax(0, 1fr);
+  max-width: 980px; margin: 0 auto;
+  padding-top: clamp(32px, 7vh, 76px);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  gap: 40px;
+  align-items: start;
 }
+.auth-wrap[hidden] { display: none; }
+
+/* Intro — what Salindia is */
+.auth-intro {
+  display: flex; flex-direction: column; gap: 16px;
+  padding-top: 6px;
+  animation: rise .6s cubic-bezier(.2,.7,.2,1) both;
+}
+.auth-kicker {
+  font-family: "JetBrains Mono", monospace;
+  font-size: .66rem; font-weight: 500;
+  letter-spacing: .16em; text-transform: uppercase;
+  color: var(--clay-deep);
+}
+.auth-heading {
+  font-family: "Fraunces", serif;
+  font-weight: 500;
+  font-size: clamp(1.9rem, 3.8vw, 2.9rem);
+  line-height: 1.04;
+  letter-spacing: -.025em;
+  max-width: 14ch;
+}
+.auth-heading em { font-style: italic; color: var(--clay); }
+.auth-copy { color: #4a4235; font-size: .98rem; max-width: 50ch; }
+.auth-copy strong { font-weight: 700; }
+.auth-steps {
+  list-style: none;
+  display: flex; flex-direction: column; gap: 9px;
+  border-top: 1.5px dashed #cdbfa3;
+  padding-top: 16px;
+}
+.auth-steps li {
+  display: grid; grid-template-columns: auto minmax(0, 1fr);
+  gap: 11px; align-items: baseline;
+  font-size: .88rem; color: #4a4235;
+}
+.auth-steps strong { color: var(--ink); font-weight: 700; }
+.auth-steps .as-num {
+  flex: none;
+  font-family: "JetBrains Mono", monospace;
+  font-size: .66rem; font-weight: 500;
+  color: var(--paper); background: var(--ink);
+  min-width: 20px; height: 20px; padding: 0 5px;
+  display: inline-grid; place-items: center;
+  border-radius: 3px;
+  align-self: center;
+}
+.auth-note {
+  font-size: .78rem; color: var(--muted);
+  border-left: 3px solid var(--clay);
+  padding-left: 11px;
+}
+
 .auth-panel { padding: 30px 30px 26px; }
 .auth-lede { color: #4a4235; font-size: .92rem; margin-bottom: 18px; }
+
+@media (max-width: 820px) {
+  .auth-wrap {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding-top: 28px;
+  }
+  .auth-heading { max-width: none; }
+}
+@media (max-width: 520px) {
+  .auth-panel { padding: 24px 20px 22px; }
+}
 .auth-form { display: flex; flex-direction: column; gap: 14px; }
 .auth-form .field { margin: 0; }
 .auth-error {

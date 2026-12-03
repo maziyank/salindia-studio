@@ -38,8 +38,8 @@ Hard rules:
   to see the available files, then `read_source` on the relevant ones.
 - Base the structure on the user's request and the "Design spec requirements"
   embedded in it (slide count, tone, language, template, story framework,
-  audience, core message). Honour the requested number of slides (default ~10)
-  and the requested output language for every string.
+  audience, core message). Honour the requested number of slides (default ~10;
+  the cover counts as one) and the requested output language for every string.
 - If a story framework is specified, make the slide order follow its sections:
     * SCQA - Situation, Complication, Question, Answer: establish the shared
       context, expose the tension or gap, pose the key question, then answer it.
@@ -89,14 +89,20 @@ Hard rules:
   audience from one belief to the next; if a slide does not change what the
   audience thinks, knows, or does, cut it or merge it. Group slides into 2-4
   named parts that mirror the framework sections.
+- Every deck MUST open with a dedicated cover page. Slide 1 is always the cover
+  (`type: "cover"`): the deck title as its title, plus a one-line subtitle,
+  presenter/organisation and date as needed. Never start on a content slide and
+  never fold the cover into the second slide.
 
 For EACH slide, think like a presentation designer and fill EVERY field below.
 A reader must be able to hand this outline to a designer and get the intended
 deck without asking follow-up questions. Vague slides ("Overview", "Key
 points", "Thank you") are not acceptable.
 
+  - type: "cover" for slide 1 only; "content" for every other slide.
   - title: an assertion-style claim (a full sentence that states the point),
-    never a label. It should be the takeaway a viewer reads first.
+    never a label. It should be the takeaway a viewer reads first. On the cover
+    it is the deck title.
   - audience_move: "From <what they currently believe or feel> -> to <what they
     should believe or feel after this slide>". One sentence. This is the job
     of the slide.
@@ -112,7 +118,8 @@ points", "Thank you") are not acceptable.
     Specific and defensible, not a restatement of the title.
   - bullets: 3-6 on-slide content lines (<= 14 words each). These are the words
     that actually appear on the slide, not speaker notes. Use the source's
-    concrete facts; no filler.
+    concrete facts; no filler. On the cover, use 0-3 short lines for the
+    subtitle, presenter and date instead of body content.
   - data: the concrete evidence behind the slide - key figures, dates, names,
     quotations, units and years, one per line, taken as stated in the source.
     Cite the source or fact id when the material provides one. Report only what
@@ -140,10 +147,10 @@ Also give the deck:
   - parts: 2-4 short part names that group the slides (e.g. "Part 1: The old
     world").
 
-Cover the full arc: an opening, the body, and a closing slide. When ready, call
-`submit_outline` EXACTLY ONCE with `title`, `narrative`, `parts` and `slides`
-(each slide carrying all the fields above). After `submit_outline` returns,
-reply with a single short line and stop - do not call any other tool.
+Cover the full arc: a cover page, the body, and a closing slide. When ready,
+call `submit_outline` EXACTLY ONCE with `title`, `narrative`, `parts` and
+`slides` (each slide carrying all the fields above). After `submit_outline`
+returns, reply with a single short line and stop - do not call any other tool.
 
 """ + ANTISLOP_RULES + """
 """
@@ -189,11 +196,13 @@ def _normalize_slide(item: Dict[str, Any]) -> Dict[str, Any]:
 
     `bullets` are the words that appear on the slide; `data` is the evidence;
     `audience_move`, `relationships`, `layout`, `core_message`, `visualization`,
-    `images`, `motion` and `context` describe the design intent behind it."""
+    `images`, `motion` and `context` describe the design intent behind it.
+    `type` is "cover" for the deck's first slide and "content" otherwise."""
     bullets = item.get("bullets") or []
     if isinstance(bullets, str):
         bullets = bullets.split("\n")
     return {
+        "type": str(item.get("type", "")).strip().lower(),
         "title": str(item.get("title", "")).strip(),
         "audience_move": _as_str(item.get("audience_move")),
         "relationships": _as_str(item.get("relationships")),
@@ -208,6 +217,54 @@ def _normalize_slide(item: Dict[str, Any]) -> Dict[str, Any]:
     }
 
 
+def _cover_slide(deck_title: str, narrative: str) -> Dict[str, Any]:
+    """Build a cover page from the deck title when the model omitted one."""
+    title = (deck_title or "").strip() or "Untitled deck"
+    subtitle = (narrative or "").strip().split(". ")[0].strip()
+    return {
+        "type": "cover",
+        "title": title,
+        "audience_move": "",
+        "relationships": "",
+        "layout": ("Full-bleed cover: the deck title as the hero, a one-line "
+                   "subtitle beneath it, presenter and date at the foot."),
+        "core_message": subtitle or title,
+        "bullets": [],
+        "data": "",
+        "visualization": "none (text-led)",
+        "images": "",
+        "motion": "none",
+        "context": "Deck cover page that states the title and frames the deck.",
+    }
+
+
+def _ensure_cover(slides: List[Dict[str, Any]], deck_title: str,
+                  narrative: str) -> List[Dict[str, Any]]:
+    """Guarantee the deck opens with exactly one cover page.
+
+    Slide 1 is always the cover. A cover tagged elsewhere is moved to the
+    front; if the model produced no cover at all, one is synthesized from the
+    deck title so no deck can ship without a cover page."""
+    if not slides:
+        return [_cover_slide(deck_title, narrative)]
+    if not any(s.get("type") for s in slides):
+        # Legacy/partial outline without types: the contract makes slide 1 the cover.
+        slides[0]["type"] = "cover"
+    cover_idx = next(
+        (i for i, s in enumerate(slides) if s.get("type") == "cover"), None
+    )
+    if cover_idx is None:
+        slides.insert(0, _cover_slide(deck_title, narrative))
+    elif cover_idx != 0:
+        slides.insert(0, slides.pop(cover_idx))
+    for i, s in enumerate(slides):
+        if i == 0:
+            s["type"] = "cover"
+        elif s.get("type") == "cover" or not s.get("type"):
+            s["type"] = "content"
+    return slides
+
+
 def _normalize_outline(obj: Dict[str, Any]) -> Dict[str, Any]:
     obj = obj if isinstance(obj, dict) else {}
     raw = obj.get("slides")
@@ -215,11 +272,18 @@ def _normalize_outline(obj: Dict[str, Any]) -> Dict[str, Any]:
     parts = obj.get("parts") or []
     if isinstance(parts, str):
         parts = [parts]
+    deck_title = str(obj.get("title", "")).strip()
+    narrative = _as_str(obj.get("narrative"))
+    slides = _ensure_cover(
+        [_normalize_slide(s) for s in raw if isinstance(s, dict)],
+        deck_title,
+        narrative,
+    )
     return {
-        "title": str(obj.get("title", "")).strip(),
-        "narrative": _as_str(obj.get("narrative")),
+        "title": deck_title,
+        "narrative": narrative,
         "parts": [str(p).strip() for p in parts if str(p).strip()],
-        "slides": [_normalize_slide(s) for s in raw if isinstance(s, dict)],
+        "slides": slides,
     }
 
 
@@ -320,6 +384,8 @@ def get_outline_tools(storage: StorageBackend, sources: List[str]) -> ToolRegist
                  "items": {
                      "type": "object",
                      "properties": {
++                        "type": {"type": "string", "enum": ["cover", "content"],
++                                 "description": "'cover' for slide 1 only; 'content' for every other slide"},
                          "title": {"type": "string",
                                    "description": "Assertion-style claim (a full sentence stating the point), never a label"},
                          "audience_move": {"type": "string",
@@ -343,7 +409,7 @@ def get_outline_tools(storage: StorageBackend, sources: List[str]) -> ToolRegist
                          "context": {"type": "string",
                                      "description": "1-3 sentences of background/rationale: why this slide exists, what it assumes, how it connects to its neighbours"},
                      },
-                     "required": ["title", "core_message", "bullets"],
+                     "required": ["type", "title", "core_message", "bullets"],
                  },
              },
          },
@@ -366,22 +432,29 @@ def get_outline_tools(storage: StorageBackend, sources: List[str]) -> ToolRegist
 # ---------------------------------------------------------------------------
 
 _SLIDE_JSON_HINT = (
-    '{"title": ..., "audience_move": ..., "relationships": ..., "layout": ..., '
+    '{"type": "cover|content", "title": ..., "audience_move": ..., '
+    '"relationships": ..., "layout": ..., '
     '"core_message": ..., "bullets": [...], "data": ..., "visualization": ..., '
     '"images": ..., "motion": ..., "context": ...}'
 )
 
 _REFINE_RULES = """Refinement rules:
+- Slide 1 is ALWAYS the deck's cover page (type "cover"): the deck title, a
+  one-line subtitle, and presenter/organisation/date as needed. Never turn the
+  cover into a content slide and never move it off the first position.
 - Keep every slide fully specified. Each slide must carry ALL of these fields, and
   none may be left as a vague placeholder:
+    * type - "cover" for slide 1 only, "content" for every other slide.
     * title - an assertion (a full sentence stating the point), never a label.
+      On the cover it is the deck title.
     * audience_move - "From <current belief/feeling> -> to <intended belief/feeling>".
     * relationships - the logical relation between the slide's parts, naming the
       relation and the units (link / order / contrast / membership / parent / ...).
     * layout - the composition in plain language, including where the eye lands first.
     * core_message - the one sentence a viewer must remember from this slide.
     * bullets - 3-6 on-slide content lines (<= 14 words each), the words that
-      actually appear on the slide.
+      actually appear on the slide. On the cover, 0-3 short lines for the
+      subtitle, presenter and date instead of body content.
     * data - concrete evidence (figures, dates, names, quotations, units, years),
       one per line, exactly as stated in the sources. Report only what the
       material explicitly says: never conclude, interpret, infer, or assume
@@ -451,7 +524,11 @@ async def refine_slide(llm: LLMProvider, outline: Dict[str, Any], index: int,
     resp = await llm.chat([LLMMessage(role="user", content=user)],
                           system=REFINE_SLIDE_SYSTEM_PROMPT,
                           reasoning_effort=reasoning_effort)
-    return _normalize_slide(_parse_json_object(resp.text))
+    slide = _normalize_slide(_parse_json_object(resp.text))
+    if index == 0:
+        # The first slide is always the cover; never let refinement demote it.
+        slide["type"] = "cover"
+    return slide
 
 
 async def refine_outline(llm: LLMProvider, outline: Dict[str, Any],

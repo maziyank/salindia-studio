@@ -15,6 +15,7 @@
   function normalizeSlide(s) {
     s = s || {};
     return {
+      type: s.type || "",
       title: s.title || "",
       audience_move: s.audience_move || "",
       relationships: s.relationships || "",
@@ -28,6 +29,16 @@
       context: s.context || "",
     };
   }
+  // Every deck opens with a cover page: slide 1 is always the cover and no
+  // other slide may be tagged as one.
+  function ensureCover(outline) {
+    const slides = outline.slides;
+    if (!slides.length) { slides.push(normalizeSlide({ type: "cover" })); return; }
+    slides[0].type = "cover";
+    for (let i = 1; i < slides.length; i++) {
+      if (slides[i].type === "cover") slides[i].type = "content";
+    }
+  }
   function renderOutline(outline) {
     state.outline = {
       title: (outline && outline.title) || "",
@@ -35,6 +46,7 @@
       parts: Array.isArray(outline && outline.parts) ? outline.parts.slice() : [],
       slides: ((outline && outline.slides) || []).map(normalizeSlide),
     };
+    ensureCover(state.outline);
     $("outlineTitle").value = state.outline.title;
     renderOutlineSlides();
     $("outlineWrap").hidden = false;
@@ -63,6 +75,7 @@
     wrap.innerHTML = "";
     const slides = (state.outline && state.outline.slides) || [];
     slides.forEach((s, i) => {
+      const isCover = i === 0;
       const card = document.createElement("div");
       card.className = "oslide";
 
@@ -72,25 +85,34 @@
       num.className = "oslide-num"; num.textContent = i + 1;
       const title = document.createElement("input");
       title.type = "text"; title.className = "oslide-title";
-      title.value = s.title; title.placeholder = "Slide title";
+      title.value = s.title;
+      title.placeholder = isCover ? "Deck title (cover page)" : "Slide title";
       title.addEventListener("input", () => { s.title = title.value; });
       const tools = document.createElement("div");
       tools.className = "oslide-tools";
       const refine = document.createElement("button");
       refine.type = "button"; refine.className = "refine"; refine.textContent = "✨";
-      refine.title = "Refine this slide with AI";
+      refine.title = isCover ? "Refine the cover page with AI" : "Refine this slide with AI";
       refine.onclick = () => refineSlide(i);
       const up = document.createElement("button");
-      up.type = "button"; up.textContent = "↑"; up.title = "Move up"; up.disabled = i === 0;
+      up.type = "button"; up.textContent = "↑"; up.title = "Move up"; up.disabled = i <= 1;
       up.onclick = () => moveSlide(i, -1);
       const down = document.createElement("button");
-      down.type = "button"; down.textContent = "↓"; down.title = "Move down"; down.disabled = i === slides.length - 1;
+      down.type = "button"; down.textContent = "↓"; down.title = "Move down"; down.disabled = isCover || i === slides.length - 1;
       down.onclick = () => moveSlide(i, 1);
       const del = document.createElement("button");
-      del.type = "button"; del.textContent = "✕"; del.title = "Remove slide";
+      del.type = "button"; del.textContent = "✕";
+      del.title = isCover ? "The cover page cannot be removed" : "Remove slide";
+      del.disabled = isCover;
       del.onclick = () => removeSlide(i);
       tools.append(refine, up, down, del);
-      head.append(num, title, tools);
+      head.append(num);
+      if (isCover) {
+        const badge = document.createElement("span");
+        badge.className = "oslide-badge"; badge.textContent = "Cover";
+        head.append(badge);
+      }
+      head.append(title, tools);
 
       const intent = document.createElement("details");
       intent.className = "oslide-intent";
@@ -120,23 +142,28 @@
   }
   function moveSlide(i, dir) {
     const slides = state.outline.slides, j = i + dir;
-    if (j < 0 || j >= slides.length) return;
+    // Slide 1 is the cover and stays first: neither it nor another slide may
+    // take the first position.
+    if (i === 0 || j === 0 || j < 0 || j >= slides.length) return;
     [slides[i], slides[j]] = [slides[j], slides[i]];
     renderOutlineSlides();
   }
   function removeSlide(i) {
+    // The cover page is mandatory.
+    if (i === 0) return;
     state.outline.slides.splice(i, 1);
     renderOutlineSlides();
   }
   function addSlide() {
     if (!state.outline) state.outline = { title: $("outlineTitle").value, narrative: "", parts: [], slides: [] };
-    state.outline.slides.push(normalizeSlide({}));
+    state.outline.slides.push(normalizeSlide({ type: "content" }));
     renderOutlineSlides();
   }
   function collectOutline() {
     if (!state.outline) return null;
     const slides = state.outline.slides
       .map((s) => ({
+        type: (s.type || "").trim(),
         title: (s.title || "").trim(),
         audience_move: (s.audience_move || "").trim(),
         relationships: (s.relationships || "").trim(),
@@ -150,6 +177,11 @@
         context: (s.context || "").trim(),
       }))
       .filter((s) => s.title || s.bullets.length || s.core_message);
+    // A deck always ships with a cover: rebuild one if it was emptied out.
+    if (!slides.length || slides[0].type !== "cover") {
+      const coverTitle = ($("outlineTitle").value || "").trim() || "Untitled deck";
+      slides.unshift(normalizeSlide({ type: "cover", title: coverTitle }));
+    }
     return {
       title: ($("outlineTitle").value || "").trim(),
       narrative: (state.outline.narrative || "").trim(),
@@ -187,6 +219,7 @@
       const s = d.slide || {};
       const prev = slides[i] || {};
       slides[i] = normalizeSlide({
+        type: i === 0 ? "cover" : (s.type || prev.type || "content"),
         title: s.title || prev.title,
         audience_move: s.audience_move || prev.audience_move,
         relationships: s.relationships || prev.relationships,

@@ -74,7 +74,8 @@
     if (outline.narrative) lines.push("Narrative through-line: " + String(outline.narrative).replace(/\s+/g, " ").trim());
     if (Array.isArray(outline.parts) && outline.parts.length) lines.push("Parts: " + outline.parts.join(" · "));
     outline.slides.forEach((s, i) => {
-      lines.push((i + 1) + ". " + (s.title || "(untitled slide)"));
+      const isCover = i === 0;
+      lines.push((i + 1) + ". " + (isCover ? "[COVER PAGE] " : "") + (s.title || "(untitled slide)"));
       if (s.audience_move) lines.push("   audience move: " + String(s.audience_move).replace(/\s+/g, " ").trim());
       if (s.relationships) lines.push("   relationships: " + String(s.relationships).replace(/\s+/g, " ").trim());
       if (s.layout) lines.push("   layout / composition: " + String(s.layout).replace(/\s+/g, " ").trim());
@@ -92,6 +93,7 @@
     lines.push(
       "",
       "Build every slide from this outline in order. You may refine wording and visual design, but do not add, remove, or reorder slides.",
+      "Slide 1 is the deck's cover page: the deck title, subtitle, presenter/organisation and date. Open the deck with it; body content starts on slide 2.",
       "Content fidelity: every title, bullet, label, number and caption on a slide must come from this approved outline or the attached sources. Do not add new claims, commentary, interpretations, opinions, implications or \"so what\" statements. Never invent figures, dates, names or citations. If evidence is missing, leave it out.",
       "Writing style: plain, specific prose in the deck's language. No hype or empty AI vocabulary (seamless, revolutionary, cutting-edge, AI-powered, leverage, unlock, transform; in Indonesian: solusi terbaik, revolusioner, terobosan, sinergi, holistik, mengakselerasi, di era digital ini, tidak dapat dipungkiri), no em dashes, no rhetorical questions, no generic openers or closers, no forced rule-of-three, no vague quantifiers, no unfounded judgments (signifikan, krusial, strategis). Keep bullets short and factual."
     );

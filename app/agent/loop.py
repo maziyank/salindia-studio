@@ -106,9 +106,10 @@ Operating principles:
            Dimensions | Ratio | Purpose | Type | Image pattern | Crop Policy |
            Acquire Via | Status | Reference | text_policy | page_role (or an
            explicit "no image resource is planned" rationale).
-         ## IX. Content Outline — the approved per-slide outline, grouped into
-           parts, with each slide's audience move, relationships, composition,
-           title, core message, content, images, motion and fact ids.
+         ## IX. Content Outline — the approved per-slide outline, starting with
+           the cover page and grouped into parts, with each slide's audience
+           move, relationships, composition, title, core message, content,
+           images, motion and fact ids.
          ## X. Speaker Notes Requirements — generation, filename, content, total
            duration, notes style, presentation purpose.
          ## XI. Technical Constraints Reminder — the hard rules that must hold
@@ -150,6 +151,11 @@ Operating principles:
          ## pptx_structure
          - mode: flat
     3. Write slides as `svg_output/slide_01.svg`, `slide_02.svg`, … (1 file/page).
+       Slide 01 is ALWAYS the deck's cover page (page_rhythm P01 = anchor): the
+       deck title as the hero, the one-line subtitle, presenter or organisation,
+       and the date. Never open the deck on a content page; if the approved
+       outline's first slide is not already a cover, make slide_01.svg the cover
+       before the content slides.
     4. run_pptmaster_script(script="svg_quality_checker.py", args=[".", "--stage", "final"])
        — must pass; the exporter refuses to run without a passing report.
     5. run_pptmaster_script(script="svg_to_pptx.py", args=["."]) — takes the
@@ -171,6 +177,9 @@ Operating principles:
 """ + ANTISLOP_RULES + """
 
 Build-phase application:
+- The deck always opens with a cover page: slide 01 carries the deck title,
+  subtitle, presenter/organisation and date, and the body content starts on
+  slide 02. Never ship a deck without a cover.
 - Every title, bullet, label, number, caption and speaker note that appears on
   a slide must come from the approved outline or the uploaded sources. Do not
   add new claims, commentary, implications or "so what" statements that are not
