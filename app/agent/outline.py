@@ -383,8 +383,8 @@ def get_outline_tools(storage: StorageBackend, sources: List[str]) -> ToolRegist
                  "items": {
                      "type": "object",
                      "properties": {
-+                        "type": {"type": "string", "enum": ["cover", "content"],
-+                                 "description": "'cover' for slide 1 only; 'content' for every other slide"},
+                         "type": {"type": "string", "enum": ["cover", "content"],
+                                  "description": "'cover' for slide 1 only; 'content' for every other slide"},
                          "title": {"type": "string",
                                    "description": "Assertion-style claim (a full sentence stating the point), never a label"},
                          "audience_move": {"type": "string",
