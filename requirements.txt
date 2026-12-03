@@ -15,7 +15,7 @@ pydantic-settings==2.7.1
 # LLM SDKs
 openai==1.59.6
 anthropic==0.42.0
-google-genai==3.6.1
+google-genai==2.33.0
 
 # Storage
 boto3==1.35.84
