@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720"
+  data-pptx-master="kemenkeu_grid_master" data-pptx-master-name="Kemenkeu Grid"
+  data-pptx-layout="toc" data-pptx-layout-name="Agenda Grid">
+  <rect id="body-master-background" x="0" y="0" width="1280" height="720" fill="#FFFFFF"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <line id="body-master-top-rule" x1="40" y1="36" x2="1240" y2="36" stroke="#000000"
+    stroke-width="2.1" data-pptx-layer="master" data-pptx-editable="false"/>
+  <line id="body-master-footer-rule" x1="40" y1="676" x2="1240" y2="676" stroke="#CCCCCC"
+    stroke-width="1.1" data-pptx-layer="master" data-pptx-editable="false"/>
+  <text id="toc-head-label" x="40" y="96" font-weight="700" letter-spacing="3" fill="#005FAC"
+    font-family="Arial, Helvetica, sans-serif" font-size="12"
+    data-pptx-layer="layout" data-pptx-editable="false">AGENDA</text>
+  <line id="toc-head-rule" x1="40" y1="112" x2="1240" y2="112" stroke="#000000"
+    stroke-width="2.1" data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="toc-mark-01" x="40" y="184" width="10" height="10" fill="#FAB715"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <text id="toc-num-01" x="65.4" y="194" font-weight="700" letter-spacing="2" fill="#005FAC"
+    font-family="Arial, Helvetica, sans-serif" font-size="12"
+    data-pptx-layer="layout" data-pptx-editable="false">01</text>
+  <text id="toc-label-01" x="40" y="242" font-weight="700" fill="#000000"
+    font-family="Arial, Helvetica, sans-serif" font-size="22"
+    data-pptx-layer="layout" data-pptx-editable="false">Bagian 01</text>
+  <line id="toc-rule-01" x1="40" y1="264" x2="403.4" y2="264" stroke="#CCCCCC"
+    stroke-width="1.1" data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="toc-mark-02" x="458.3" y="184" width="10" height="10" fill="#FAB715"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <text id="toc-num-02" x="483.7" y="194" font-weight="700" letter-spacing="2" fill="#005FAC"
+    font-family="Arial, Helvetica, sans-serif" font-size="12"
+    data-pptx-layer="layout" data-pptx-editable="false">02</text>
+  <text id="toc-label-02" x="458.3" y="242" font-weight="700" fill="#000000"
+    font-family="Arial, Helvetica, sans-serif" font-size="22"
+    data-pptx-layer="layout" data-pptx-editable="false">Bagian 02</text>
+  <line id="toc-rule-02" x1="458.3" y1="264" x2="821.7" y2="264" stroke="#CCCCCC"
+    stroke-width="1.1" data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="toc-mark-03" x="876.6" y="184" width="10" height="10" fill="#FAB715"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <text id="toc-num-03" x="902" y="194" font-weight="700" letter-spacing="2" fill="#005FAC"
+    font-family="Arial, Helvetica, sans-serif" font-size="12"
+    data-pptx-layer="layout" data-pptx-editable="false">03</text>
+  <text id="toc-label-03" x="876.6" y="242" font-weight="700" fill="#000000"
+    font-family="Arial, Helvetica, sans-serif" font-size="22"
+    data-pptx-layer="layout" data-pptx-editable="false">Bagian 03</text>
+  <line id="toc-rule-03" x1="876.6" y1="264" x2="1240" y2="264" stroke="#CCCCCC"
+    stroke-width="1.1" data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="toc-mark-04" x="40" y="392" width="10" height="10" fill="#FAB715"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <text id="toc-num-04" x="65.4" y="402" font-weight="700" letter-spacing="2" fill="#005FAC"
+    font-family="Arial, Helvetica, sans-serif" font-size="12"
+    data-pptx-layer="layout" data-pptx-editable="false">04</text>
+  <text id="toc-label-04" x="40" y="450" font-weight="700" fill="#000000"
+    font-family="Arial, Helvetica, sans-serif" font-size="22"
+    data-pptx-layer="layout" data-pptx-editable="false">Bagian 04</text>
+  <line id="toc-rule-04" x1="40" y1="472" x2="403.4" y2="472" stroke="#CCCCCC"
+    stroke-width="1.1" data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="toc-mark-05" x="458.3" y="392" width="10" height="10" fill="#FAB715"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <text id="toc-num-05" x="483.7" y="402" font-weight="700" letter-spacing="2" fill="#005FAC"
+    font-family="Arial, Helvetica, sans-serif" font-size="12"
+    data-pptx-layer="layout" data-pptx-editable="false">05</text>
+  <text id="toc-label-05" x="458.3" y="450" font-weight="700" fill="#000000"
+    font-family="Arial, Helvetica, sans-serif" font-size="22"
+    data-pptx-layer="layout" data-pptx-editable="false">Bagian 05</text>
+  <line id="toc-rule-05" x1="458.3" y1="472" x2="821.7" y2="472" stroke="#CCCCCC"
+    stroke-width="1.1" data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="toc-mark-06" x="876.6" y="392" width="10" height="10" fill="#FAB715"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <text id="toc-num-06" x="902" y="402" font-weight="700" letter-spacing="2" fill="#005FAC"
+    font-family="Arial, Helvetica, sans-serif" font-size="12"
+    data-pptx-layer="layout" data-pptx-editable="false">06</text>
+  <text id="toc-label-06" x="876.6" y="450" font-weight="700" fill="#000000"
+    font-family="Arial, Helvetica, sans-serif" font-size="22"
+    data-pptx-layer="layout" data-pptx-editable="false">Bagian 06</text>
+  <line id="toc-rule-06" x1="876.6" y1="472" x2="1240" y2="472" stroke="#CCCCCC"
+    stroke-width="1.1" data-pptx-layer="layout" data-pptx-editable="false"/>
+</svg>

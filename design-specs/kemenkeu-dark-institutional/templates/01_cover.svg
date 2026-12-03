@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720"
+  data-pptx-master="kemenkeu_dark_cover_master" data-pptx-master-name="Kemenkeu Dark Cover"
+  data-pptx-layout="cover" data-pptx-layout-name="Cover">
+  <rect id="cover-master-background" x="0" y="0" width="1280" height="720" fill="#000000"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <rect id="cover-blue-panel" x="0" y="0" width="440" height="720" fill="#005FAC"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="cover-blue-edge" x="440" y="0" width="6" height="720" fill="#FAB715"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="cover-logo-plate" x="31.5" y="64" width="176" height="176" fill="#FFFFFF"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <image id="cover-brand-logo" x="52.7" y="88" width="143.7" height="128"
+    href="../images/kemenkeu_logo.svg" preserveAspectRatio="xMidYMid meet"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <line id="cover-panel-rule" x1="31.5" y1="300" x2="361.1" y2="300" stroke="#669FCD"
+    stroke-width="1.1" data-pptx-layer="layout" data-pptx-editable="false"/>
+  <text id="cover-panel-kicker" x="31.5" y="336" font-weight="700" letter-spacing="2" fill="#CCDFEE"
+    font-family="Arial, Helvetica, sans-serif" font-size="11"
+    data-pptx-layer="layout" data-pptx-editable="false">KEMENTERIAN KEUANGAN</text>
+  <text id="cover-panel-org" x="31.5" y="358" letter-spacing="2" fill="#CCDFEE"
+    font-family="Arial, Helvetica, sans-serif" font-size="11"
+    data-pptx-layer="layout" data-pptx-editable="false">REPUBLIK INDONESIA</text>
+  <text id="cover-panel-note" x="31.5" y="620" font-weight="700" letter-spacing="3" fill="#FFFFFF"
+    font-family="Arial, Helvetica, sans-serif" font-size="11"
+    data-pptx-layer="layout" data-pptx-editable="false">LAPORAN TAHUNAN</text>
+  <text id="cover-eyebrow" x="513.2" y="152" font-weight="700" letter-spacing="4" fill="#FAB715"
+    font-family="Arial, Helvetica, sans-serif" font-size="12"
+    data-pptx-layer="layout" data-pptx-editable="false">LAPORAN TAHUNAN</text>
+  <rect id="cover-signal-rule" x="513.2" y="174" width="59.2" height="4" fill="#FAB715"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <line id="cover-bottom-rule" x1="513.2" y1="624" x2="1240" y2="624" stroke="#262626"
+    stroke-width="1.1" data-pptx-layer="layout" data-pptx-editable="false"/>
+  <g id="cover-title-slot" data-pptx-placeholder="title" data-pptx-idx="1"
+    data-pptx-bounds="513 196 697 196">
+    <text id="cover-title-slot-carrier" data-pptx-carrier="true" x="513.2" y="268" font-weight="700"
+      fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="58">{{TITLE}}</text>
+  </g>
+  <g id="cover-subtitle-slot" data-pptx-placeholder="subtitle" data-pptx-idx="2"
+    data-pptx-bounds="513 440 676 96">
+    <text id="cover-subtitle-slot-carrier" data-pptx-carrier="true" x="513.2" y="486"
+      fill="#CCCCCC" font-family="Arial, Helvetica, sans-serif" font-size="18">{{SUBTITLE}}</text>
+  </g>
+  <g id="cover-date-slot" data-pptx-placeholder="date" data-pptx-idx="3"
+    data-pptx-bounds="513 548 423 32">
+    <text id="cover-date-slot-carrier" data-pptx-carrier="true" x="513.2" y="572"
+      fill="#999999" font-family="Arial, Helvetica, sans-serif" font-size="12">{{DATE}}</text>
+  </g>
+</svg>

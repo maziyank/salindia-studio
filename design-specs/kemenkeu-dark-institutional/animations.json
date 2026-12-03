@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "defaults": {
+    "animation": { "trigger": "after-previous", "duration": 0.45, "stagger": 0.2 }
+  },
+  "slides": {
+    "01_cover": {
+      "groups": {
+        "cover-brand-logo": { "effect": "entrance_fade", "order": 1, "duration": 0.6 },
+        "cover-title-slot": { "effect": "entrance_fade", "order": 2, "duration": 0.5 },
+        "cover-subtitle-slot": { "effect": "entrance_fade", "order": 3, "duration": 0.4 },
+        "cover-date-slot": { "effect": "entrance_fade", "order": 4, "duration": 0.3 }
+      }
+    },
+    "02_toc": {
+      "groups": {
+        "toc-label-01": { "effect": "entrance_fade", "order": 1, "duration": 0.3 },
+        "toc-label-02": { "effect": "entrance_fade", "order": 2, "duration": 0.3 },
+        "toc-label-03": { "effect": "entrance_fade", "order": 3, "duration": 0.3 },
+        "toc-label-04": { "effect": "entrance_fade", "order": 4, "duration": 0.3 },
+        "toc-label-05": { "effect": "entrance_fade", "order": 5, "duration": 0.3 },
+        "toc-label-06": { "effect": "entrance_fade", "order": 6, "duration": 0.3 }
+      }
+    },
+    "03_chapter": {
+      "groups": {
+        "chapter-title-slot": { "effect": "entrance_fade", "order": 1, "duration": 0.5 },
+        "chapter-desc-slot": { "effect": "entrance_fade", "order": 2, "duration": 0.4 },
+        "chapter-number-slot": { "effect": "entrance_fade", "order": 3, "delay": 0.15, "duration": 0.5 }
+      }
+    },
+    "04_content": {
+      "groups": {
+        "content-section-slot": { "effect": "entrance_fade", "order": 1, "duration": 0.3 },
+        "content-title-slot": { "effect": "entrance_fade", "order": 2, "duration": 0.4 },
+        "content-object-slot": { "effect": "entrance_fade", "order": 3, "duration": 0.5 }
+      }
+    },
+    "04a_content_stats": {
+      "groups": {
+        "stats-title-slot": { "effect": "entrance_fade", "order": 1, "duration": 0.4 },
+        "stats-value-1-slot": { "effect": "entrance_fade", "order": 2, "duration": 0.35 },
+        "stats-value-2-slot": { "effect": "entrance_fade", "order": 3, "duration": 0.35 },
+        "stats-value-3-slot": { "effect": "entrance_fade", "order": 4, "duration": 0.35 },
+        "stats-value-4-slot": { "effect": "entrance_fade", "order": 5, "duration": 0.35 },
+        "stats-insight-slot": { "effect": "entrance_fade", "order": 6, "delay": 0.15, "duration": 0.4 }
+      }
+    },
+    "04b_content_matrix": {
+      "groups": {
+        "matrix-title-slot": { "effect": "entrance_fade", "order": 1, "duration": 0.4 },
+        "matrix-row-1-label-slot": { "effect": "entrance_fade", "order": 2, "duration": 0.3 },
+        "matrix-row-2-label-slot": { "effect": "entrance_fade", "order": 3, "duration": 0.3 },
+        "matrix-row-3-label-slot": { "effect": "entrance_fade", "order": 4, "duration": 0.3 },
+        "matrix-cell-1-1-slot": { "effect": "entrance_fade", "order": 5, "duration": 0.25 },
+        "matrix-cell-2-1-slot": { "effect": "entrance_fade", "order": 6, "duration": 0.25 },
+        "matrix-cell-3-1-slot": { "effect": "entrance_fade", "order": 7, "duration": 0.25 }
+      }
+    },
+    "05_ending": {
+      "groups": {
+        "ending-brand-logo": { "effect": "entrance_fade", "order": 1, "duration": 0.5 },
+        "ending-message-slot": { "effect": "entrance_fade", "order": 2, "duration": 0.6 },
+        "ending-contact-slot": { "effect": "entrance_fade", "order": 3, "delay": 0.2, "duration": 0.4 }
+      }
+    }
+  }
+}

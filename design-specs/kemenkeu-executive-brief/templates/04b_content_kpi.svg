@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" data-pptx-master="kemenkeu_brief_body_master" data-pptx-master-name="Kemenkeu Brief Body" data-pptx-layout="content_kpi" data-pptx-layout-name="KPI Cards">
+  <ns0:rect id="body-master-background" x="0" y="0" width="1280" height="720" fill="#FFFFFF" data-pptx-layer="master" data-pptx-editable="false" />
+  <ns0:rect id="body-master-spine" x="0" y="0" width="8" height="720" fill="#FAB715" data-pptx-layer="master" data-pptx-editable="false" />
+  <ns0:line id="body-master-footer-rule" x1="40" y1="664" x2="1240" y2="664" stroke="#CCCCCC" stroke-width="1.1" data-pptx-layer="master" data-pptx-editable="false" />
+  <ns0:rect id="kpi-signal-rule" x="65.4" y="194" width="59.2" height="5" fill="#FAB715" data-pptx-layer="layout" data-pptx-editable="false" />
+  <ns0:rect id="kpi-card-one" x="65.4" y="236" width="371.8" height="320" fill="#FEF1D0" data-pptx-layer="layout" data-pptx-editable="false" />
+  <ns0:rect id="kpi-card-one-rule" x="65.4" y="236" width="371.8" height="6" fill="#005FAC" data-pptx-layer="layout" data-pptx-editable="false" />
+  <ns0:rect id="kpi-card-two" x="454.1" y="236" width="371.8" height="320" fill="#FEF1D0" data-pptx-layer="layout" data-pptx-editable="false" />
+  <ns0:rect id="kpi-card-two-rule" x="454.1" y="236" width="371.8" height="6" fill="#FAB715" data-pptx-layer="layout" data-pptx-editable="false" />
+  <ns0:rect id="kpi-card-three" x="842.8" y="236" width="371.8" height="320" fill="#FEF1D0" data-pptx-layer="layout" data-pptx-editable="false" />
+  <ns0:rect id="kpi-card-three-rule" x="842.8" y="236" width="371.8" height="6" fill="#000000" data-pptx-layer="layout" data-pptx-editable="false" />
+  <ns0:g id="kpi-section-slot" data-pptx-placeholder="body" data-pptx-idx="1" data-pptx-bounds="65 84 549 30">
+    <ns0:text id="kpi-section-carrier" data-pptx-carrier="true" x="65.4" y="106" fill="#005FAC" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" letter-spacing="2">{{SECTION_NAME}}</ns0:text>
+  </ns0:g>
+  <ns0:g id="kpi-title-slot" data-pptx-placeholder="title" data-pptx-idx="2" data-pptx-bounds="65 116 1099 66">
+    <ns0:text id="kpi-title-carrier" data-pptx-carrier="true" x="65.4" y="166" fill="#000000" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="700">{{PAGE_TITLE}}</ns0:text>
+  </ns0:g>
+  <ns0:g id="kpi-one-value-slot" data-pptx-placeholder="body" data-pptx-idx="3" data-pptx-bounds="91 292 321 98">
+    <ns0:text id="kpi-one-value-carrier" data-pptx-carrier="true" x="90.7" y="364" fill="#005FAC" font-family="Arial, Helvetica, sans-serif" font-size="50" font-weight="700">{{KPI_1}}</ns0:text>
+  </ns0:g>
+  <ns0:g id="kpi-one-label-slot" data-pptx-placeholder="body" data-pptx-idx="4" data-pptx-bounds="91 404 321 100">
+    <ns0:text id="kpi-one-label-carrier" data-pptx-carrier="true" x="90.7" y="438" fill="#333333" font-family="Arial, Helvetica, sans-serif" font-size="16">{{KPI_1_LABEL}}</ns0:text>
+  </ns0:g>
+  <ns0:g id="kpi-two-value-slot" data-pptx-placeholder="body" data-pptx-idx="5" data-pptx-bounds="479 292 321 98">
+    <ns0:text id="kpi-two-value-carrier" data-pptx-carrier="true" x="479.4" y="364" fill="#005FAC" font-family="Arial, Helvetica, sans-serif" font-size="50" font-weight="700">{{KPI_2}}</ns0:text>
+  </ns0:g>
+  <ns0:g id="kpi-two-label-slot" data-pptx-placeholder="body" data-pptx-idx="6" data-pptx-bounds="479 404 321 100">
+    <ns0:text id="kpi-two-label-carrier" data-pptx-carrier="true" x="479.4" y="438" fill="#333333" font-family="Arial, Helvetica, sans-serif" font-size="16">{{KPI_2_LABEL}}</ns0:text>
+  </ns0:g>
+  <ns0:g id="kpi-three-value-slot" data-pptx-placeholder="body" data-pptx-idx="7" data-pptx-bounds="868 292 321 98">
+    <ns0:text id="kpi-three-value-carrier" data-pptx-carrier="true" x="868.2" y="364" fill="#005FAC" font-family="Arial, Helvetica, sans-serif" font-size="50" font-weight="700">{{KPI_3}}</ns0:text>
+  </ns0:g>
+  <ns0:g id="kpi-three-label-slot" data-pptx-placeholder="body" data-pptx-idx="8" data-pptx-bounds="868 404 321 100">
+    <ns0:text id="kpi-three-label-carrier" data-pptx-carrier="true" x="868.2" y="438" fill="#333333" font-family="Arial, Helvetica, sans-serif" font-size="16">{{KPI_3_LABEL}}</ns0:text>
+  </ns0:g>
+  <ns0:g id="kpi-source-slot" data-pptx-placeholder="footer" data-pptx-idx="9" data-pptx-bounds="40 674 676 26">
+    <ns0:text id="kpi-source-carrier" data-pptx-carrier="true" x="40" y="692" fill="#666666" font-family="Arial, Helvetica, sans-serif" font-size="12">{{SOURCE}}</ns0:text>
+  </ns0:g>
+  <ns0:g id="kpi-slide-number-slot" data-pptx-placeholder="slide-number" data-pptx-idx="10" data-pptx-bounds="1151 674 89 26">
+    <ns0:text id="kpi-slide-number-carrier" data-pptx-carrier="true" x="1240" y="692" text-anchor="end" fill="#666666" font-family="Arial, Helvetica, sans-serif" font-size="12">{{PAGE_NUM}}</ns0:text>
+  </ns0:g>
+</ns0:svg>

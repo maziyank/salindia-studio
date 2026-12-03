@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720"
+  data-pptx-master="kemenkeu_brief_body_master" data-pptx-master-name="Kemenkeu Brief Body"
+  data-pptx-layout="toc" data-pptx-layout-name="Agenda">
+  <rect id="body-master-background" x="0" y="0" width="1280" height="720" fill="#FFFFFF"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <rect id="body-master-spine" x="0" y="0" width="8" height="720" fill="#FAB715"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <line id="body-master-footer-rule" x1="40" y1="664" x2="1240" y2="664" stroke="#CCCCCC"
+    stroke-width="1.1" data-pptx-layer="master" data-pptx-editable="false"/>
+  <text id="toc-eyebrow" x="65.4" y="120" fill="#005FAC" font-family="Arial, Helvetica, sans-serif"
+    font-size="13" font-weight="700" letter-spacing="3"
+    data-pptx-layer="layout" data-pptx-editable="false">AGENDA</text>
+  <text id="toc-heading" x="65.4" y="180" fill="#000000" font-family="Arial, Helvetica, sans-serif"
+    font-size="40" font-weight="700"
+    data-pptx-layer="layout" data-pptx-editable="false">Kerangka Paparan</text>
+  <rect id="toc-heading-rule" x="65.4" y="204" width="67.6" height="6" fill="#FAB715"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <text id="toc-num-01" x="65.4" y="280" fill="#99BFDE" font-family="Arial, Helvetica, sans-serif"
+    font-size="34" font-weight="700" data-pptx-layer="layout" data-pptx-editable="false">01</text>
+  <text id="toc-label-01" x="133" y="272" fill="#000000" font-family="Arial, Helvetica, sans-serif"
+    font-size="21" font-weight="700" data-pptx-layer="layout" data-pptx-editable="false">Ringkasan Eksekutif</text>
+  <line id="toc-rule-01" x1="65.4" y1="300" x2="597.7" y2="300" stroke="#CCCCCC" stroke-width="1.1"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <text id="toc-num-02" x="65.4" y="384" fill="#99BFDE" font-family="Arial, Helvetica, sans-serif"
+    font-size="34" font-weight="700" data-pptx-layer="layout" data-pptx-editable="false">02</text>
+  <text id="toc-label-02" x="133" y="376" fill="#000000" font-family="Arial, Helvetica, sans-serif"
+    font-size="21" font-weight="700" data-pptx-layer="layout" data-pptx-editable="false">Prioritas Kebijakan</text>
+  <line id="toc-rule-02" x1="65.4" y1="404" x2="597.7" y2="404" stroke="#CCCCCC" stroke-width="1.1"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <text id="toc-num-03" x="65.4" y="488" fill="#99BFDE" font-family="Arial, Helvetica, sans-serif"
+    font-size="34" font-weight="700" data-pptx-layer="layout" data-pptx-editable="false">03</text>
+  <text id="toc-label-03" x="133" y="480" fill="#000000" font-family="Arial, Helvetica, sans-serif"
+    font-size="21" font-weight="700" data-pptx-layer="layout" data-pptx-editable="false">Kinerja Anggaran</text>
+  <line id="toc-rule-03" x1="65.4" y1="508" x2="597.7" y2="508" stroke="#CCCCCC" stroke-width="1.1"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <text id="toc-num-04" x="690.7" y="280" fill="#99BFDE" font-family="Arial, Helvetica, sans-serif"
+    font-size="34" font-weight="700" data-pptx-layer="layout" data-pptx-editable="false">04</text>
+  <text id="toc-label-04" x="758.3" y="272" fill="#000000" font-family="Arial, Helvetica, sans-serif"
+    font-size="21" font-weight="700" data-pptx-layer="layout" data-pptx-editable="false">Risiko Fiskal</text>
+  <line id="toc-rule-04" x1="690.7" y1="300" x2="1214.6" y2="300" stroke="#CCCCCC" stroke-width="1.1"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <text id="toc-num-05" x="690.7" y="384" fill="#99BFDE" font-family="Arial, Helvetica, sans-serif"
+    font-size="34" font-weight="700" data-pptx-layer="layout" data-pptx-editable="false">05</text>
+  <text id="toc-label-05" x="758.3" y="376" fill="#000000" font-family="Arial, Helvetica, sans-serif"
+    font-size="21" font-weight="700" data-pptx-layer="layout" data-pptx-editable="false">Rencana Tindak Lanjut</text>
+  <line id="toc-rule-05" x1="690.7" y1="404" x2="1214.6" y2="404" stroke="#CCCCCC" stroke-width="1.1"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <text id="toc-num-06" x="690.7" y="488" fill="#99BFDE" font-family="Arial, Helvetica, sans-serif"
+    font-size="34" font-weight="700" data-pptx-layer="layout" data-pptx-editable="false">06</text>
+  <text id="toc-label-06" x="758.3" y="480" fill="#000000" font-family="Arial, Helvetica, sans-serif"
+    font-size="21" font-weight="700" data-pptx-layer="layout" data-pptx-editable="false">Lampiran Data</text>
+  <line id="toc-rule-06" x1="690.7" y1="508" x2="1214.6" y2="508" stroke="#CCCCCC" stroke-width="1.1"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+</svg>

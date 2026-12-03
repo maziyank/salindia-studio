@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720"
+  data-pptx-master="kemenkeu_grid_master" data-pptx-master-name="Kemenkeu Grid"
+  data-pptx-layout="content_timeline" data-pptx-layout-name="Timeline">
+  <rect id="body-master-background" x="0" y="0" width="1280" height="720" fill="#FFFFFF"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <line id="body-master-top-rule" x1="40" y1="36" x2="1240" y2="36" stroke="#000000"
+    stroke-width="2.1" data-pptx-layer="master" data-pptx-editable="false"/>
+  <line id="body-master-footer-rule" x1="40" y1="676" x2="1240" y2="676" stroke="#CCCCCC"
+    stroke-width="1.1" data-pptx-layer="master" data-pptx-editable="false"/>
+  <line id="timeline-head-rule" x1="40" y1="112" x2="1240" y2="112" stroke="#000000"
+    stroke-width="2.1" data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="timeline-signal" x="40" y="190" width="59.2" height="4" fill="#FAB715"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <line id="timeline-axis" x1="40" y1="348" x2="1240" y2="348" stroke="#CCCCCC"
+    stroke-width="2.1" data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="timeline-node-1" x="40" y="340" width="16" height="16" fill="#005FAC"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="timeline-node-2" x="348.5" y="340" width="16" height="16" fill="#005FAC"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="timeline-node-3" x="656.9" y="340" width="16" height="16" fill="#005FAC"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="timeline-node-4" x="965.4" y="340" width="16" height="16" fill="#FAB715"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <g id="timeline-section-slot" data-pptx-placeholder="body" data-pptx-idx="1"
+    data-pptx-bounds="40 82 634 30">
+    <text id="timeline-section-slot-carrier" data-pptx-carrier="true" x="40" y="96" font-weight="700" letter-spacing="3"
+      fill="#005FAC" font-family="Arial, Helvetica, sans-serif" font-size="12">{{SECTION_NAME}}</text>
+  </g>
+  <g id="timeline-title-slot" data-pptx-placeholder="title" data-pptx-idx="2"
+    data-pptx-bounds="40 128 1162 58">
+    <text id="timeline-title-slot-carrier" data-pptx-carrier="true" x="40" y="160" font-weight="700"
+      fill="#000000" font-family="Arial, Helvetica, sans-serif" font-size="32">{{PAGE_TITLE}}</text>
+  </g>
+  <g id="timeline-year-1-slot" data-pptx-placeholder="body" data-pptx-idx="3"
+    data-pptx-bounds="40 282 254 34">
+    <text id="timeline-year-1-slot-carrier" data-pptx-carrier="true" x="40" y="308" font-weight="700"
+      fill="#005FAC" font-family="Arial, Helvetica, sans-serif" font-size="22">{{YEAR_1}}</text>
+  </g>
+  <g id="timeline-title-1-slot" data-pptx-placeholder="body" data-pptx-idx="7"
+    data-pptx-bounds="40 384 254 28">
+    <text id="timeline-title-1-slot-carrier" data-pptx-carrier="true" x="40" y="404" font-weight="700"
+      fill="#000000" font-family="Arial, Helvetica, sans-serif" font-size="16">{{STEP_1_TITLE}}</text>
+  </g>
+  <g id="timeline-body-1-slot" data-pptx-placeholder="body" data-pptx-idx="11"
+    data-pptx-bounds="40 422 254 96">
+    <text id="timeline-body-1-slot-carrier" data-pptx-carrier="true" x="40" y="438"
+      fill="#333333" font-family="Arial, Helvetica, sans-serif" font-size="13">{{STEP_1_BODY}}</text>
+  </g>
+  <g id="timeline-year-2-slot" data-pptx-placeholder="body" data-pptx-idx="4"
+    data-pptx-bounds="348 282 254 34">
+    <text id="timeline-year-2-slot-carrier" data-pptx-carrier="true" x="348.5" y="308" font-weight="700"
+      fill="#005FAC" font-family="Arial, Helvetica, sans-serif" font-size="22">{{YEAR_2}}</text>
+  </g>
+  <g id="timeline-title-2-slot" data-pptx-placeholder="body" data-pptx-idx="8"
+    data-pptx-bounds="348 384 254 28">
+    <text id="timeline-title-2-slot-carrier" data-pptx-carrier="true" x="348.5" y="404" font-weight="700"
+      fill="#000000" font-family="Arial, Helvetica, sans-serif" font-size="16">{{STEP_2_TITLE}}</text>
+  </g>
+  <g id="timeline-body-2-slot" data-pptx-placeholder="body" data-pptx-idx="12"
+    data-pptx-bounds="348 422 254 96">
+    <text id="timeline-body-2-slot-carrier" data-pptx-carrier="true" x="348.5" y="438"
+      fill="#333333" font-family="Arial, Helvetica, sans-serif" font-size="13">{{STEP_2_BODY}}</text>
+  </g>
+  <g id="timeline-year-3-slot" data-pptx-placeholder="body" data-pptx-idx="5"
+    data-pptx-bounds="657 282 254 34">
+    <text id="timeline-year-3-slot-carrier" data-pptx-carrier="true" x="656.9" y="308" font-weight="700"
+      fill="#005FAC" font-family="Arial, Helvetica, sans-serif" font-size="22">{{YEAR_3}}</text>
+  </g>
+  <g id="timeline-title-3-slot" data-pptx-placeholder="body" data-pptx-idx="9"
+    data-pptx-bounds="657 384 254 28">
+    <text id="timeline-title-3-slot-carrier" data-pptx-carrier="true" x="656.9" y="404" font-weight="700"
+      fill="#000000" font-family="Arial, Helvetica, sans-serif" font-size="16">{{STEP_3_TITLE}}</text>
+  </g>
+  <g id="timeline-body-3-slot" data-pptx-placeholder="body" data-pptx-idx="13"
+    data-pptx-bounds="657 422 254 96">
+    <text id="timeline-body-3-slot-carrier" data-pptx-carrier="true" x="656.9" y="438"
+      fill="#333333" font-family="Arial, Helvetica, sans-serif" font-size="13">{{STEP_3_BODY}}</text>
+  </g>
+  <g id="timeline-year-4-slot" data-pptx-placeholder="body" data-pptx-idx="6"
+    data-pptx-bounds="965 282 254 34">
+    <text id="timeline-year-4-slot-carrier" data-pptx-carrier="true" x="965.4" y="308" font-weight="700"
+      fill="#005FAC" font-family="Arial, Helvetica, sans-serif" font-size="22">{{YEAR_4}}</text>
+  </g>
+  <g id="timeline-title-4-slot" data-pptx-placeholder="body" data-pptx-idx="10"
+    data-pptx-bounds="965 384 254 28">
+    <text id="timeline-title-4-slot-carrier" data-pptx-carrier="true" x="965.4" y="404" font-weight="700"
+      fill="#000000" font-family="Arial, Helvetica, sans-serif" font-size="16">{{STEP_4_TITLE}}</text>
+  </g>
+  <g id="timeline-body-4-slot" data-pptx-placeholder="body" data-pptx-idx="14"
+    data-pptx-bounds="965 422 254 96">
+    <text id="timeline-body-4-slot-carrier" data-pptx-carrier="true" x="965.4" y="438"
+      fill="#333333" font-family="Arial, Helvetica, sans-serif" font-size="13">{{STEP_4_BODY}}</text>
+  </g>
+  <g id="timeline-source-slot" data-pptx-placeholder="footer" data-pptx-idx="15"
+    data-pptx-bounds="40 686 676 28">
+    <text id="timeline-source-slot-carrier" data-pptx-carrier="true" x="40" y="700"
+      fill="#666666" font-family="Arial, Helvetica, sans-serif" font-size="11">{{SOURCE}}</text>
+  </g>
+  <g id="timeline-slide-number-slot" data-pptx-placeholder="slide-number" data-pptx-idx="16"
+    data-pptx-bounds="1155 686 85 28">
+    <text id="timeline-slide-number-slot-carrier" data-pptx-carrier="true" x="1240" y="700" text-anchor="end"
+      fill="#666666" font-family="Arial, Helvetica, sans-serif" font-size="11">{{PAGE_NUM}}</text>
+  </g>
+</svg>

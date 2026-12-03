@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "defaults": {
+    "animation": { "trigger": "after-previous", "duration": 0.45, "stagger": 0.2 }
+  },
+  "slides": {
+    "01_cover": {
+      "groups": {
+        "cover-brand-logo": { "effect": "entrance_fade", "order": 1, "duration": 0.6 },
+        "cover-title-slot": { "effect": "entrance_fade", "order": 2, "duration": 0.5 },
+        "cover-subtitle-slot": { "effect": "entrance_fade", "order": 3, "duration": 0.4 },
+        "cover-date-slot": { "effect": "entrance_fade", "order": 4, "duration": 0.3 }
+      }
+    },
+    "02_toc": {
+      "groups": {
+        "toc-num-01": { "effect": "entrance_fade", "order": 1, "duration": 0.3 },
+        "toc-label-01": { "effect": "entrance_fade", "order": 2, "duration": 0.3 },
+        "toc-num-02": { "effect": "entrance_fade", "order": 3, "duration": 0.3 },
+        "toc-label-02": { "effect": "entrance_fade", "order": 4, "duration": 0.3 },
+        "toc-num-03": { "effect": "entrance_fade", "order": 5, "duration": 0.3 },
+        "toc-label-03": { "effect": "entrance_fade", "order": 6, "duration": 0.3 }
+      }
+    },
+    "03_chapter": {
+      "groups": {
+        "chapter-number-slot": { "effect": "entrance_fade", "order": 1, "duration": 0.5 },
+        "chapter-title-slot": { "effect": "entrance_fade", "order": 2, "duration": 0.5 },
+        "chapter-desc-slot": { "effect": "entrance_fade", "order": 3, "duration": 0.4 }
+      }
+    },
+    "04_content": {
+      "groups": {
+        "content-title-slot": { "effect": "entrance_fade", "order": 1, "duration": 0.4 },
+        "content-object-slot": { "effect": "entrance_fade", "order": 2, "duration": 0.5 }
+      }
+    },
+    "04a_content_two_col": {
+      "groups": {
+        "twocol-title-slot": { "effect": "entrance_fade", "order": 1, "duration": 0.4 },
+        "twocol-left-body-slot": { "effect": "entrance_fade", "order": 2, "duration": 0.45 },
+        "twocol-right-body-slot": { "effect": "entrance_fade", "order": 3, "duration": 0.45 }
+      }
+    },
+    "04b_content_kpi": {
+      "groups": {
+        "kpi-title-slot": { "effect": "entrance_fade", "order": 1, "duration": 0.4 },
+        "kpi-one-value-slot": { "effect": "entrance_fade", "order": 2, "duration": 0.4 },
+        "kpi-two-value-slot": { "effect": "entrance_fade", "order": 3, "duration": 0.4 },
+        "kpi-three-value-slot": { "effect": "entrance_fade", "order": 4, "duration": 0.4 }
+      }
+    },
+    "05_ending": {
+      "groups": {
+        "ending-brand-logo": { "effect": "entrance_fade", "order": 1, "duration": 0.5 },
+        "ending-message-slot": { "effect": "entrance_fade", "order": 2, "duration": 0.6 },
+        "ending-contact-slot": { "effect": "entrance_fade", "order": 3, "delay": 0.2, "duration": 0.4 }
+      }
+    }
+  }
+}

@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720"
+  data-pptx-master="kemenkeu_dark_master" data-pptx-master-name="Kemenkeu Dark"
+  data-pptx-layout="toc" data-pptx-layout-name="Contents Index">
+  <rect id="body-master-background" x="0" y="0" width="1280" height="720" fill="#000000"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <rect id="body-master-top-rule" x="0" y="0" width="1280" height="6" fill="#FAB715"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <line id="body-master-footer-rule" x1="40" y1="676" x2="1240" y2="676" stroke="#262626"
+    stroke-width="1.1" data-pptx-layer="master" data-pptx-editable="false"/>
+  <text id="toc-title" x="40" y="122" font-weight="700" letter-spacing="4" fill="#FAB715"
+    font-family="Arial, Helvetica, sans-serif" font-size="12"
+    data-pptx-layer="layout" data-pptx-editable="false">DAFTAR ISI</text>
+  <line id="toc-top-rule" x1="40" y1="148" x2="1240" y2="148" stroke="#333333"
+    stroke-width="1.1" data-pptx-layer="layout" data-pptx-editable="false"/>
+  <text id="toc-num-01" x="40" y="232" font-weight="700" letter-spacing="1" fill="#FAB715"
+    font-family="Arial, Helvetica, sans-serif" font-size="28"
+    data-pptx-layer="layout" data-pptx-editable="false">01</text>
+  <text id="toc-label-01" x="107.6" y="232" font-weight="700" fill="#FFFFFF"
+    font-family="Arial, Helvetica, sans-serif" font-size="22"
+    data-pptx-layer="layout" data-pptx-editable="false">Bagian 01</text>
+  <text id="toc-meta-01" x="107.6" y="258" letter-spacing="1" fill="#999999"
+    font-family="Arial, Helvetica, sans-serif" font-size="11"
+    data-pptx-layer="layout" data-pptx-editable="false">Ringkasan isi bagian</text>
+  <line id="toc-rule-01" x1="40" y1="284" x2="589.3" y2="284" stroke="#262626"
+    stroke-width="1.1" data-pptx-layer="layout" data-pptx-editable="false"/>
+  <text id="toc-num-02" x="665.4" y="232" font-weight="700" letter-spacing="1" fill="#FAB715"
+    font-family="Arial, Helvetica, sans-serif" font-size="28"
+    data-pptx-layer="layout" data-pptx-editable="false">02</text>
+  <text id="toc-label-02" x="733" y="232" font-weight="700" fill="#FFFFFF"
+    font-family="Arial, Helvetica, sans-serif" font-size="22"
+    data-pptx-layer="layout" data-pptx-editable="false">Bagian 02</text>
+  <text id="toc-meta-02" x="733" y="258" letter-spacing="1" fill="#999999"
+    font-family="Arial, Helvetica, sans-serif" font-size="11"
+    data-pptx-layer="layout" data-pptx-editable="false">Ringkasan isi bagian</text>
+  <line id="toc-rule-02" x1="665.4" y1="284" x2="1214.6" y2="284" stroke="#262626"
+    stroke-width="1.1" data-pptx-layer="layout" data-pptx-editable="false"/>
+  <text id="toc-num-03" x="40" y="382" font-weight="700" letter-spacing="1" fill="#FAB715"
+    font-family="Arial, Helvetica, sans-serif" font-size="28"
+    data-pptx-layer="layout" data-pptx-editable="false">03</text>
+  <text id="toc-label-03" x="107.6" y="382" font-weight="700" fill="#FFFFFF"
+    font-family="Arial, Helvetica, sans-serif" font-size="22"
+    data-pptx-layer="layout" data-pptx-editable="false">Bagian 03</text>
+  <text id="toc-meta-03" x="107.6" y="408" letter-spacing="1" fill="#999999"
+    font-family="Arial, Helvetica, sans-serif" font-size="11"
+    data-pptx-layer="layout" data-pptx-editable="false">Ringkasan isi bagian</text>
+  <line id="toc-rule-03" x1="40" y1="434" x2="589.3" y2="434" stroke="#262626"
+    stroke-width="1.1" data-pptx-layer="layout" data-pptx-editable="false"/>
+  <text id="toc-num-04" x="665.4" y="382" font-weight="700" letter-spacing="1" fill="#FAB715"
+    font-family="Arial, Helvetica, sans-serif" font-size="28"
+    data-pptx-layer="layout" data-pptx-editable="false">04</text>
+  <text id="toc-label-04" x="733" y="382" font-weight="700" fill="#FFFFFF"
+    font-family="Arial, Helvetica, sans-serif" font-size="22"
+    data-pptx-layer="layout" data-pptx-editable="false">Bagian 04</text>
+  <text id="toc-meta-04" x="733" y="408" letter-spacing="1" fill="#999999"
+    font-family="Arial, Helvetica, sans-serif" font-size="11"
+    data-pptx-layer="layout" data-pptx-editable="false">Ringkasan isi bagian</text>
+  <line id="toc-rule-04" x1="665.4" y1="434" x2="1214.6" y2="434" stroke="#262626"
+    stroke-width="1.1" data-pptx-layer="layout" data-pptx-editable="false"/>
+  <text id="toc-num-05" x="40" y="532" font-weight="700" letter-spacing="1" fill="#FAB715"
+    font-family="Arial, Helvetica, sans-serif" font-size="28"
+    data-pptx-layer="layout" data-pptx-editable="false">05</text>
+  <text id="toc-label-05" x="107.6" y="532" font-weight="700" fill="#FFFFFF"
+    font-family="Arial, Helvetica, sans-serif" font-size="22"
+    data-pptx-layer="layout" data-pptx-editable="false">Bagian 05</text>
+  <text id="toc-meta-05" x="107.6" y="558" letter-spacing="1" fill="#999999"
+    font-family="Arial, Helvetica, sans-serif" font-size="11"
+    data-pptx-layer="layout" data-pptx-editable="false">Ringkasan isi bagian</text>
+  <line id="toc-rule-05" x1="40" y1="584" x2="589.3" y2="584" stroke="#262626"
+    stroke-width="1.1" data-pptx-layer="layout" data-pptx-editable="false"/>
+  <text id="toc-num-06" x="665.4" y="532" font-weight="700" letter-spacing="1" fill="#FAB715"
+    font-family="Arial, Helvetica, sans-serif" font-size="28"
+    data-pptx-layer="layout" data-pptx-editable="false">06</text>
+  <text id="toc-label-06" x="733" y="532" font-weight="700" fill="#FFFFFF"
+    font-family="Arial, Helvetica, sans-serif" font-size="22"
+    data-pptx-layer="layout" data-pptx-editable="false">Bagian 06</text>
+  <text id="toc-meta-06" x="733" y="558" letter-spacing="1" fill="#999999"
+    font-family="Arial, Helvetica, sans-serif" font-size="11"
+    data-pptx-layer="layout" data-pptx-editable="false">Ringkasan isi bagian</text>
+  <line id="toc-rule-06" x1="665.4" y1="584" x2="1214.6" y2="584" stroke="#262626"
+    stroke-width="1.1" data-pptx-layer="layout" data-pptx-editable="false"/>
+</svg>

@@ -267,7 +267,11 @@
       reqs.push("- Story framework: let the planner choose the most fitting framework (SCQA, Pyramid Principle, Problem–Agitate–Solve, What–So What–Now What, Past–Present–Future, Hook–Context–Core Message–CTA, Technical Paper/IMRaD, or Policy Analysis/Options Appraisal) and follow it.");
     }
     if (spec.template) {
-      if (style) {
+      if (style && style.deck) {
+        // Native template: the SVG layouts already live in design-specs/<deck>/.
+        reqs.push("- Template: use the registered \"" + spec.template + "\" template in `design-specs/" + spec.template + "/` (templates/*.svg plus design_spec.md, spec_lock.md and animations.json). Reuse its layouts as-is; do not redesign the visual system.");
+        reqs.push("- Design system: " + style.brief);
+      } else if (style) {
         reqs.push("- Template: " + style.label + " design style (distilled from the ppt-master-examples design spec)");
         reqs.push("- Design system: " + style.brief);
       } else {

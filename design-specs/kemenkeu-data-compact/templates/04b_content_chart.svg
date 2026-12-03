@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720"
+  data-pptx-master="kemenkeu_data_master" data-pptx-master-name="Kemenkeu Data"
+  data-pptx-layout="content_chart" data-pptx-layout-name="Chart Focus">
+  <rect id="body-master-background" x="0" y="0" width="1280" height="720" fill="#FFFFFF"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <rect id="body-master-top-rule" x="0" y="0" width="1280" height="4" fill="#005FAC"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <line id="body-master-footer-rule" x1="40" y1="672" x2="1240" y2="672" stroke="#CCCCCC"
+    stroke-width="1" data-pptx-layer="master" data-pptx-editable="false"/>
+  <rect id="chart-signal-rule" x="40" y="152" width="58.3" height="4" fill="#FAB715"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="chart-rail" x="898.3" y="184" width="341.7" height="452" fill="#FEF1D0"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="chart-rail-rule" x="898.3" y="184" width="341.7" height="6" fill="#FAB715"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <text id="chart-rail-label" x="923.3" y="232" font-weight="700" letter-spacing="2" fill="#005FAC"
+    font-family="Arial, Helvetica, sans-serif" font-size="11"
+    data-pptx-layer="layout" data-pptx-editable="false">TEMUAN</text>
+  <g id="chart-section-slot" data-pptx-placeholder="body" data-pptx-idx="1"
+    data-pptx-bounds="40 70 625 30">
+    <text id="chart-section-slot-carrier" data-pptx-carrier="true" x="40" y="84" font-weight="700" letter-spacing="3"
+      fill="#005FAC" font-family="Arial, Helvetica, sans-serif" font-size="12">{{SECTION_NAME}}</text>
+  </g>
+  <g id="chart-title-slot" data-pptx-placeholder="title" data-pptx-idx="2"
+    data-pptx-bounds="40 100 1200 60">
+    <text id="chart-title-slot-carrier" data-pptx-carrier="true" x="40" y="132" font-weight="700"
+      fill="#000000" font-family="Arial, Helvetica, sans-serif" font-size="30">{{PAGE_TITLE}}</text>
+  </g>
+  <g id="chart-object-slot" data-pptx-placeholder="object" data-pptx-idx="3"
+    data-pptx-bounds="40 184 825 452">
+    <text id="chart-object-slot-carrier" data-pptx-carrier="true" x="40" y="220"
+      fill="#666666" font-family="Arial, Helvetica, sans-serif" font-size="16">{{CHART_AREA}}</text>
+  </g>
+  <g id="chart-insight-one-slot" data-pptx-placeholder="body" data-pptx-idx="4"
+    data-pptx-bounds="923 250 292 140">
+    <text id="chart-insight-one-slot-carrier" data-pptx-carrier="true" x="923.3" y="272"
+      fill="#333333" font-family="Arial, Helvetica, sans-serif" font-size="15">{{INSIGHT_ONE}}</text>
+  </g>
+  <g id="chart-insight-two-slot" data-pptx-placeholder="body" data-pptx-idx="5"
+    data-pptx-bounds="923 410 292 160">
+    <text id="chart-insight-two-slot-carrier" data-pptx-carrier="true" x="923.3" y="432"
+      fill="#333333" font-family="Arial, Helvetica, sans-serif" font-size="15">{{INSIGHT_TWO}}</text>
+  </g>
+  <g id="chart-source-slot" data-pptx-placeholder="footer" data-pptx-idx="6"
+    data-pptx-bounds="40 676 667 28">
+    <text id="chart-source-slot-carrier" data-pptx-carrier="true" x="40" y="690"
+      fill="#666666" font-family="Arial, Helvetica, sans-serif" font-size="11">{{SOURCE}}</text>
+  </g>
+  <g id="chart-slide-number-slot" data-pptx-placeholder="slide-number" data-pptx-idx="7"
+    data-pptx-bounds="1157 676 83 28">
+    <text id="chart-slide-number-slot-carrier" data-pptx-carrier="true" x="1240" y="690" text-anchor="end"
+      fill="#666666" font-family="Arial, Helvetica, sans-serif" font-size="11">{{PAGE_NUM}}</text>
+  </g>
+</svg>

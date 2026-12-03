@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720"
+  data-pptx-master="kemenkeu_data_master" data-pptx-master-name="Kemenkeu Data"
+  data-pptx-layout="content" data-pptx-layout-name="Content Dense">
+  <rect id="body-master-background" x="0" y="0" width="1280" height="720" fill="#FFFFFF"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <rect id="body-master-top-rule" x="0" y="0" width="1280" height="4" fill="#005FAC"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <line id="body-master-footer-rule" x1="40" y1="672" x2="1240" y2="672" stroke="#CCCCCC"
+    stroke-width="1" data-pptx-layer="master" data-pptx-editable="false"/>
+  <rect id="content-signal-rule" x="40" y="152" width="58.3" height="4" fill="#FAB715"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <g id="content-section-slot" data-pptx-placeholder="body" data-pptx-idx="1"
+    data-pptx-bounds="40 70 625 30">
+    <text id="content-section-slot-carrier" data-pptx-carrier="true" x="40" y="84" font-weight="700" letter-spacing="3"
+      fill="#005FAC" font-family="Arial, Helvetica, sans-serif" font-size="12">{{SECTION_NAME}}</text>
+  </g>
+  <g id="content-title-slot" data-pptx-placeholder="title" data-pptx-idx="2"
+    data-pptx-bounds="40 100 1200 60">
+    <text id="content-title-slot-carrier" data-pptx-carrier="true" x="40" y="132" font-weight="700"
+      fill="#000000" font-family="Arial, Helvetica, sans-serif" font-size="30">{{PAGE_TITLE}}</text>
+  </g>
+  <g id="content-object-slot" data-pptx-placeholder="object" data-pptx-idx="3"
+    data-pptx-bounds="40 184 1200 452">
+    <text id="content-object-slot-carrier" data-pptx-carrier="true" x="40" y="220"
+      fill="#666666" font-family="Arial, Helvetica, sans-serif" font-size="16">{{CONTENT_AREA}}</text>
+  </g>
+  <g id="content-source-slot" data-pptx-placeholder="footer" data-pptx-idx="4"
+    data-pptx-bounds="40 676 667 28">
+    <text id="content-source-slot-carrier" data-pptx-carrier="true" x="40" y="690"
+      fill="#666666" font-family="Arial, Helvetica, sans-serif" font-size="11">{{SOURCE}}</text>
+  </g>
+  <g id="content-slide-number-slot" data-pptx-placeholder="slide-number" data-pptx-idx="5"
+    data-pptx-bounds="1157 676 83 28">
+    <text id="content-slide-number-slot-carrier" data-pptx-carrier="true" x="1240" y="690" text-anchor="end"
+      fill="#666666" font-family="Arial, Helvetica, sans-serif" font-size="11">{{PAGE_NUM}}</text>
+  </g>
+</svg>

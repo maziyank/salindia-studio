@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720"
+  data-pptx-master="kemenkeu_dark_master" data-pptx-master-name="Kemenkeu Dark"
+  data-pptx-layout="content_stats" data-pptx-layout-name="KPI Quartet">
+  <rect id="body-master-background" x="0" y="0" width="1280" height="720" fill="#000000"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <rect id="body-master-top-rule" x="0" y="0" width="1280" height="6" fill="#FAB715"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <line id="body-master-footer-rule" x1="40" y1="676" x2="1240" y2="676" stroke="#262626"
+    stroke-width="1.1" data-pptx-layer="master" data-pptx-editable="false"/>
+  <rect id="stats-signal-rule" x="40" y="176" width="59.2" height="4" fill="#FAB715"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="stats-insight-panel" x="40" y="452" width="1200" height="140" fill="#00263D"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="stats-insight-edge" x="40" y="452" width="6.3" height="140" fill="#FAB715"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <text id="stats-insight-label" x="73.8" y="494" font-weight="700" letter-spacing="3" fill="#FAB715"
+    font-family="Arial, Helvetica, sans-serif" font-size="11"
+    data-pptx-layer="layout" data-pptx-editable="false">CATATAN</text>
+  <rect id="stats-tile-1" x="40" y="232" width="283.1" height="190" fill="#001322"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="stats-tile-rule-1" x="40" y="232" width="283.1" height="4" fill="#FAB715"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="stats-tile-2" x="345.3" y="232" width="283.1" height="190" fill="#001322"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="stats-tile-rule-2" x="345.3" y="232" width="283.1" height="4" fill="#005FAC"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="stats-tile-3" x="650.6" y="232" width="283.1" height="190" fill="#001322"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="stats-tile-rule-3" x="650.6" y="232" width="283.1" height="4" fill="#FAB715"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="stats-tile-4" x="955.8" y="232" width="283.1" height="190" fill="#001322"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="stats-tile-rule-4" x="955.8" y="232" width="283.1" height="4" fill="#005FAC"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <g id="stats-section-slot" data-pptx-placeholder="body" data-pptx-idx="1"
+    data-pptx-bounds="40 86 634 28">
+    <text id="stats-section-slot-carrier" data-pptx-carrier="true" x="40" y="100" font-weight="700" letter-spacing="3"
+      fill="#99BFDE" font-family="Arial, Helvetica, sans-serif" font-size="11">{{SECTION_NAME}}</text>
+  </g>
+  <g id="stats-title-slot" data-pptx-placeholder="title" data-pptx-idx="2"
+    data-pptx-bounds="40 130 1162 62">
+    <text id="stats-title-slot-carrier" data-pptx-carrier="true" x="40" y="162" font-weight="700"
+      fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="30">{{PAGE_TITLE}}</text>
+  </g>
+  <g id="stats-value-1-slot" data-pptx-placeholder="body" data-pptx-idx="3"
+    data-pptx-bounds="65 282 232 70">
+    <text id="stats-value-1-slot-carrier" data-pptx-carrier="true" x="65.4" y="330" font-weight="700"
+      fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="42">{{VAL_1}}</text>
+  </g>
+  <g id="stats-label-1-slot" data-pptx-placeholder="body" data-pptx-idx="4"
+    data-pptx-bounds="65 356 232 40">
+    <text id="stats-label-1-slot-carrier" data-pptx-carrier="true" x="65.4" y="372"
+      fill="#999999" font-family="Arial, Helvetica, sans-serif" font-size="12">{{LABEL_1}}</text>
+  </g>
+  <g id="stats-value-2-slot" data-pptx-placeholder="body" data-pptx-idx="5"
+    data-pptx-bounds="371 282 232 70">
+    <text id="stats-value-2-slot-carrier" data-pptx-carrier="true" x="370.6" y="330" font-weight="700"
+      fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="42">{{VAL_2}}</text>
+  </g>
+  <g id="stats-label-2-slot" data-pptx-placeholder="body" data-pptx-idx="6"
+    data-pptx-bounds="371 356 232 40">
+    <text id="stats-label-2-slot-carrier" data-pptx-carrier="true" x="370.6" y="372"
+      fill="#999999" font-family="Arial, Helvetica, sans-serif" font-size="12">{{LABEL_2}}</text>
+  </g>
+  <g id="stats-value-3-slot" data-pptx-placeholder="body" data-pptx-idx="7"
+    data-pptx-bounds="676 282 232 70">
+    <text id="stats-value-3-slot-carrier" data-pptx-carrier="true" x="675.9" y="330" font-weight="700"
+      fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="42">{{VAL_3}}</text>
+  </g>
+  <g id="stats-label-3-slot" data-pptx-placeholder="body" data-pptx-idx="8"
+    data-pptx-bounds="676 356 232 40">
+    <text id="stats-label-3-slot-carrier" data-pptx-carrier="true" x="675.9" y="372"
+      fill="#999999" font-family="Arial, Helvetica, sans-serif" font-size="12">{{LABEL_3}}</text>
+  </g>
+  <g id="stats-value-4-slot" data-pptx-placeholder="body" data-pptx-idx="9"
+    data-pptx-bounds="981 282 232 70">
+    <text id="stats-value-4-slot-carrier" data-pptx-carrier="true" x="981.2" y="330" font-weight="700"
+      fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="42">{{VAL_4}}</text>
+  </g>
+  <g id="stats-label-4-slot" data-pptx-placeholder="body" data-pptx-idx="10"
+    data-pptx-bounds="981 356 232 40">
+    <text id="stats-label-4-slot-carrier" data-pptx-carrier="true" x="981.2" y="372"
+      fill="#999999" font-family="Arial, Helvetica, sans-serif" font-size="12">{{LABEL_4}}</text>
+  </g>
+  <g id="stats-insight-slot" data-pptx-placeholder="body" data-pptx-idx="11"
+    data-pptx-bounds="74 510 1109 68">
+    <text id="stats-insight-slot-carrier" data-pptx-carrier="true" x="73.8" y="524"
+      fill="#CCCCCC" font-family="Arial, Helvetica, sans-serif" font-size="14">{{INSIGHT_TEXT}}</text>
+  </g>
+  <g id="stats-source-slot" data-pptx-placeholder="footer" data-pptx-idx="12"
+    data-pptx-bounds="40 686 676 28">
+    <text id="stats-source-slot-carrier" data-pptx-carrier="true" x="40" y="700"
+      fill="#999999" font-family="Arial, Helvetica, sans-serif" font-size="11">{{SOURCE}}</text>
+  </g>
+  <g id="stats-slide-number-slot" data-pptx-placeholder="slide-number" data-pptx-idx="13"
+    data-pptx-bounds="1155 686 85 28">
+    <text id="stats-slide-number-slot-carrier" data-pptx-carrier="true" x="1240" y="700" text-anchor="end"
+      fill="#999999" font-family="Arial, Helvetica, sans-serif" font-size="11">{{PAGE_NUM}}</text>
+  </g>
+</svg>
