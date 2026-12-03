@@ -4,7 +4,7 @@
   <ns0:rect id="cover-blue-panel" x="800" y="0" width="480" height="720" fill="#005FAC" data-pptx-layer="layout" data-pptx-editable="false" />
   <ns0:rect id="cover-yellow-spine" x="792" y="0" width="8" height="720" fill="#FAB715" data-pptx-layer="layout" data-pptx-editable="false" />
   <ns0:rect id="cover-logo-card" x="880" y="104" width="320" height="320" rx="12" fill="#FFFFFF" data-pptx-layer="layout" data-pptx-editable="false" />
-  <ns0:image id="cover-brand-logo" x="920" y="144" width="240" height="217" href="../images/kemenkeu_logo.svg" preserveAspectRatio="xMidYMid meet" data-pptx-layer="layout" data-pptx-editable="false" />
+  <ns0:image id="cover-brand-logo" x="920" y="144" width="240" height="217" href="../images/kemenkeu_logo.png" preserveAspectRatio="xMidYMid meet" data-pptx-layer="layout" data-pptx-editable="false" />
   <ns0:rect id="cover-brand-rule" x="920" y="470" width="80" height="6" fill="#FAB715" data-pptx-layer="layout" data-pptx-editable="false" />
   <ns0:text id="cover-brand-label" x="920" y="512" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" letter-spacing="3" data-pptx-layer="layout" data-pptx-editable="false">EXECUTIVE BRIEF</ns0:text>
   <ns0:text id="cover-brand-org" x="920" y="538" fill="#CCDFEE" font-family="Arial, Helvetica, sans-serif" font-size="12" letter-spacing="1" data-pptx-layer="layout" data-pptx-editable="false">KEMENTERIAN KEUANGAN RI</ns0:text>

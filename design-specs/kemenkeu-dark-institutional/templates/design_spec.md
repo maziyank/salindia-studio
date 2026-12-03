@@ -103,8 +103,7 @@ Contrast rules:
 
 | Asset | Path | Usage |
 | --- | --- | --- |
-| Kemenkeu logo (color) | `images/kemenkeu_logo.svg` | White plate on cover and closing page. |
-| Kemenkeu logo (mono) | `images/kemenkeu_logo_mono.svg` | Single-color reproduction where a plate is not available. |
+| Kemenkeu logo (color) | `images/kemenkeu_logo.png` | White plate on cover and closing page. |
 
 The logo always sits on a white plate so the full-color mark keeps its contrast on the black canvas. It is a layout-layer image, not a slide placeholder.
 

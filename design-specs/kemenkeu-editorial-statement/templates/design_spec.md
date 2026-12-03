@@ -107,8 +107,7 @@ Contrast rules:
 
 | Asset | Path | Usage |
 | --- | --- | --- |
-| Kemenkeu logo (color) | `images/kemenkeu_logo.svg` | Cover masthead and closing page. |
-| Kemenkeu logo (mono) | `images/kemenkeu_logo_mono.svg` | Single-color reproduction on light surfaces. |
+| Kemenkeu logo (color) | `images/kemenkeu_logo.png` | Cover masthead and closing page. |
 
 The logo is placed as an `<image>` on the layout layer, never as a slide placeholder, so it repeats on every page that uses the layout without becoming editable content.
 

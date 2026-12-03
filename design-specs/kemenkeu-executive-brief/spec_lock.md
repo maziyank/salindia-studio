@@ -65,8 +65,7 @@
 - inventory: none
 
 ## images
-- logo: images/kemenkeu_logo.svg | source=provided | crop=contain
-- logo_mono: images/kemenkeu_logo_mono.svg | source=provided | crop=contain
+- logo: images/kemenkeu_logo.png | source=provided | crop=contain | format=png (pre-rendered from kemenkeu_logo.svg; SVG media does not render in PowerPoint)
 
 ## page_rhythm
 - P01: anchor

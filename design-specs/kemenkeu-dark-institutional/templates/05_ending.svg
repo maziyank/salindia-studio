@@ -11,7 +11,7 @@
   <rect id="ending-logo-plate" x="40" y="64" width="150" height="150" fill="#FFFFFF"
     data-pptx-layer="layout" data-pptx-editable="false"/>
   <image id="ending-brand-logo" x="56.9" y="80" width="118" height="118"
-    href="../images/kemenkeu_logo.svg" preserveAspectRatio="xMidYMid meet"
+    href="../images/kemenkeu_logo.png" preserveAspectRatio="xMidYMid meet"
     data-pptx-layer="layout" data-pptx-editable="false"/>
   <line id="ending-rule" x1="40" y1="276" x2="196.3" y2="276" stroke="#FAB715"
     stroke-width="4.2" data-pptx-layer="layout" data-pptx-editable="false"/>

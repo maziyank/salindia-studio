@@ -9,7 +9,7 @@
   <rect id="ending-logo-card" x="40" y="64" width="160" height="160" fill="#FFFFFF" rx="8"
     data-pptx-layer="layout" data-pptx-editable="false"/>
   <image id="ending-brand-logo" x="60.8" y="89" width="125" height="110"
-    href="../images/kemenkeu_logo.svg" preserveAspectRatio="xMidYMid meet"
+    href="../images/kemenkeu_logo.png" preserveAspectRatio="xMidYMid meet"
     data-pptx-layer="layout" data-pptx-editable="false"/>
   <rect id="ending-signal-rule" x="40" y="300" width="66.7" height="6" fill="#FAB715"
     data-pptx-layer="layout" data-pptx-editable="false"/>

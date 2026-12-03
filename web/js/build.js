@@ -89,7 +89,12 @@
       if (s.motion) lines.push("   motion: " + String(s.motion).replace(/\s+/g, " ").trim());
       if (s.context) lines.push("   context: " + String(s.context).replace(/\s+/g, " ").trim());
     });
-    lines.push("", "Build every slide from this outline in order. You may refine wording and visual design, but do not add, remove, or reorder slides.");
+    lines.push(
+      "",
+      "Build every slide from this outline in order. You may refine wording and visual design, but do not add, remove, or reorder slides.",
+      "Content fidelity: every title, bullet, label, number and caption on a slide must come from this approved outline or the attached sources. Do not add new claims, commentary, interpretations, opinions, implications or \"so what\" statements. Never invent figures, dates, names or citations. If evidence is missing, leave it out.",
+      "Writing style: plain, specific prose in the deck's language. No hype or empty AI vocabulary (seamless, revolutionary, cutting-edge, AI-powered, leverage, unlock, transform; in Indonesian: solusi terbaik, revolusioner, terobosan, sinergi, holistik, mengakselerasi, di era digital ini, tidak dapat dipungkiri), no em dashes, no rhetorical questions, no generic openers or closers, no forced rule-of-three, no vague quantifiers, no unfounded judgments (signifikan, krusial, strategis). Keep bullets short and factual."
+    );
     return lines.join("\n");
   }
 

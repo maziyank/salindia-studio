@@ -25,6 +25,7 @@ import time
 import uuid
 from typing import Any, Dict, List, Optional
 
+from app.agent.antislop import ANTISLOP_RULES
 from app.agent.outline import OUTLINE_SYSTEM_PROMPT
 from app.agent.tools import ToolRegistry, get_default_tools
 from app.config import get_settings
@@ -164,8 +165,19 @@ Operating principles:
   thinking into tool calls, not chat.
 - If something fails, retry with a fix and keep going until the deck is
   finalized. Only emit a `progress` message with stage="error" if you are
-  truly blocked (e.g. a required tool is unavailable) — and still do not end
+  truly blocked (e.g. a required tool is unavailable) - and still do not end
   the turn without an explicit explanation of what is blocking you.
+
+""" + ANTISLOP_RULES + """
+
+Build-phase application:
+- Every title, bullet, label, number, caption and speaker note that appears on
+  a slide must come from the approved outline or the uploaded sources. Do not
+  add new claims, commentary, implications or "so what" statements that are not
+  already in the approved outline.
+- The design_spec.md Content Outline (section IX) and the SVG text must
+  reproduce the approved outline faithfully. You may tighten wording to fit the
+  canvas, but never change a fact, number, name, or the meaning of a claim.
 """
 
 

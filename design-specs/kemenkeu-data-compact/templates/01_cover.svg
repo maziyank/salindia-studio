@@ -11,7 +11,7 @@
   <rect id="cover-logo-card" x="976" y="112" width="248" height="248" fill="#FFFFFF" rx="8"
     data-pptx-layer="layout" data-pptx-editable="false"/>
   <image id="cover-brand-logo" x="996" y="137" width="208" height="188"
-    href="../images/kemenkeu_logo.svg" preserveAspectRatio="xMidYMid meet"
+    href="../images/kemenkeu_logo.png" preserveAspectRatio="xMidYMid meet"
     data-pptx-layer="layout" data-pptx-editable="false"/>
   <text id="cover-eyebrow" x="40" y="150" font-weight="700" letter-spacing="3" fill="#005FAC"
     font-family="Arial, Helvetica, sans-serif" font-size="12"

@@ -18,6 +18,7 @@ import json
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
+from app.agent.antislop import ANTISLOP_RULES
 from app.agent.tools import ToolRegistry
 from app.events import Event, EventType, bus
 from app.llm.base import LLMMessage, LLMProvider
@@ -143,6 +144,8 @@ Cover the full arc: an opening, the body, and a closing slide. When ready, call
 `submit_outline` EXACTLY ONCE with `title`, `narrative`, `parts` and `slides`
 (each slide carrying all the fields above). After `submit_outline` returns,
 reply with a single short line and stop - do not call any other tool.
+
+""" + ANTISLOP_RULES + """
 """
 
 
@@ -404,7 +407,9 @@ _REFINE_RULES = """Refinement rules:
   so each slide earns its place and hands off to the next.
 - Preserve the deck's language and slide count; do not add, drop, or reorder
   slides (unless the user's extra instruction explicitly asks for it).
-Return ONLY a JSON object - no prose, no markdown code fences."""
+Return ONLY a JSON object - no prose, no markdown code fences.
+
+""" + ANTISLOP_RULES
 
 REFINE_SLIDE_SYSTEM_PROMPT = (
     "You are the planning assistant of Salindia Studio, refining ONE slide of "
