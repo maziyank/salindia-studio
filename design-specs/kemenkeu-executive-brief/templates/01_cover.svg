@@ -1,25 +1,51 @@
-<?xml version='1.0' encoding='UTF-8'?>
-<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" data-pptx-master="kemenkeu_brief_cover_master" data-pptx-master-name="Kemenkeu Brief Cover" data-pptx-layout="cover" data-pptx-layout-name="Cover">
-  <ns0:rect id="cover-master-background" x="0" y="0" width="1280" height="720" fill="#FFFFFF" data-pptx-layer="master" data-pptx-editable="false" />
-  <ns0:rect id="cover-blue-panel" x="800" y="0" width="480" height="720" fill="#005FAC" data-pptx-layer="layout" data-pptx-editable="false" />
-  <ns0:rect id="cover-yellow-spine" x="792" y="0" width="8" height="720" fill="#FAB715" data-pptx-layer="layout" data-pptx-editable="false" />
-  <ns0:rect id="cover-logo-card" x="880" y="104" width="320" height="320" rx="12" fill="#FFFFFF" data-pptx-layer="layout" data-pptx-editable="false" />
-  <ns0:image id="cover-brand-logo" x="920" y="144" width="240" height="217" href="../images/kemenkeu_logo.png" preserveAspectRatio="xMidYMid meet" data-pptx-layer="layout" data-pptx-editable="false" />
-  <ns0:rect id="cover-brand-rule" x="920" y="470" width="80" height="6" fill="#FAB715" data-pptx-layer="layout" data-pptx-editable="false" />
-  <ns0:text id="cover-brand-label" x="920" y="512" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" letter-spacing="3" data-pptx-layer="layout" data-pptx-editable="false">EXECUTIVE BRIEF</ns0:text>
-  <ns0:text id="cover-brand-org" x="920" y="538" fill="#CCDFEE" font-family="Arial, Helvetica, sans-serif" font-size="12" letter-spacing="1" data-pptx-layer="layout" data-pptx-editable="false">KEMENTERIAN KEUANGAN RI</ns0:text>
-  <ns0:text id="cover-eyebrow" x="65.4" y="170" fill="#005FAC" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" letter-spacing="3" data-pptx-layer="layout" data-pptx-editable="false">KEMENTERIAN KEUANGAN REPUBLIK INDONESIA</ns0:text>
-  <ns0:rect id="cover-signal-rule" x="65.4" y="192" width="67.6" height="6" fill="#FAB715" data-pptx-layer="layout" data-pptx-editable="false" />
-  <ns0:rect id="cover-tick-blue" x="65.4" y="628" width="10" height="10" fill="#005FAC" data-pptx-layer="layout" data-pptx-editable="false" />
-  <ns0:rect id="cover-tick-yellow" x="84.4" y="628" width="10" height="10" fill="#FAB715" data-pptx-layer="layout" data-pptx-editable="false" />
-  <ns0:rect id="cover-tick-black" x="103.4" y="628" width="10" height="10" fill="#000000" data-pptx-layer="layout" data-pptx-editable="false" />
-  <ns0:g id="cover-title-slot" data-pptx-placeholder="title" data-pptx-idx="1" data-pptx-bounds="65 268 676 100">
-    <ns0:text id="cover-title-carrier" data-pptx-carrier="true" x="65.4" y="340" fill="#000000" font-family="Arial, Helvetica, sans-serif" font-size="50" font-weight="700">{{TITLE}}</ns0:text>
-  </ns0:g>
-  <ns0:g id="cover-subtitle-slot" data-pptx-placeholder="subtitle" data-pptx-idx="2" data-pptx-bounds="65 386 634 64">
-    <ns0:text id="cover-subtitle-carrier" data-pptx-carrier="true" x="65.4" y="420" fill="#333333" font-family="Arial, Helvetica, sans-serif" font-size="22">{{SUBTITLE}}</ns0:text>
-  </ns0:g>
-  <ns0:g id="cover-date-slot" data-pptx-placeholder="date" data-pptx-idx="3" data-pptx-bounds="65 486 444 40">
-    <ns0:text id="cover-date-carrier" data-pptx-carrier="true" x="65.4" y="510" fill="#666666" font-family="Arial, Helvetica, sans-serif" font-size="15">{{DATE}}</ns0:text>
-  </ns0:g>
-</ns0:svg>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720"
+  data-pptx-master="kemenkeu_brief_cover_master" data-pptx-master-name="Kemenkeu Brief Cover"
+  data-pptx-layout="cover" data-pptx-layout-name="Cover">
+  <rect id="cover-master-background" x="0" y="0" width="1280" height="720" fill="#FFFFFF"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <rect id="cover-blue-panel" x="800" y="0" width="480" height="720" fill="#005FAC"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="cover-yellow-spine" x="792" y="0" width="8" height="720" fill="#FAB715"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="cover-logo-card" x="880" y="104" width="320" height="320" rx="12" fill="#FFFFFF"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <image id="cover-brand-logo" x="920" y="144" width="240" height="217"
+    href="../images/kemenkeu_logo.svg" preserveAspectRatio="xMidYMid meet"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="cover-brand-rule" x="920" y="470" width="80" height="6" fill="#FAB715"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <text id="cover-brand-label" x="920" y="512" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif"
+    font-size="13" font-weight="700" letter-spacing="3"
+    data-pptx-layer="layout" data-pptx-editable="false">EXECUTIVE BRIEF</text>
+  <text id="cover-brand-org" x="920" y="538" fill="#CCDFEE" font-family="Arial, Helvetica, sans-serif"
+    font-size="12" letter-spacing="1"
+    data-pptx-layer="layout" data-pptx-editable="false">KEMENTERIAN KEUANGAN RI</text>
+  <text id="cover-eyebrow" x="96" y="170" fill="#005FAC" font-family="Arial, Helvetica, sans-serif"
+    font-size="14" font-weight="700" letter-spacing="3"
+    data-pptx-layer="layout" data-pptx-editable="false">KEMENTERIAN KEUANGAN REPUBLIK INDONESIA</text>
+  <rect id="cover-signal-rule" x="96" y="192" width="64" height="6" fill="#FAB715"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="cover-tick-blue" x="96" y="628" width="10" height="10" fill="#005FAC"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="cover-tick-yellow" x="114" y="628" width="10" height="10" fill="#FAB715"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="cover-tick-black" x="132" y="628" width="10" height="10" fill="#000000"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <g id="cover-title-slot" data-pptx-placeholder="title" data-pptx-idx="1"
+    data-pptx-bounds="96 268 640 100">
+    <text id="cover-title-carrier" data-pptx-carrier="true" x="96" y="340"
+      fill="#000000" font-family="Arial, Helvetica, sans-serif" font-size="50"
+      font-weight="700">{{TITLE}}</text>
+  </g>
+  <g id="cover-subtitle-slot" data-pptx-placeholder="subtitle" data-pptx-idx="2"
+    data-pptx-bounds="96 386 600 64">
+    <text id="cover-subtitle-carrier" data-pptx-carrier="true" x="96" y="420"
+      fill="#333333" font-family="Arial, Helvetica, sans-serif" font-size="22">{{SUBTITLE}}</text>
+  </g>
+  <g id="cover-date-slot" data-pptx-placeholder="date" data-pptx-idx="3"
+    data-pptx-bounds="96 486 420 40">
+    <text id="cover-date-carrier" data-pptx-carrier="true" x="96" y="510"
+      fill="#666666" font-family="Arial, Helvetica, sans-serif" font-size="15">{{DATE}}</text>
+  </g>
+</svg>

@@ -1,16 +1,32 @@
-<?xml version='1.0' encoding='UTF-8'?>
-<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" data-pptx-master="kemenkeu_brief_cover_master" data-pptx-master-name="Kemenkeu Brief Cover" data-pptx-layout="ending" data-pptx-layout-name="Closing">
-  <ns0:rect id="cover-master-background" x="0" y="0" width="1280" height="720" fill="#FFFFFF" data-pptx-layer="master" data-pptx-editable="false" />
-  <ns0:rect id="ending-blue-canvas" x="0" y="0" width="1280" height="720" fill="#005FAC" data-pptx-layer="layout" data-pptx-editable="false" />
-  <ns0:rect id="ending-logo-card" x="65.4" y="80" width="180" height="180" rx="12" fill="#FFFFFF" data-pptx-layer="layout" data-pptx-editable="false" />
-  <ns0:image id="ending-brand-logo" x="86.5" y="107" width="147.9" height="126" href="../images/kemenkeu_logo.png" preserveAspectRatio="xMidYMid meet" data-pptx-layer="layout" data-pptx-editable="false" />
-  <ns0:rect id="ending-signal-rule" x="65.4" y="316" width="76.1" height="6" fill="#FAB715" data-pptx-layer="layout" data-pptx-editable="false" />
-  <ns0:rect id="ending-bottom-rule" x="65.4" y="640" width="1149.3" height="2" fill="#FAB715" data-pptx-layer="layout" data-pptx-editable="false" />
-  <ns0:text id="ending-org" x="1214.6" y="680" text-anchor="end" fill="#CCDFEE" font-family="Arial, Helvetica, sans-serif" font-size="11" letter-spacing="2" data-pptx-layer="layout" data-pptx-editable="false">KEMENTERIAN KEUANGAN REPUBLIK INDONESIA</ns0:text>
-  <ns0:g id="ending-message-slot" data-pptx-placeholder="body" data-pptx-idx="1" data-pptx-bounds="65 346 951 150">
-    <ns0:text id="ending-message-carrier" data-pptx-carrier="true" x="65.4" y="410" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="700">{{CLOSING_MESSAGE}}</ns0:text>
-  </ns0:g>
-  <ns0:g id="ending-contact-slot" data-pptx-placeholder="body" data-pptx-idx="2" data-pptx-bounds="65 520 761 60">
-    <ns0:text id="ending-contact-carrier" data-pptx-carrier="true" x="65.4" y="552" fill="#CCDFEE" font-family="Arial, Helvetica, sans-serif" font-size="17">{{CONTACT_LINE}}</ns0:text>
-  </ns0:g>
-</ns0:svg>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720"
+  data-pptx-master="kemenkeu_brief_cover_master" data-pptx-master-name="Kemenkeu Brief Cover"
+  data-pptx-layout="ending" data-pptx-layout-name="Closing">
+  <rect id="ending-master-background" x="0" y="0" width="1280" height="720" fill="#FFFFFF"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <rect id="ending-blue-canvas" x="0" y="0" width="1280" height="720" fill="#005FAC"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="ending-logo-card" x="96" y="80" width="180" height="180" rx="12" fill="#FFFFFF"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <image id="ending-brand-logo" x="116" y="107" width="140" height="126"
+    href="../images/kemenkeu_logo.svg" preserveAspectRatio="xMidYMid meet"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="ending-signal-rule" x="96" y="316" width="72" height="6" fill="#FAB715"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="ending-bottom-rule" x="96" y="640" width="1088" height="2" fill="#FAB715"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <text id="ending-org" x="1184" y="680" text-anchor="end" fill="#CCDFEE"
+    font-family="Arial, Helvetica, sans-serif" font-size="11" letter-spacing="2"
+    data-pptx-layer="layout" data-pptx-editable="false">KEMENTERIAN KEUANGAN REPUBLIK INDONESIA</text>
+  <g id="ending-message-slot" data-pptx-placeholder="body" data-pptx-idx="1"
+    data-pptx-bounds="96 346 900 150">
+    <text id="ending-message-carrier" data-pptx-carrier="true" x="96" y="410"
+      fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="40"
+      font-weight="700">{{CLOSING_MESSAGE}}</text>
+  </g>
+  <g id="ending-contact-slot" data-pptx-placeholder="body" data-pptx-idx="2"
+    data-pptx-bounds="96 520 720 60">
+    <text id="ending-contact-carrier" data-pptx-carrier="true" x="96" y="552"
+      fill="#CCDFEE" font-family="Arial, Helvetica, sans-serif" font-size="17">{{CONTACT_LINE}}</text>
+  </g>
+</svg>
