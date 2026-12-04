@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "defaults": {
+    "animation": { "trigger": "after-previous", "duration": 0.45, "stagger": 0.2 }
+  },
+  "slides": {
+    "01_cover": {
+      "groups": {
+        "cover-brand-logo": { "effect": "entrance_fade", "order": 1, "duration": 0.6 },
+        "cover-title-slot": { "effect": "entrance_fade", "order": 2, "duration": 0.5 },
+        "cover-subtitle-slot": { "effect": "entrance_fade", "order": 3, "duration": 0.4 },
+        "cover-course-slot": { "effect": "entrance_fade", "order": 4, "duration": 0.3 },
+        "cover-date-slot": { "effect": "entrance_fade", "order": 5, "duration": 0.3 },
+        "cover-lecturer-slot": { "effect": "entrance_fade", "order": 6, "duration": 0.4 },
+        "cover-affiliation-slot": { "effect": "entrance_fade", "order": 7, "duration": 0.3 }
+      }
+    },
+    "02_agenda": {
+      "groups": {
+        "agenda-label-1-slot": { "effect": "entrance_fade", "order": 1, "duration": 0.3 },
+        "agenda-label-2-slot": { "effect": "entrance_fade", "order": 2, "duration": 0.3 },
+        "agenda-label-3-slot": { "effect": "entrance_fade", "order": 3, "duration": 0.3 },
+        "agenda-label-4-slot": { "effect": "entrance_fade", "order": 4, "duration": 0.3 },
+        "agenda-label-5-slot": { "effect": "entrance_fade", "order": 5, "duration": 0.3 },
+        "agenda-current-title-slot": { "effect": "entrance_fade", "order": 6, "delay": 0.15, "duration": 0.5 },
+        "agenda-current-body-slot": { "effect": "entrance_fade", "order": 7, "duration": 0.4 }
+      }
+    },
+    "03_section": {
+      "groups": {
+        "section-number-slot": { "effect": "entrance_fade", "order": 1, "duration": 0.5 },
+        "section-title-slot": { "effect": "entrance_fade", "order": 2, "duration": 0.5 },
+        "section-desc-slot": { "effect": "entrance_fade", "order": 3, "duration": 0.4 }
+      }
+    },
+    "04_content": {
+      "groups": {
+        "content-title-slot": { "effect": "entrance_fade", "order": 1, "duration": 0.4 },
+        "content-object-slot": { "effect": "entrance_fade", "order": 2, "duration": 0.5 },
+        "content-takeaway-slot": { "effect": "entrance_fade", "order": 3, "delay": 0.2, "duration": 0.4 }
+      }
+    },
+    "04a_example": {
+      "groups": {
+        "example-title-slot": { "effect": "entrance_fade", "order": 1, "duration": 0.4 },
+        "example-question-slot": { "effect": "entrance_fade", "order": 2, "duration": 0.4 },
+        "example-step-1-title-slot": { "effect": "entrance_fade", "order": 3, "duration": 0.3 },
+        "example-step-1-body-slot": { "effect": "entrance_fade", "order": 4, "duration": 0.3 },
+        "example-step-2-title-slot": { "effect": "entrance_fade", "order": 5, "duration": 0.3 },
+        "example-step-2-body-slot": { "effect": "entrance_fade", "order": 6, "duration": 0.3 },
+        "example-step-3-title-slot": { "effect": "entrance_fade", "order": 7, "duration": 0.3 },
+        "example-step-3-body-slot": { "effect": "entrance_fade", "order": 8, "duration": 0.3 }
+      }
+    },
+    "04b_comparison": {
+      "groups": {
+        "comparison-title-slot": { "effect": "entrance_fade", "order": 1, "duration": 0.4 },
+        "comparison-row-1-label-slot": { "effect": "entrance_fade", "order": 2, "duration": 0.3 },
+        "comparison-row-2-label-slot": { "effect": "entrance_fade", "order": 3, "duration": 0.3 },
+        "comparison-row-3-label-slot": { "effect": "entrance_fade", "order": 4, "duration": 0.3 },
+        "comparison-row-4-label-slot": { "effect": "entrance_fade", "order": 5, "duration": 0.3 },
+        "comparison-row-5-label-slot": { "effect": "entrance_fade", "order": 6, "duration": 0.3 }
+      }
+    },
+    "05_summary": {
+      "groups": {
+        "summary-title-slot": { "effect": "entrance_fade", "order": 1, "duration": 0.4 },
+        "summary-text-1-slot": { "effect": "entrance_fade", "order": 2, "duration": 0.35 },
+        "summary-text-2-slot": { "effect": "entrance_fade", "order": 3, "duration": 0.35 },
+        "summary-text-3-slot": { "effect": "entrance_fade", "order": 4, "duration": 0.35 },
+        "summary-text-4-slot": { "effect": "entrance_fade", "order": 5, "duration": 0.35 }
+      }
+    },
+    "06_closing": {
+      "groups": {
+        "closing-brand-logo": { "effect": "entrance_fade", "order": 1, "duration": 0.5 },
+        "closing-message-slot": { "effect": "entrance_fade", "order": 2, "duration": 0.6 },
+        "closing-contact-slot": { "effect": "entrance_fade", "order": 3, "delay": 0.2, "duration": 0.4 },
+        "closing-question-slot": { "effect": "entrance_fade", "order": 4, "duration": 0.4 }
+      }
+    }
+  }
+}

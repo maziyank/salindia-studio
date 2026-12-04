@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720"
+  data-pptx-master="kemenkeu_lecture_master" data-pptx-master-name="Kemenkeu Lecture"
+  data-pptx-layout="content_comparison" data-pptx-layout-name="Aspect Comparison">
+  <rect id="body-master-background" x="0" y="0" width="1280" height="720" fill="#FFFFFF"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <rect id="body-master-top-rule" x="0" y="0" width="1280" height="6" fill="#005FAC"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <rect id="body-master-top-signal" x="0" y="6" width="120" height="3" fill="#FAB715"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <line id="body-master-footer-rule" x1="80" y1="672" x2="1200" y2="672" stroke="#E4E9F0"
+    stroke-width="1.1" data-pptx-layer="master" data-pptx-editable="false"/>
+  <rect id="comparison-signal" x="80" y="164" width="59.2" height="4" fill="#FAB715"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="comparison-head" x="80" y="188" width="1120" height="52" fill="#001322"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <line id="comparison-row-rule-1" x1="80" y1="302" x2="1200" y2="302" stroke="#E4E9F0"
+    stroke-width="1.1" data-pptx-layer="layout" data-pptx-editable="false"/>
+  <line id="comparison-row-rule-2" x1="80" y1="386" x2="1200" y2="386" stroke="#E4E9F0"
+    stroke-width="1.1" data-pptx-layer="layout" data-pptx-editable="false"/>
+  <line id="comparison-row-rule-3" x1="80" y1="470" x2="1200" y2="470" stroke="#E4E9F0"
+    stroke-width="1.1" data-pptx-layer="layout" data-pptx-editable="false"/>
+  <line id="comparison-row-rule-4" x1="80" y1="554" x2="1200" y2="554" stroke="#E4E9F0"
+    stroke-width="1.1" data-pptx-layer="layout" data-pptx-editable="false"/>
+  <line id="comparison-foot-rule" x1="80" y1="638" x2="1200" y2="638" stroke="#111111"
+    stroke-width="2.1" data-pptx-layer="layout" data-pptx-editable="false"/>
+  <g id="comparison-section-slot" data-pptx-placeholder="body" data-pptx-idx="1"
+    data-pptx-bounds="80 80 700 24">
+    <text id="comparison-section-slot-carrier" data-pptx-carrier="true" x="80" y="96" font-weight="700" letter-spacing="3"
+      fill="#005FAC" font-family="Arial, Helvetica, sans-serif" font-size="12">{{SECTION_NAME}}</text>
+  </g>
+  <g id="comparison-title-slot" data-pptx-placeholder="title" data-pptx-idx="2"
+    data-pptx-bounds="80 116 1120 48">
+    <text id="comparison-title-slot-carrier" data-pptx-carrier="true" x="80" y="148" font-weight="700"
+      fill="#111111" font-family="Arial, Helvetica, sans-serif" font-size="30">{{PAGE_TITLE}}</text>
+  </g>
+  <g id="comparison-col-1-slot" data-pptx-placeholder="body" data-pptx-idx="3"
+    data-pptx-bounds="110 200 400 28">
+    <text id="comparison-col-1-slot-carrier" data-pptx-carrier="true" x="110" y="222" font-weight="700"
+      fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="15">{{COL_1}}</text>
+  </g>
+  <g id="comparison-col-2-slot" data-pptx-placeholder="body" data-pptx-idx="4"
+    data-pptx-bounds="548 200 314 28">
+    <text id="comparison-col-2-slot-carrier" data-pptx-carrier="true" x="548" y="222" font-weight="700"
+      fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="15">{{COL_2}}</text>
+  </g>
+  <g id="comparison-col-3-slot" data-pptx-placeholder="body" data-pptx-idx="5"
+    data-pptx-bounds="880 200 290 28">
+    <text id="comparison-col-3-slot-carrier" data-pptx-carrier="true" x="880" y="222" font-weight="700"
+      fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="15">{{COL_3}}</text>
+  </g>
+  <g id="comparison-row-1-label-slot" data-pptx-placeholder="body" data-pptx-idx="6"
+    data-pptx-bounds="110 246 400 40">
+    <text id="comparison-row-1-label-slot-carrier" data-pptx-carrier="true" x="110" y="274" font-weight="700"
+      fill="#111111" font-family="Arial, Helvetica, sans-serif" font-size="15">{{ROW_1}}</text>
+  </g>
+  <g id="comparison-row-1-col-2-slot" data-pptx-placeholder="body" data-pptx-idx="7"
+    data-pptx-bounds="548 246 314 48">
+    <text id="comparison-row-1-col-2-slot-carrier" data-pptx-carrier="true" x="548" y="270"
+      fill="#333333" font-family="Arial, Helvetica, sans-serif" font-size="14">{{CELL_12}}</text>
+  </g>
+  <g id="comparison-row-1-col-3-slot" data-pptx-placeholder="body" data-pptx-idx="8"
+    data-pptx-bounds="880 246 290 48">
+    <text id="comparison-row-1-col-3-slot-carrier" data-pptx-carrier="true" x="880" y="270"
+      fill="#333333" font-family="Arial, Helvetica, sans-serif" font-size="14">{{CELL_13}}</text>
+  </g>
+  <g id="comparison-row-2-label-slot" data-pptx-placeholder="body" data-pptx-idx="9"
+    data-pptx-bounds="110 330 400 40">
+    <text id="comparison-row-2-label-slot-carrier" data-pptx-carrier="true" x="110" y="358" font-weight="700"
+      fill="#111111" font-family="Arial, Helvetica, sans-serif" font-size="15">{{ROW_2}}</text>
+  </g>
+  <g id="comparison-row-2-col-2-slot" data-pptx-placeholder="body" data-pptx-idx="10"
+    data-pptx-bounds="548 330 314 48">
+    <text id="comparison-row-2-col-2-slot-carrier" data-pptx-carrier="true" x="548" y="354"
+      fill="#333333" font-family="Arial, Helvetica, sans-serif" font-size="14">{{CELL_22}}</text>
+  </g>
+  <g id="comparison-row-2-col-3-slot" data-pptx-placeholder="body" data-pptx-idx="11"
+    data-pptx-bounds="880 330 290 48">
+    <text id="comparison-row-2-col-3-slot-carrier" data-pptx-carrier="true" x="880" y="354"
+      fill="#333333" font-family="Arial, Helvetica, sans-serif" font-size="14">{{CELL_23}}</text>
+  </g>
+  <g id="comparison-row-3-label-slot" data-pptx-placeholder="body" data-pptx-idx="12"
+    data-pptx-bounds="110 414 400 40">
+    <text id="comparison-row-3-label-slot-carrier" data-pptx-carrier="true" x="110" y="442" font-weight="700"
+      fill="#111111" font-family="Arial, Helvetica, sans-serif" font-size="15">{{ROW_3}}</text>
+  </g>
+  <g id="comparison-row-3-col-2-slot" data-pptx-placeholder="body" data-pptx-idx="13"
+    data-pptx-bounds="548 414 314 48">
+    <text id="comparison-row-3-col-2-slot-carrier" data-pptx-carrier="true" x="548" y="438"
+      fill="#333333" font-family="Arial, Helvetica, sans-serif" font-size="14">{{CELL_32}}</text>
+  </g>
+  <g id="comparison-row-3-col-3-slot" data-pptx-placeholder="body" data-pptx-idx="14"
+    data-pptx-bounds="880 414 290 48">
+    <text id="comparison-row-3-col-3-slot-carrier" data-pptx-carrier="true" x="880" y="438"
+      fill="#333333" font-family="Arial, Helvetica, sans-serif" font-size="14">{{CELL_33}}</text>
+  </g>
+  <g id="comparison-row-4-label-slot" data-pptx-placeholder="body" data-pptx-idx="15"
+    data-pptx-bounds="110 498 400 40">
+    <text id="comparison-row-4-label-slot-carrier" data-pptx-carrier="true" x="110" y="526" font-weight="700"
+      fill="#111111" font-family="Arial, Helvetica, sans-serif" font-size="15">{{ROW_4}}</text>
+  </g>
+  <g id="comparison-row-4-col-2-slot" data-pptx-placeholder="body" data-pptx-idx="16"
+    data-pptx-bounds="548 498 314 48">
+    <text id="comparison-row-4-col-2-slot-carrier" data-pptx-carrier="true" x="548" y="522"
+      fill="#333333" font-family="Arial, Helvetica, sans-serif" font-size="14">{{CELL_42}}</text>
+  </g>
+  <g id="comparison-row-4-col-3-slot" data-pptx-placeholder="body" data-pptx-idx="17"
+    data-pptx-bounds="880 498 290 48">
+    <text id="comparison-row-4-col-3-slot-carrier" data-pptx-carrier="true" x="880" y="522"
+      fill="#333333" font-family="Arial, Helvetica, sans-serif" font-size="14">{{CELL_43}}</text>
+  </g>
+  <g id="comparison-row-5-label-slot" data-pptx-placeholder="body" data-pptx-idx="18"
+    data-pptx-bounds="110 582 400 40">
+    <text id="comparison-row-5-label-slot-carrier" data-pptx-carrier="true" x="110" y="610" font-weight="700"
+      fill="#111111" font-family="Arial, Helvetica, sans-serif" font-size="15">{{ROW_5}}</text>
+  </g>
+  <g id="comparison-row-5-col-2-slot" data-pptx-placeholder="body" data-pptx-idx="19"
+    data-pptx-bounds="548 582 314 48">
+    <text id="comparison-row-5-col-2-slot-carrier" data-pptx-carrier="true" x="548" y="606"
+      fill="#333333" font-family="Arial, Helvetica, sans-serif" font-size="14">{{CELL_52}}</text>
+  </g>
+  <g id="comparison-row-5-col-3-slot" data-pptx-placeholder="body" data-pptx-idx="20"
+    data-pptx-bounds="880 582 290 48">
+    <text id="comparison-row-5-col-3-slot-carrier" data-pptx-carrier="true" x="880" y="606"
+      fill="#333333" font-family="Arial, Helvetica, sans-serif" font-size="14">{{CELL_53}}</text>
+  </g>
+  <g id="comparison-source-slot" data-pptx-placeholder="footer" data-pptx-idx="21"
+    data-pptx-bounds="80 682 676 28">
+    <text id="comparison-source-slot-carrier" data-pptx-carrier="true" x="80" y="696"
+      fill="#999999" font-family="Arial, Helvetica, sans-serif" font-size="11">{{SOURCE}}</text>
+  </g>
+  <g id="comparison-slide-number-slot" data-pptx-placeholder="slide-number" data-pptx-idx="22"
+    data-pptx-bounds="1115 682 85 28">
+    <text id="comparison-slide-number-slot-carrier" data-pptx-carrier="true" x="1200" y="696" text-anchor="end"
+      fill="#999999" font-family="Arial, Helvetica, sans-serif" font-size="11">{{PAGE_NUM}}</text>
+  </g>
+</svg>

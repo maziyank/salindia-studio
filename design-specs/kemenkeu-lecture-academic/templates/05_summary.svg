@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720"
+  data-pptx-master="kemenkeu_lecture_master" data-pptx-master-name="Kemenkeu Lecture"
+  data-pptx-layout="summary" data-pptx-layout-name="Key Takeaways">
+  <rect id="body-master-background" x="0" y="0" width="1280" height="720" fill="#FFFFFF"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <rect id="body-master-top-rule" x="0" y="0" width="1280" height="6" fill="#005FAC"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <rect id="body-master-top-signal" x="0" y="6" width="120" height="3" fill="#FAB715"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <line id="body-master-footer-rule" x1="80" y1="672" x2="1200" y2="672" stroke="#E4E9F0"
+    stroke-width="1.1" data-pptx-layer="master" data-pptx-editable="false"/>
+  <rect id="summary-signal" x="80" y="164" width="59.2" height="4" fill="#FAB715"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <line id="summary-rule-1" x1="80" y1="312" x2="1200" y2="312" stroke="#E4E9F0"
+    stroke-width="1.1" data-pptx-layer="layout" data-pptx-editable="false"/>
+  <line id="summary-rule-2" x1="80" y1="412" x2="1200" y2="412" stroke="#E4E9F0"
+    stroke-width="1.1" data-pptx-layer="layout" data-pptx-editable="false"/>
+  <line id="summary-rule-3" x1="80" y1="512" x2="1200" y2="512" stroke="#E4E9F0"
+    stroke-width="1.1" data-pptx-layer="layout" data-pptx-editable="false"/>
+  <line id="summary-rule-4" x1="80" y1="612" x2="1200" y2="612" stroke="#E4E9F0"
+    stroke-width="1.1" data-pptx-layer="layout" data-pptx-editable="false"/>
+  <g id="summary-section-slot" data-pptx-placeholder="body" data-pptx-idx="1"
+    data-pptx-bounds="80 80 700 24">
+    <text id="summary-section-slot-carrier" data-pptx-carrier="true" x="80" y="96" font-weight="700" letter-spacing="3"
+      fill="#005FAC" font-family="Arial, Helvetica, sans-serif" font-size="12">{{SECTION_NAME}}</text>
+  </g>
+  <g id="summary-title-slot" data-pptx-placeholder="title" data-pptx-idx="2"
+    data-pptx-bounds="80 116 1120 48">
+    <text id="summary-title-slot-carrier" data-pptx-carrier="true" x="80" y="148" font-weight="700"
+      fill="#111111" font-family="Arial, Helvetica, sans-serif" font-size="30">{{PAGE_TITLE}}</text>
+  </g>
+  <g id="summary-num-1-slot" data-pptx-placeholder="body" data-pptx-idx="3"
+    data-pptx-bounds="80 196 120 52">
+    <text id="summary-num-1-slot-carrier" data-pptx-carrier="true" x="80" y="236" font-weight="700"
+      fill="#005FAC" font-family="Arial, Helvetica, sans-serif" font-size="32">{{NUM_1}}</text>
+  </g>
+  <g id="summary-text-1-slot" data-pptx-placeholder="body" data-pptx-idx="4"
+    data-pptx-bounds="440 202 960 92">
+    <text id="summary-text-1-slot-carrier" data-pptx-carrier="true" x="440" y="228" font-weight="700"
+      fill="#111111" font-family="Arial, Helvetica, sans-serif" font-size="18">{{POINT_1}}</text>
+  </g>
+  <g id="summary-num-2-slot" data-pptx-placeholder="body" data-pptx-idx="5"
+    data-pptx-bounds="80 296 120 52">
+    <text id="summary-num-2-slot-carrier" data-pptx-carrier="true" x="80" y="336" font-weight="700"
+      fill="#005FAC" font-family="Arial, Helvetica, sans-serif" font-size="32">{{NUM_2}}</text>
+  </g>
+  <g id="summary-text-2-slot" data-pptx-placeholder="body" data-pptx-idx="6"
+    data-pptx-bounds="440 302 960 92">
+    <text id="summary-text-2-slot-carrier" data-pptx-carrier="true" x="440" y="328" font-weight="700"
+      fill="#111111" font-family="Arial, Helvetica, sans-serif" font-size="18">{{POINT_2}}</text>
+  </g>
+  <g id="summary-num-3-slot" data-pptx-placeholder="body" data-pptx-idx="7"
+    data-pptx-bounds="80 396 120 52">
+    <text id="summary-num-3-slot-carrier" data-pptx-carrier="true" x="80" y="436" font-weight="700"
+      fill="#005FAC" font-family="Arial, Helvetica, sans-serif" font-size="32">{{NUM_3}}</text>
+  </g>
+  <g id="summary-text-3-slot" data-pptx-placeholder="body" data-pptx-idx="8"
+    data-pptx-bounds="440 402 960 92">
+    <text id="summary-text-3-slot-carrier" data-pptx-carrier="true" x="440" y="428" font-weight="700"
+      fill="#111111" font-family="Arial, Helvetica, sans-serif" font-size="18">{{POINT_3}}</text>
+  </g>
+  <g id="summary-num-4-slot" data-pptx-placeholder="body" data-pptx-idx="9"
+    data-pptx-bounds="80 496 120 52">
+    <text id="summary-num-4-slot-carrier" data-pptx-carrier="true" x="80" y="536" font-weight="700"
+      fill="#FAB715" font-family="Arial, Helvetica, sans-serif" font-size="32">{{NUM_4}}</text>
+  </g>
+  <g id="summary-text-4-slot" data-pptx-placeholder="body" data-pptx-idx="10"
+    data-pptx-bounds="440 502 960 92">
+    <text id="summary-text-4-slot-carrier" data-pptx-carrier="true" x="440" y="528" font-weight="700"
+      fill="#111111" font-family="Arial, Helvetica, sans-serif" font-size="18">{{POINT_4}}</text>
+  </g>
+  <g id="summary-source-slot" data-pptx-placeholder="footer" data-pptx-idx="11"
+    data-pptx-bounds="80 682 676 28">
+    <text id="summary-source-slot-carrier" data-pptx-carrier="true" x="80" y="696"
+      fill="#999999" font-family="Arial, Helvetica, sans-serif" font-size="11">{{SOURCE}}</text>
+  </g>
+  <g id="summary-slide-number-slot" data-pptx-placeholder="slide-number" data-pptx-idx="12"
+    data-pptx-bounds="1115 682 85 28">
+    <text id="summary-slide-number-slot-carrier" data-pptx-carrier="true" x="1200" y="696" text-anchor="end"
+      fill="#999999" font-family="Arial, Helvetica, sans-serif" font-size="11">{{PAGE_NUM}}</text>
+  </g>
+</svg>

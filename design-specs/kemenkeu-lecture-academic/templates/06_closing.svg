@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720"
+  data-pptx-master="kemenkeu_lecture_cover_master" data-pptx-master-name="Kemenkeu Lecture Cover"
+  data-pptx-layout="closing" data-pptx-layout-name="Closing and Q&amp;A">
+  <rect id="cover-master-background" x="0" y="0" width="1280" height="720" fill="#FFFFFF"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <rect id="closing-blue-block" x="0" y="0" width="1280" height="456" fill="#005FAC"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="closing-yellow-rule" x="0" y="456" width="1280" height="8" fill="#FAB715"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="closing-logo-plate" x="80" y="72" width="128" height="128" fill="#FFFFFF"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <image id="closing-brand-logo" x="96" y="84" width="96" height="104"
+    href="../images/kemenkeu_logo.png" preserveAspectRatio="xMidYMid meet"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <text id="closing-kicker" x="80" y="256" font-weight="700" letter-spacing="4" fill="#CCDFEE"
+    font-family="Arial, Helvetica, sans-serif" font-size="12"
+    data-pptx-layer="layout" data-pptx-editable="false">TERIMA KASIH</text>
+  <rect id="closing-signal" x="80" y="274" width="59.2" height="4" fill="#FAB715"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <text id="closing-org" x="80" y="560" font-weight="700" letter-spacing="2" fill="#333333"
+    font-family="Arial, Helvetica, sans-serif" font-size="11"
+    data-pptx-layer="layout" data-pptx-editable="false">KEMENTERIAN KEUANGAN REPUBLIK INDONESIA</text>
+  <text id="closing-org-sub" x="80" y="582" letter-spacing="2" fill="#666666"
+    font-family="Arial, Helvetica, sans-serif" font-size="11"
+    data-pptx-layer="layout" data-pptx-editable="false">BADAN PENDIDIKAN DAN PELATIHAN KEUANGAN</text>
+  <rect id="closing-question-block" x="872" y="504" width="328" height="128" fill="#F7F9FC"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="closing-question-edge" x="872" y="504" width="6" height="128" fill="#FAB715"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <g id="closing-message-slot" data-pptx-placeholder="body" data-pptx-idx="1"
+    data-pptx-bounds="80 300 1040 132">
+    <text id="closing-message-slot-carrier" data-pptx-carrier="true" x="80" y="356" font-weight="700"
+      fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="40">{{CLOSING_MESSAGE}}</text>
+  </g>
+  <g id="closing-contact-slot" data-pptx-placeholder="body" data-pptx-idx="2"
+    data-pptx-bounds="80 620 720 40">
+    <text id="closing-contact-slot-carrier" data-pptx-carrier="true" x="80" y="644"
+      fill="#666666" font-family="Arial, Helvetica, sans-serif" font-size="14">{{CONTACT_LINE}}</text>
+  </g>
+  <g id="closing-question-slot" data-pptx-placeholder="body" data-pptx-idx="3"
+    data-pptx-bounds="904 520 272 96">
+    <text id="closing-question-slot-carrier" data-pptx-carrier="true" x="904" y="544" font-weight="700"
+      letter-spacing="2" fill="#005FAC" font-family="Arial, Helvetica, sans-serif" font-size="11">{{QUESTION_PROMPT}}</text>
+  </g>
+</svg>

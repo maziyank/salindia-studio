@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720"
+  data-pptx-master="kemenkeu_lecture_master" data-pptx-master-name="Kemenkeu Lecture"
+  data-pptx-layout="agenda" data-pptx-layout-name="Agenda Outline">
+  <rect id="body-master-background" x="0" y="0" width="1280" height="720" fill="#FFFFFF"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <rect id="body-master-top-rule" x="0" y="0" width="1280" height="6" fill="#005FAC"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <rect id="body-master-top-signal" x="0" y="6" width="120" height="3" fill="#FAB715"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <line id="body-master-footer-rule" x1="80" y1="672" x2="1200" y2="672" stroke="#E4E9F0"
+    stroke-width="1.1" data-pptx-layer="master" data-pptx-editable="false"/>
+  <text id="agenda-kicker" x="80" y="96" font-weight="700" letter-spacing="4" fill="#005FAC"
+    font-family="Arial, Helvetica, sans-serif" font-size="12"
+    data-pptx-layer="layout" data-pptx-editable="false">SUSUNAN PERKULIAHAN</text>
+  <rect id="agenda-signal" x="80" y="112" width="59.2" height="4" fill="#FAB715"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <line id="agenda-head-rule" x1="80" y1="176" x2="1200" y2="176" stroke="#E4E9F0"
+    stroke-width="1.1" data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="agenda-current" x="568" y="196" width="632" height="436" fill="#F7F9FC"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="agenda-current-edge" x="568" y="196" width="6" height="436" fill="#005FAC"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="agenda-num-rule-1" x="80" y="214" width="24" height="3" fill="#FAB715"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="agenda-num-rule-2" x="80" y="284" width="24" height="3" fill="#FAB715"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="agenda-num-rule-3" x="80" y="354" width="24" height="3" fill="#FAB715"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="agenda-num-rule-4" x="80" y="424" width="24" height="3" fill="#FAB715"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="agenda-num-rule-5" x="80" y="494" width="24" height="3" fill="#FAB715"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <line id="agenda-rule-1" x1="80" y1="256" x2="544" y2="256" stroke="#E4E9F0"
+    stroke-width="1.1" data-pptx-layer="layout" data-pptx-editable="false"/>
+  <line id="agenda-rule-2" x1="80" y1="326" x2="544" y2="326" stroke="#E4E9F0"
+    stroke-width="1.1" data-pptx-layer="layout" data-pptx-editable="false"/>
+  <line id="agenda-rule-3" x1="80" y1="396" x2="544" y2="396" stroke="#E4E9F0"
+    stroke-width="1.1" data-pptx-layer="layout" data-pptx-editable="false"/>
+  <line id="agenda-rule-4" x1="80" y1="466" x2="544" y2="466" stroke="#E4E9F0"
+    stroke-width="1.1" data-pptx-layer="layout" data-pptx-editable="false"/>
+  <line id="agenda-rule-5" x1="80" y1="536" x2="544" y2="536" stroke="#E4E9F0"
+    stroke-width="1.1" data-pptx-layer="layout" data-pptx-editable="false"/>
+  <text id="agenda-current-kicker" x="600" y="236" font-weight="700" letter-spacing="3" fill="#005FAC"
+    font-family="Arial, Helvetica, sans-serif" font-size="11"
+    data-pptx-layer="layout" data-pptx-editable="false">SESI SAAT INI</text>
+  <g id="agenda-title-slot" data-pptx-placeholder="title" data-pptx-idx="1"
+    data-pptx-bounds="80 136 460 40">
+    <text id="agenda-title-slot-carrier" data-pptx-carrier="true" x="80" y="164" font-weight="700"
+      fill="#111111" font-family="Arial, Helvetica, sans-serif" font-size="26">{{AGENDA_TITLE}}</text>
+  </g>
+  <g id="agenda-num-1-slot" data-pptx-placeholder="body" data-pptx-idx="2"
+    data-pptx-bounds="80 226 96 24">
+    <text id="agenda-num-1-slot-carrier" data-pptx-carrier="true" x="80" y="246" font-weight="700"
+      fill="#005FAC" font-family="Arial, Helvetica, sans-serif" font-size="16">{{NUM_1}}</text>
+  </g>
+  <g id="agenda-label-1-slot" data-pptx-placeholder="body" data-pptx-idx="3"
+    data-pptx-bounds="190 214 354 38">
+    <text id="agenda-label-1-slot-carrier" data-pptx-carrier="true" x="190" y="240" font-weight="700"
+      fill="#111111" font-family="Arial, Helvetica, sans-serif" font-size="17">{{LABEL_1}}</text>
+  </g>
+  <g id="agenda-num-2-slot" data-pptx-placeholder="body" data-pptx-idx="4"
+    data-pptx-bounds="80 296 96 24">
+    <text id="agenda-num-2-slot-carrier" data-pptx-carrier="true" x="80" y="316" font-weight="700"
+      fill="#005FAC" font-family="Arial, Helvetica, sans-serif" font-size="16">{{NUM_2}}</text>
+  </g>
+  <g id="agenda-label-2-slot" data-pptx-placeholder="body" data-pptx-idx="5"
+    data-pptx-bounds="190 284 354 38">
+    <text id="agenda-label-2-slot-carrier" data-pptx-carrier="true" x="190" y="310" font-weight="700"
+      fill="#111111" font-family="Arial, Helvetica, sans-serif" font-size="17">{{LABEL_2}}</text>
+  </g>
+  <g id="agenda-num-3-slot" data-pptx-placeholder="body" data-pptx-idx="6"
+    data-pptx-bounds="80 366 96 24">
+    <text id="agenda-num-3-slot-carrier" data-pptx-carrier="true" x="80" y="386" font-weight="700"
+      fill="#005FAC" font-family="Arial, Helvetica, sans-serif" font-size="16">{{NUM_3}}</text>
+  </g>
+  <g id="agenda-label-3-slot" data-pptx-placeholder="body" data-pptx-idx="7"
+    data-pptx-bounds="190 354 354 38">
+    <text id="agenda-label-3-slot-carrier" data-pptx-carrier="true" x="190" y="380" font-weight="700"
+      fill="#111111" font-family="Arial, Helvetica, sans-serif" font-size="17">{{LABEL_3}}</text>
+  </g>
+  <g id="agenda-num-4-slot" data-pptx-placeholder="body" data-pptx-idx="8"
+    data-pptx-bounds="80 436 96 24">
+    <text id="agenda-num-4-slot-carrier" data-pptx-carrier="true" x="80" y="456" font-weight="700"
+      fill="#005FAC" font-family="Arial, Helvetica, sans-serif" font-size="16">{{NUM_4}}</text>
+  </g>
+  <g id="agenda-label-4-slot" data-pptx-placeholder="body" data-pptx-idx="9"
+    data-pptx-bounds="190 424 354 38">
+    <text id="agenda-label-4-slot-carrier" data-pptx-carrier="true" x="190" y="450" font-weight="700"
+      fill="#111111" font-family="Arial, Helvetica, sans-serif" font-size="17">{{LABEL_4}}</text>
+  </g>
+  <g id="agenda-num-5-slot" data-pptx-placeholder="body" data-pptx-idx="10"
+    data-pptx-bounds="80 506 96 24">
+    <text id="agenda-num-5-slot-carrier" data-pptx-carrier="true" x="80" y="526" font-weight="700"
+      fill="#005FAC" font-family="Arial, Helvetica, sans-serif" font-size="16">{{NUM_5}}</text>
+  </g>
+  <g id="agenda-label-5-slot" data-pptx-placeholder="body" data-pptx-idx="11"
+    data-pptx-bounds="190 494 354 38">
+    <text id="agenda-label-5-slot-carrier" data-pptx-carrier="true" x="190" y="520" font-weight="700"
+      fill="#111111" font-family="Arial, Helvetica, sans-serif" font-size="17">{{LABEL_5}}</text>
+  </g>
+  <g id="agenda-current-title-slot" data-pptx-placeholder="subtitle" data-pptx-idx="12"
+    data-pptx-bounds="600 284 568 64">
+    <text id="agenda-current-title-slot-carrier" data-pptx-carrier="true" x="600" y="316" font-weight="700"
+      fill="#111111" font-family="Arial, Helvetica, sans-serif" font-size="28">{{CURRENT_TITLE}}</text>
+  </g>
+  <g id="agenda-current-body-slot" data-pptx-placeholder="body" data-pptx-idx="13"
+    data-pptx-bounds="600 344 568 240">
+    <text id="agenda-current-body-slot-carrier" data-pptx-carrier="true" x="600" y="372"
+      fill="#333333" font-family="Arial, Helvetica, sans-serif" font-size="15">{{CURRENT_BODY}}</text>
+  </g>
+  <g id="agenda-source-slot" data-pptx-placeholder="footer" data-pptx-idx="14"
+    data-pptx-bounds="80 682 676 28">
+    <text id="agenda-source-slot-carrier" data-pptx-carrier="true" x="80" y="696"
+      fill="#999999" font-family="Arial, Helvetica, sans-serif" font-size="11">{{SOURCE}}</text>
+  </g>
+  <g id="agenda-slide-number-slot" data-pptx-placeholder="slide-number" data-pptx-idx="15"
+    data-pptx-bounds="1115 682 85 28">
+    <text id="agenda-slide-number-slot-carrier" data-pptx-carrier="true" x="1200" y="696" text-anchor="end"
+      fill="#999999" font-family="Arial, Helvetica, sans-serif" font-size="11">{{PAGE_NUM}}</text>
+  </g>
+</svg>

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720"
+  data-pptx-master="kemenkeu_lecture_cover_master" data-pptx-master-name="Kemenkeu Lecture Cover"
+  data-pptx-layout="cover" data-pptx-layout-name="Lecture Cover">
+  <rect id="cover-master-background" x="0" y="0" width="1280" height="720" fill="#FFFFFF"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <rect id="cover-top-rule" x="0" y="0" width="1280" height="8" fill="#005FAC"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="cover-signal-rule" x="0" y="8" width="160" height="4" fill="#FAB715"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="cover-right-band" x="928" y="0" width="352" height="720" fill="#F7F9FC"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <line id="cover-band-rule" x1="928" y1="0" x2="928" y2="720" stroke="#E4E9F0"
+    stroke-width="1.1" data-pptx-layer="layout" data-pptx-editable="false"/>
+  <image id="cover-brand-logo" x="984" y="64" width="160" height="160"
+    href="../images/kemenkeu_logo.png" preserveAspectRatio="xMidYMid meet"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <line id="cover-band-rule-top" x1="984" y1="272" x2="1224" y2="272" stroke="#CCCCCC"
+    stroke-width="1.1" data-pptx-layer="layout" data-pptx-editable="false"/>
+  <text id="cover-band-kicker" x="984" y="308" font-weight="700" letter-spacing="2" fill="#005FAC"
+    font-family="Arial, Helvetica, sans-serif" font-size="11"
+    data-pptx-layer="layout" data-pptx-editable="false">KEMENTERIAN KEUANGAN</text>
+  <text id="cover-band-org" x="984" y="330" letter-spacing="2" fill="#666666"
+    font-family="Arial, Helvetica, sans-serif" font-size="11"
+    data-pptx-layer="layout" data-pptx-editable="false">REPUBLIK INDONESIA</text>
+  <text id="cover-band-meta" x="984" y="352" fill="#999999"
+    font-family="Arial, Helvetica, sans-serif" font-size="11"
+    data-pptx-layer="layout" data-pptx-editable="false">BADAN PENDIDIKAN DAN PELATIHAN KEUANGAN</text>
+  <text id="cover-band-note" x="984" y="648" font-weight="700" letter-spacing="3" fill="#999999"
+    font-family="Arial, Helvetica, sans-serif" font-size="10"
+    data-pptx-layer="layout" data-pptx-editable="false">MATERI KULIAH</text>
+  <text id="cover-eyebrow" x="80" y="176" font-weight="700" letter-spacing="4" fill="#005FAC"
+    font-family="Arial, Helvetica, sans-serif" font-size="12"
+    data-pptx-layer="layout" data-pptx-editable="false">MATERI KULIAH</text>
+  <rect id="cover-eyebrow-rule" x="80" y="196" width="59.2" height="4" fill="#FAB715"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <line id="cover-foot-rule" x1="80" y1="600" x2="864" y2="600" stroke="#E4E9F0"
+    stroke-width="1.1" data-pptx-layer="layout" data-pptx-editable="false"/>
+  <g id="cover-title-slot" data-pptx-placeholder="title" data-pptx-idx="1"
+    data-pptx-bounds="80 224 784 156">
+    <text id="cover-title-slot-carrier" data-pptx-carrier="true" x="80" y="284" font-weight="700"
+      fill="#111111" font-family="Arial, Helvetica, sans-serif" font-size="48">{{TITLE}}</text>
+  </g>
+  <g id="cover-subtitle-slot" data-pptx-placeholder="subtitle" data-pptx-idx="2"
+    data-pptx-bounds="80 420 784 56">
+    <text id="cover-subtitle-slot-carrier" data-pptx-carrier="true" x="80" y="452"
+      fill="#333333" font-family="Arial, Helvetica, sans-serif" font-size="20">{{SUBTITLE}}</text>
+  </g>
+  <g id="cover-course-slot" data-pptx-placeholder="body" data-pptx-idx="3"
+    data-pptx-bounds="80 500 560 28">
+    <text id="cover-course-slot-carrier" data-pptx-carrier="true" x="80" y="520" font-weight="700"
+      letter-spacing="1" fill="#005FAC" font-family="Arial, Helvetica, sans-serif" font-size="13">{{COURSE_LINE}}</text>
+  </g>
+  <g id="cover-date-slot" data-pptx-placeholder="date" data-pptx-idx="4"
+    data-pptx-bounds="80 536 560 24">
+    <text id="cover-date-slot-carrier" data-pptx-carrier="true" x="80" y="554"
+      fill="#666666" font-family="Arial, Helvetica, sans-serif" font-size="13">{{DATE}}</text>
+  </g>
+  <g id="cover-lecturer-slot" data-pptx-placeholder="body" data-pptx-idx="5"
+    data-pptx-bounds="80 620 784 48">
+    <text id="cover-lecturer-slot-carrier" data-pptx-carrier="true" x="80" y="640" font-weight="700"
+      fill="#111111" font-family="Arial, Helvetica, sans-serif" font-size="15">{{LECTURER}}</text>
+  </g>
+  <g id="cover-affiliation-slot" data-pptx-placeholder="body" data-pptx-idx="6"
+    data-pptx-bounds="80 652 784 24">
+    <text id="cover-affiliation-slot-carrier" data-pptx-carrier="true" x="80" y="668"
+      fill="#666666" font-family="Arial, Helvetica, sans-serif" font-size="12">{{AFFILIATION}}</text>
+  </g>
+</svg>
