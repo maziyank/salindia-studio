@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720"
+  data-pptx-master="kemenkeu_magazine_master" data-pptx-master-name="Kemenkeu Magazine"
+  data-pptx-layout="feature" data-pptx-layout-name="Feature Opening">
+  <rect id="body-master-background" x="0" y="0" width="1280" height="720" fill="#FFFFFF"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <rect id="body-master-running-head" x="0" y="0" width="1280" height="44" fill="#005FAC"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <rect id="body-master-gold-rule" x="0" y="44" width="1280" height="3" fill="#FAB715"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <line id="body-master-footer-rule" x1="48" y1="672" x2="1232" y2="672" stroke="#CCCCCC"
+    stroke-width="1" data-pptx-layer="master" data-pptx-editable="false"/>
+  <rect id="feature-slug-rule" x="48" y="120" width="120" height="4" fill="#FAB715"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="feature-title-rule" x="440" y="292" width="96" height="5" fill="#FAB715"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <text id="feature-slug" x="48" y="112" font-weight="700" letter-spacing="3" fill="#005FAC"
+    font-family="Arial, Helvetica, sans-serif" font-size="12"
+    data-pptx-layer="layout" data-pptx-editable="false">FITUR UTAMA</text>
+  <g id="feature-number-slot" data-pptx-placeholder="body" data-pptx-idx="1"
+    data-pptx-bounds="48 168 340 130">
+    <text id="feature-number-slot-carrier" data-pptx-carrier="true" x="48" y="272" font-weight="700"
+      fill="#005FAC" font-family="Georgia, serif" font-size="88">{{NUM}}</text>
+  </g>
+  <g id="feature-title-slot" data-pptx-placeholder="title" data-pptx-idx="2"
+    data-pptx-bounds="440 160 792 120">
+    <text id="feature-title-slot-carrier" data-pptx-carrier="true" x="440" y="236" font-weight="700"
+      fill="#000000" font-family="Georgia, serif" font-size="52">{{CHAPTER_TITLE}}</text>
+  </g>
+  <g id="feature-standfirst-slot" data-pptx-placeholder="body" data-pptx-idx="3"
+    data-pptx-bounds="440 300 792 130">
+    <text id="feature-standfirst-slot-carrier" data-pptx-carrier="true" x="440" y="336"
+      fill="#333333" font-family="Georgia, serif" font-size="20">{{STANDFIRST}}</text>
+  </g>
+  <g id="feature-teaser-slot" data-pptx-placeholder="body" data-pptx-idx="4"
+    data-pptx-bounds="440 540 792 40">
+    <text id="feature-teaser-slot-carrier" data-pptx-carrier="true" x="440" y="562" font-weight="700" letter-spacing="2"
+      fill="#005FAC" font-family="Arial, Helvetica, sans-serif" font-size="12">{{TEASER_LABEL}}</text>
+  </g>
+  <g id="feature-folio-slot" data-pptx-placeholder="footer" data-pptx-idx="5"
+    data-pptx-bounds="48 682 700 26">
+    <text id="feature-folio-slot-carrier" data-pptx-carrier="true" x="48" y="698"
+      fill="#666666" font-family="Arial, Helvetica, sans-serif" font-size="10">{{FOLIO_LINE}}</text>
+  </g>
+  <g id="feature-slide-number-slot" data-pptx-placeholder="slide-number" data-pptx-idx="6"
+    data-pptx-bounds="1132 682 100 26">
+    <text id="feature-slide-number-slot-carrier" data-pptx-carrier="true" x="1232" y="698" text-anchor="end"
+      fill="#666666" font-family="Arial, Helvetica, sans-serif" font-size="10">{{PAGE_NUM}}</text>
+  </g>
+</svg>

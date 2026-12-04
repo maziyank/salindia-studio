@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720"
+  data-pptx-master="kemenkeu_magazine_cover_master" data-pptx-master-name="Kemenkeu Magazine Cover"
+  data-pptx-layout="cover" data-pptx-layout-name="Magazine Cover">
+  <rect id="cover-master-background" x="0" y="0" width="1280" height="720" fill="#FFFFFF"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <rect id="cover-running-head" x="0" y="0" width="1280" height="64" fill="#005FAC"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="cover-gold-rule" x="0" y="64" width="1280" height="4" fill="#FAB715"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <image id="cover-brand-logo" x="48" y="84" width="104.6" height="90"
+    href="../images/kemenkeu_logo.png" preserveAspectRatio="xMidYMid meet"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <text id="cover-masthead" x="48" y="40" font-weight="700" letter-spacing="3" fill="#FFFFFF"
+    font-family="Georgia, serif" font-size="20"
+    data-pptx-layer="layout" data-pptx-editable="false">Kementerian Keuangan</text>
+  <text id="cover-masthead-right" x="1232" y="40" letter-spacing="3" text-anchor="end" fill="#CCDFEE"
+    font-family="Arial, Helvetica, sans-serif" font-size="11"
+    data-pptx-layer="layout" data-pptx-editable="false">REPUBLIK INDONESIA</text>
+  <text id="cover-kicker" x="48" y="228" font-weight="700" letter-spacing="3" fill="#005FAC"
+    font-family="Arial, Helvetica, sans-serif" font-size="12"
+    data-pptx-layer="layout" data-pptx-editable="false">EDISI KHUSUS</text>
+  <rect id="cover-kicker-rule" x="48" y="244" width="64" height="4" fill="#FAB715"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="cover-gold-foot-band" x="0" y="640" width="1280" height="80" fill="#FAB715"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="cover-foot-navy" x="0" y="640" width="360" height="80" fill="#005FAC"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <text id="cover-foot-label" x="48" y="688" font-weight="700" letter-spacing="4" fill="#FFFFFF"
+    font-family="Arial, Helvetica, sans-serif" font-size="12"
+    data-pptx-layer="layout" data-pptx-editable="false">KAJIAN</text>
+  <text id="cover-foot-note" x="1232" y="688" letter-spacing="2" text-anchor="end" fill="#000000"
+    font-family="Arial, Helvetica, sans-serif" font-size="11"
+    data-pptx-layer="layout" data-pptx-editable="false">LAPORAN PANJANG</text>
+  <g id="cover-title-slot" data-pptx-placeholder="title" data-pptx-idx="1"
+    data-pptx-bounds="48 268 900 182">
+    <text id="cover-title-slot-carrier" data-pptx-carrier="true" x="48" y="344" font-weight="700"
+      fill="#000000" font-family="Georgia, serif" font-size="56">{{TITLE}}</text>
+  </g>
+  <g id="cover-standfirst-slot" data-pptx-placeholder="body" data-pptx-idx="2"
+    data-pptx-bounds="48 470 760 84">
+    <text id="cover-standfirst-slot-carrier" data-pptx-carrier="true" x="48" y="496"
+      fill="#333333" font-family="Georgia, serif" font-size="17">{{STANDFIRST}}</text>
+  </g>
+  <g id="cover-meta-slot" data-pptx-placeholder="date" data-pptx-idx="3"
+    data-pptx-bounds="48 576 760 28">
+    <text id="cover-meta-slot-carrier" data-pptx-carrier="true" x="48" y="594"
+      fill="#666666" font-family="Arial, Helvetica, sans-serif" font-size="13">{{DATE}}</text>
+  </g>
+  <g id="cover-issue-slot" data-pptx-placeholder="body" data-pptx-idx="4"
+    data-pptx-bounds="960 268 272 300">
+    <text id="cover-issue-slot-carrier" data-pptx-carrier="true" x="1232" y="344" text-anchor="end"
+      fill="#005FAC" font-family="Georgia, serif" font-size="48">{{ISSUE}}</text>
+  </g>
+</svg>

@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720"
+  data-pptx-master="kemenkeu_magazine_master" data-pptx-master-name="Kemenkeu Magazine"
+  data-pptx-layout="toc" data-pptx-layout-name="Contents">
+  <rect id="body-master-background" x="0" y="0" width="1280" height="720" fill="#FFFFFF"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <rect id="body-master-running-head" x="0" y="0" width="1280" height="44" fill="#005FAC"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <rect id="body-master-gold-rule" x="0" y="44" width="1280" height="3" fill="#FAB715"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <line id="body-master-footer-rule" x1="48" y1="672" x2="1232" y2="672" stroke="#CCCCCC"
+    stroke-width="1" data-pptx-layer="master" data-pptx-editable="false"/>
+  <text id="toc-title" x="48" y="140" font-weight="700" letter-spacing="4" fill="#005FAC"
+    font-family="Arial, Helvetica, sans-serif" font-size="13"
+    data-pptx-layer="layout" data-pptx-editable="false">DAFTAR ISI</text>
+  <text id="toc-issue" x="1232" y="140" letter-spacing="2" text-anchor="end" fill="#999999"
+    font-family="Arial, Helvetica, sans-serif" font-size="12"
+    data-pptx-layer="layout" data-pptx-editable="false">EDISI KHUSUS</text>
+  <line id="toc-top-rule" x1="48" y1="160" x2="1232" y2="160" stroke="#005FAC"
+    stroke-width="2" data-pptx-layer="layout" data-pptx-editable="false"/>
+  <text id="toc-num-01" x="48" y="226" font-weight="700" fill="#FAB715"
+    font-family="Georgia, serif" font-size="40"
+    data-pptx-layer="layout" data-pptx-editable="false">01</text>
+  <g id="toc-label-01" data-pptx-placeholder="body" data-pptx-idx="1"
+    data-pptx-bounds="130 194 900 34">
+    <text id="toc-label-01-carrier" data-pptx-carrier="true" x="130" y="226" font-weight="700" fill="#000000"
+      font-family="Georgia, serif" font-size="26">{{TOC_LABEL_01}}</text>
+  </g>
+  <g id="toc-note-01" data-pptx-placeholder="body" data-pptx-idx="2"
+    data-pptx-bounds="130 234 900 22">
+    <text id="toc-note-01-carrier" data-pptx-carrier="true" x="130" y="252" fill="#666666"
+      font-family="Arial, Helvetica, sans-serif" font-size="12">{{TOC_NOTE_01}}</text>
+  </g>
+  <g id="toc-page-01" data-pptx-placeholder="body" data-pptx-idx="3"
+    data-pptx-bounds="1132 196 100 34">
+    <text id="toc-page-01-carrier" data-pptx-carrier="true" x="1232" y="226" text-anchor="end" fill="#000000"
+      font-family="Arial, Helvetica, sans-serif" font-size="16">{{TOC_PAGE_01}}</text>
+  </g>
+  <line id="toc-rule-01" x1="48" y1="274" x2="1232" y2="274" stroke="#CCCCCC"
+    stroke-width="1" data-pptx-layer="layout" data-pptx-editable="false"/>
+  <text id="toc-num-02" x="48" y="340" font-weight="700" fill="#FAB715"
+    font-family="Georgia, serif" font-size="40"
+    data-pptx-layer="layout" data-pptx-editable="false">02</text>
+  <g id="toc-label-02" data-pptx-placeholder="body" data-pptx-idx="4"
+    data-pptx-bounds="130 308 900 34">
+    <text id="toc-label-02-carrier" data-pptx-carrier="true" x="130" y="340" font-weight="700" fill="#000000"
+      font-family="Georgia, serif" font-size="26">{{TOC_LABEL_02}}</text>
+  </g>
+  <g id="toc-note-02" data-pptx-placeholder="body" data-pptx-idx="5"
+    data-pptx-bounds="130 348 900 22">
+    <text id="toc-note-02-carrier" data-pptx-carrier="true" x="130" y="366" fill="#666666"
+      font-family="Arial, Helvetica, sans-serif" font-size="12">{{TOC_NOTE_02}}</text>
+  </g>
+  <g id="toc-page-02" data-pptx-placeholder="body" data-pptx-idx="6"
+    data-pptx-bounds="1132 310 100 34">
+    <text id="toc-page-02-carrier" data-pptx-carrier="true" x="1232" y="340" text-anchor="end" fill="#000000"
+      font-family="Arial, Helvetica, sans-serif" font-size="16">{{TOC_PAGE_02}}</text>
+  </g>
+  <line id="toc-rule-02" x1="48" y1="388" x2="1232" y2="388" stroke="#CCCCCC"
+    stroke-width="1" data-pptx-layer="layout" data-pptx-editable="false"/>
+  <text id="toc-num-03" x="48" y="454" font-weight="700" fill="#FAB715"
+    font-family="Georgia, serif" font-size="40"
+    data-pptx-layer="layout" data-pptx-editable="false">03</text>
+  <g id="toc-label-03" data-pptx-placeholder="body" data-pptx-idx="7"
+    data-pptx-bounds="130 422 900 34">
+    <text id="toc-label-03-carrier" data-pptx-carrier="true" x="130" y="454" font-weight="700" fill="#000000"
+      font-family="Georgia, serif" font-size="26">{{TOC_LABEL_03}}</text>
+  </g>
+  <g id="toc-note-03" data-pptx-placeholder="body" data-pptx-idx="8"
+    data-pptx-bounds="130 462 900 22">
+    <text id="toc-note-03-carrier" data-pptx-carrier="true" x="130" y="480" fill="#666666"
+      font-family="Arial, Helvetica, sans-serif" font-size="12">{{TOC_NOTE_03}}</text>
+  </g>
+  <g id="toc-page-03" data-pptx-placeholder="body" data-pptx-idx="9"
+    data-pptx-bounds="1132 424 100 34">
+    <text id="toc-page-03-carrier" data-pptx-carrier="true" x="1232" y="454" text-anchor="end" fill="#000000"
+      font-family="Arial, Helvetica, sans-serif" font-size="16">{{TOC_PAGE_03}}</text>
+  </g>
+  <line id="toc-rule-03" x1="48" y1="502" x2="1232" y2="502" stroke="#CCCCCC"
+    stroke-width="1" data-pptx-layer="layout" data-pptx-editable="false"/>
+  <text id="toc-num-04" x="48" y="568" font-weight="700" fill="#FAB715"
+    font-family="Georgia, serif" font-size="40"
+    data-pptx-layer="layout" data-pptx-editable="false">04</text>
+  <g id="toc-label-04" data-pptx-placeholder="body" data-pptx-idx="10"
+    data-pptx-bounds="130 536 900 34">
+    <text id="toc-label-04-carrier" data-pptx-carrier="true" x="130" y="568" font-weight="700" fill="#000000"
+      font-family="Georgia, serif" font-size="26">{{TOC_LABEL_04}}</text>
+  </g>
+  <g id="toc-note-04" data-pptx-placeholder="body" data-pptx-idx="11"
+    data-pptx-bounds="130 576 900 22">
+    <text id="toc-note-04-carrier" data-pptx-carrier="true" x="130" y="594" fill="#666666"
+      font-family="Arial, Helvetica, sans-serif" font-size="12">{{TOC_NOTE_04}}</text>
+  </g>
+  <g id="toc-page-04" data-pptx-placeholder="body" data-pptx-idx="12"
+    data-pptx-bounds="1132 538 100 34">
+    <text id="toc-page-04-carrier" data-pptx-carrier="true" x="1232" y="568" text-anchor="end" fill="#000000"
+      font-family="Arial, Helvetica, sans-serif" font-size="16">{{TOC_PAGE_04}}</text>
+  </g>
+</svg>

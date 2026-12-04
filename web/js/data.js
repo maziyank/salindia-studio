@@ -298,7 +298,7 @@
       label: "First Aid Kit",
       brief: "小红书 1242 × 1660 deck, 9 pages. Style: 手帐急救课(custom mode + custom visual style,暖米纸手绘手帐). Mode/visual style: custom (sketch-notes, editorial) — 由 sketch-notes 提供主体质地——暖米纸底、带轻微手抖的黑墨轮廓、略微溢出边线的柔和色块、稀疏的手绘小装饰与波浪箭头、全平面无投影;由 editorial 提供竖版所需的纵向层级——眉题(kicker)、发丝分隔线、一条贯穿页面的纵向标尺挂载内容、超大序号或数字作为页面锚点、非均分的不对称分栏。两者的分工是:形状与质地归手绘,秩序与层级归编辑排版,避免手帐感变成散乱的涂鸦板. Theme: 一本摊开的家庭急救手帐——每一页都像手写在暖米纸上的一页笔记,靠一条贯穿左侧的纵向标尺和统一的手绘圆角卡片维持九页的同一性;跨页母题是\"急救箱开合\":封面是合着的箱子,P02 打开成四格,P07/P08 变成同一条手绘步骤链,P09 收拢成一张可保存的总表. Tone: 可靠、克制、不吓人;像社区里一位耐心的护士在纸上一条条写给你. Palette: Background #FBF6EC; Surface #F2E8D5; Primary #1F6F5C; Accent #D94F3D; Secondary accent #E8A33D; Body text #2B2A26; Secondary text #6B6558. Type: SimHei (EN: Arial Black) titles / Microsoft YaHei (EN: Arial) body (body 44px, title 80px). Layout: 竖版从上往下读——眉题 → 页标题 → 一句核心判断 → 分块内容 → 底部出处条;每页只给一个视觉主角(一张插画、一个英雄数字、一条步骤链或一张表),其余元素退为支撑 纵向堆叠优先,横向最多二等分;左侧一条贯穿全页的纵向标尺(墨绿细线加节点)承担\"这是同一本手帐\"的连续性;分类内容用非均分的上下带状分区而不是均匀卡片网格;每页至少有一处让内容越出分区边界(插画压线、序号出框)以打破网格感 Spacing anchors: page margin 88px · block gap 48px · column gutter 40px · corner radius 28px · body leading 72px. Icons: tabler-outline. Images: 暖米纸底上的黑墨手绘线稿,线条带轻微手抖、粗细均匀;色块是从墨绿/暖橙/急救红派生出的低饱和柔和平涂,并略微溢出轮廓线,呈手绘上色的错位感;物体简化到可辨识即可,不追求解剖级细节;画面留白充裕,无投影、无渐变、无高光; 温和、可靠、像社区诊室墙上贴的手绘科普图,或一位老师在教学笔记本上画给你看的示意图.",
     },
-    // Kemenkeu — five registered templates shipped in design-specs/. Each brief
+    // Kemenkeu — six registered templates shipped in design-specs/. Each brief
     // mirrors its own templates/design_spec.md so the advanced design fields fill
     // in from the deck's real contract (palette, type, layout, spacing).
     "kemenkeu-executive-brief": {
@@ -320,6 +320,11 @@
       label: "Kemenkeu Editorial Statement",
       deck: true,
       brief: "PPT 16:9 1280×720 deck, 7 pages. Style: Editorial statement deck for the Indonesian Ministry of Finance — a serif voice, a yellow masthead band, and narrow margins that keep the text measure tight. Mode/visual style: custom (editorial, minimal-editorial) — one clear argument per page, set like a printed page rather than a slide; pull quotes and column blocks instead of cards. Theme: Light theme. Tone: Deliberate, written, argumentative but calm. Palette: Background #FFFFFF; Surface #FEF8E8; Primary #005FAC; Accent #FAB715; Secondary accent #000000; Body text #000000; Secondary text #333333. Type: Georgia titles / Arial body (body 18px, title 34px). Layout: Patterns: Masthead band plus single column, two-column article, pull quote, numbered argument list. Spacing anchors: page margin 40 px; block gap 28 px; column gutter 32 px; corner radius 0 px; body leading 1.55. Icons: none. Images: no images — logo only (images/kemenkeu_logo.png on the cover and closing page).",
+    },
+    "kemenkeu-magazine-editorial": {
+      label: "Kemenkeu Magazine Editorial",
+      deck: true,
+      brief: "PPT 16:9 1280×720 deck, 8 pages. Style: Magazine feature deck for the Indonesian Ministry of Finance — a navy running head, gold hairline rules, and long-form text pages that read like a printed feature. Mode/visual style: custom (magazine-editorial, editorial-print) — a single dominant text measure, a numbered feature opening, a gold drop cap, pull quotes, and a tinted sidebar for secondary facts. Theme: Light theme. Tone: Editorial, confident, readable; the page behaves like a magazine spread. Palette: Background #FFFFFF; Surface #FEF1D0; Primary #005FAC; Accent #FAB715; Secondary accent #CCDFEE; Body text #000000; Secondary text #333333. Type: Georgia titles / Arial body (body 13px, title 38px). Layout: Patterns: Masthead cover, four-entry contents, numbered feature opening with a gold separator rule, feature page with an inset pull quote, lead page with a gold drop cap, sidebar spread, full pull quote, colophon. Spacing anchors: page margin 48 px; block gap 24 px; column gutter 32 px; corner radius 0 px; body leading 1.5. Icons: none. Images: no images — logo only (images/kemenkeu_logo.png on the cover and colophon).",
     },
     "kemenkeu-dark-institutional": {
       label: "Kemenkeu Dark Institutional",
