@@ -25,6 +25,31 @@ from app.llm.base import LLMMessage, LLMProvider
 from app.storage.base import StorageBackend
 
 
+PRESENTER_POV_RULES = """Presenter point of view (first person) - applies to every
+string a viewer reads on a slide: deck title, slide titles, bullets, core
+messages, data labels, call-outs and captions.
+
+- The deck is the PRESENTER's own medium for addressing a live audience, so the
+  on-slide text must be written from the first-person point of view of the
+  speaker, speaking TO the audience ("I", "we", "our", "you").
+- Never write the slide as an outside observer describing or summarising the
+  material, and never as an AI narrating the content. Banned framings include
+  "This slide shows...", "This section covers...", "The document states...",
+  "The material explains...", "It is important to note that...", "This
+  presentation discusses...". Those are third-person meta-commentary, not a
+  speaker talking to people.
+- Speak like the presenter would: state what I/we did, found, decided, believe,
+  or need, and address the audience directly when a call to action or question
+  is due. Example - instead of "Data shows a rise in cases", write "We saw
+  cases climb by 12% in 2024".
+- Keep this voice factual: first person is a point of view, not permission to
+  add opinions, inferences or claims the sources do not support.
+- Slide titles may stay neutral assertion statements; the first-person voice is
+  required above all in bullets, core_message and any spoken-style text.
+- Apply the same first-person presenter voice in speaker notes.
+"""
+
+
 OUTLINE_SYSTEM_PROMPT = """You are the planning assistant of Salindia Studio. In
 THIS phase your only job is to produce a DETAILED, PER-SLIDE CONTENT OUTLINE for
 a slide deck, then stop.
@@ -157,7 +182,7 @@ call `submit_outline` EXACTLY ONCE with `title`, `narrative`, `parts` and
 `slides` (each slide carrying all the fields above). After `submit_outline`
 returns, reply with a single short line and stop - do not call any other tool.
 
-""" + ANTISLOP_RULES
+""" + ANTISLOP_RULES + PRESENTER_POV_RULES
 
 
 def _extract_text(name: str, data: bytes) -> Dict[str, Any]:
@@ -488,7 +513,7 @@ _REFINE_RULES = """Refinement rules:
   slides (unless the user's extra instruction explicitly asks for it).
 Return ONLY a JSON object - no prose, no markdown code fences.
 
-""" + ANTISLOP_RULES
+""" + ANTISLOP_RULES + PRESENTER_POV_RULES
 
 REFINE_SLIDE_SYSTEM_PROMPT = (
     "You are the planning assistant of Salindia Studio, refining ONE slide of "

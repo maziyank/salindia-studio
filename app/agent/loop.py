@@ -26,7 +26,7 @@ import uuid
 from typing import Any, Dict, List, Optional
 
 from app.agent.antislop import ANTISLOP_RULES
-from app.agent.outline import OUTLINE_SYSTEM_PROMPT
+from app.agent.outline import OUTLINE_SYSTEM_PROMPT, PRESENTER_POV_RULES
 from app.agent.tools import ToolRegistry, get_default_tools
 from app.config import get_settings
 from app.events import Event, EventType, bus
@@ -174,7 +174,7 @@ Operating principles:
   truly blocked (e.g. a required tool is unavailable) - and still do not end
   the turn without an explicit explanation of what is blocking you.
 
-""" + ANTISLOP_RULES + """
+""" + ANTISLOP_RULES + PRESENTER_POV_RULES + """
 
 Build-phase application:
 - The deck always opens with a cover page: slide 01 carries the deck title,
@@ -192,6 +192,11 @@ Build-phase application:
   concrete figure, actor, mechanism or condition that explains the point. If
   space is tight, adjust layout, font size or line count rather than deleting
   the explanation.
+- Keep every on-slide string in the presenter's first-person voice from the
+  approved outline ("I", "we", "our", "you"). Do not rewrite bullets into
+  third-person or meta-commentary ("This slide shows...", "The document
+  explains..."). Speaker notes must also be written as the presenter speaking
+  to the audience, not as an AI describing the deck.
 """
 
 
