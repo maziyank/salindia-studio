@@ -187,6 +187,11 @@ Build-phase application:
 - The design_spec.md Content Outline (section IX) and the SVG text must
   reproduce the approved outline faithfully. You may tighten wording to fit the
   canvas, but never change a fact, number, name, or the meaning of a claim.
+- Preserve each bullet's supporting detail from the outline. Do NOT reduce a
+  bullet to a bare keyword, label or fragment just to save space; keep the
+  concrete figure, actor, mechanism or condition that explains the point. If
+  space is tight, adjust layout, font size or line count rather than deleting
+  the explanation.
 """
 
 

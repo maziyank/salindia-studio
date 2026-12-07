@@ -116,10 +116,15 @@ points", "Thank you") are not acceptable.
     right", "hero number centred, one support line, source line at the foot".
   - core_message: the single sentence a viewer must remember from this slide.
     Specific and defensible, not a restatement of the title.
-  - bullets: 3-6 on-slide content lines (<= 14 words each). These are the words
-    that actually appear on the slide, not speaker notes. Use the source's
-    concrete facts; no filler. On the cover, use 0-3 short lines for the
-    subtitle, presenter and date instead of body content.
+  - bullets: 3-6 substantive on-slide content lines. Each bullet is a full
+    explanatory statement: a short claim followed by the concrete support that
+    makes it clear (the figure, actor, mechanism, condition or example from the
+    source), roughly 12-30 words. Do NOT reduce a bullet to a bare keyword or
+    label; a viewer reading only the slide should understand the point without
+    the speaker. These are the words that actually appear on the slide, not
+    speaker notes. Use the source's concrete facts; no filler. On the cover,
+    use 0-3 short lines for the subtitle, presenter and date instead of body
+    content.
   - data: the concrete evidence behind the slide - key figures, dates, names,
     quotations, units and years, one per line, taken as stated in the source.
     Cite the source or fact id when the material provides one. Report only what
@@ -396,7 +401,7 @@ def get_outline_tools(storage: StorageBackend, sources: List[str]) -> ToolRegist
                          "core_message": {"type": "string",
                                           "description": "The single sentence a viewer must remember from this slide"},
                          "bullets": {"type": "array", "items": {"type": "string"},
-                                     "description": "3-6 on-slide content lines (<= 14 words each); the words that actually appear on the slide"},
+                                     "description": "3-6 substantive on-slide content lines; each a short claim followed by concrete supporting detail from the source (roughly 12-30 words), never a bare keyword or label; the words that actually appear on the slide"},
                          "data": {"type": "string",
                                   "description": "Concrete evidence behind the slide - figures, dates, names, quotations, units, years - one per line, exactly as stated in the sources, with the source or fact id. Report only what the material explicitly says; never conclude, interpret, infer, assume, or invent. Leave empty when the sources do not state it (no notes about what to gather)"},
                          "visualization": {"type": "string",
@@ -451,9 +456,11 @@ _REFINE_RULES = """Refinement rules:
       relation and the units (link / order / contrast / membership / parent / ...).
     * layout - the composition in plain language, including where the eye lands first.
     * core_message - the one sentence a viewer must remember from this slide.
-    * bullets - 3-6 on-slide content lines (<= 14 words each), the words that
-      actually appear on the slide. On the cover, 0-3 short lines for the
-      subtitle, presenter and date instead of body content.
+    * bullets - 3-6 substantive on-slide content lines, each a short claim plus
+      the concrete support that makes it clear (roughly 12-30 words), never a
+      bare keyword or label; the words that actually appear on the slide. On
+      the cover, 0-3 short lines for the subtitle, presenter and date instead
+      of body content.
     * data - concrete evidence (figures, dates, names, quotations, units, years),
       one per line, exactly as stated in the sources. Report only what the
       material explicitly says: never conclude, interpret, infer, or assume

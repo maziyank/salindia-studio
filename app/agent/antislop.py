@@ -105,8 +105,12 @@ STRUCTURE AND TONE:
 - Lead with the claim, then the evidence. One idea per bullet.
 - Prefer concrete nouns and active verbs. Name the actor; avoid actorless
   passive voice.
-- Keep bullets short (<= 14 words) and parallel in grammar; no inline bold
-  headers and no title-case labels.
+- Make each bullet a self-explanatory statement, not a fragment: lead with a
+  short claim, then the concrete detail from the source that supports it
+  (roughly 12-30 words). A viewer reading only the slide should grasp the point
+  without the speaker. Never compress a bullet into a bare keyword, label or
+  one-word fragment. Keep bullets parallel in grammar; no inline bold headers
+  and no title-case labels.
 - Use the deck's requested output language. If it is Indonesian, follow the
   BAHASA INDONESIA list; otherwise follow the English list. Keep the tone plain
   and specific either way.
